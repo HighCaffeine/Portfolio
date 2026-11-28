@@ -31,12 +31,15 @@ export function DeepDiveSection() {
                 {item.logSnippet && (
                   <div className="min-w-0 max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900 p-3 font-mono text-xs leading-relaxed text-slate-100 sm:p-3.5 print:border-slate-300 print:bg-slate-100 print:text-slate-900 dark:border-slate-700 dark:bg-[#070B12]">
                     <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 print:text-emerald-700">
-                      <TerminalSquare className="h-3.5 w-3.5" />
+                      <TerminalSquare className="h-3.5 w-3.5 shrink-0" />
                       Runtime Verification Log
                     </div>
-                    <div className="w-full max-w-full overflow-x-auto">
+                    <div className="space-y-1">
                       {item.logSnippet.map((line) => (
-                        <div key={line} className="whitespace-pre font-mono text-xs leading-relaxed">
+                        <div
+                          key={line}
+                          className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed"
+                        >
                           {line}
                         </div>
                       ))}

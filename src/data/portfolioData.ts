@@ -799,9 +799,9 @@ export const DEEP_DIVES: DeepDiveItem[] = [
       'UNIX 타임스탬프 기반 RTT/Offset 보정 & 데드레커닝',
     ],
     logSnippet: [
-      '[LobbyAuth] Token Issued (mt19937) -> Redis SETEX session:token 60 OK',
-      '[GameServer] 2nd Verify Passed -> Redis DEL session:token (One-Time Consumed)',
-      '[TimeSync 완료] RTT: 14ms, Offset: -6ms | DeadReckoning Active',
+      '[LobbyAuth] mt19937 Token -> Redis SETEX auth:tok 60 OK',
+      '[GameServer] 2nd Verify OK -> Redis DEL auth:tok (1-Time)',
+      '[TimeSync 완료] RTT: 14ms, Offset: -6ms | DeadReckoning',
     ],
   },
   {
