@@ -19,22 +19,22 @@ export function DeepDiveSection() {
         {DEEP_DIVES.map((item) => (
           <article
             key={item.id}
-            className="print-card rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#111827]"
+            className="print-card overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="grid gap-6 lg:grid-cols-[1.18fr_1fr] lg:items-center">
+            <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[1.18fr_1fr] lg:items-center">
               {/* Left Column: Diagram & Optional Log */}
-              <div className="space-y-3">
-                <div className="eng-grid-bg h-52 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3 sm:h-56 dark:border-slate-800 dark:bg-[#0B0F17]">
+              <div className="min-w-0 max-w-full space-y-3">
+                <div className="eng-grid-bg w-full max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:flex sm:h-56 sm:items-center sm:justify-center sm:p-4 dark:border-slate-800 dark:bg-[#0B0F17]">
                   <DeepDiveDiagrams diagramId={item.diagramId} />
                 </div>
 
                 {item.logSnippet && (
-                  <div className="rounded-lg border border-slate-200 bg-slate-900 p-3.5 font-mono text-xs leading-relaxed text-slate-100 print:border-slate-300 print:bg-slate-100 print:text-slate-900 dark:border-slate-700 dark:bg-[#070B12]">
+                  <div className="min-w-0 max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900 p-3 font-mono text-xs leading-relaxed text-slate-100 sm:p-3.5 print:border-slate-300 print:bg-slate-100 print:text-slate-900 dark:border-slate-700 dark:bg-[#070B12]">
                     <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 print:text-emerald-700">
                       <TerminalSquare className="h-3.5 w-3.5" />
                       Runtime Verification Log
                     </div>
-                    <div className="overflow-x-auto">
+                    <div className="w-full max-w-full overflow-x-auto">
                       {item.logSnippet.map((line) => (
                         <div key={line} className="whitespace-pre font-mono text-xs leading-relaxed">
                           {line}
@@ -46,7 +46,7 @@ export function DeepDiveSection() {
               </div>
 
               {/* Right Column: Technical Explanation & Checklist */}
-              <div>
+              <div className="min-w-0 max-w-full">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold tracking-wide text-blue-600 dark:text-sky-400">
                     {item.tag}

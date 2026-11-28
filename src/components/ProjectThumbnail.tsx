@@ -28,8 +28,14 @@ export function ProjectThumbnail({
 
   return (
     <div
-      className={`eng-grid-bg relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-[#0B0F17] ${
-        compact ? 'h-32' : 'h-44 sm:h-48'
+      className={`eng-grid-bg relative w-full max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-[#0B0F17] ${
+        showImage
+          ? compact
+            ? 'h-32'
+            : 'h-44 sm:h-48'
+          : compact
+            ? 'sm:h-32'
+            : 'sm:h-48'
       }`}
     >
       {showImage ? (
@@ -41,7 +47,7 @@ export function ProjectThumbnail({
           loading="lazy"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center p-2.5">
+        <div className="w-full max-w-full p-2.5 sm:flex sm:h-full sm:items-center sm:justify-center sm:p-3">
           <ProjectPreviewSvg variant={previewVariant} />
         </div>
       )}

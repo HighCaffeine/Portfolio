@@ -8,7 +8,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
   switch (diagramId) {
     case 'distributed-lobby-redis':
       return (
-        <svg viewBox="0 0 520 210" className="h-full w-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="분산 로비-게임 서버 및 Redis TTL 2차 인증 흐름도">
+        <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="분산 로비-게임 서버 및 Redis TTL 2차 인증 흐름도">
           <defs>
             <marker id="dd-arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
@@ -47,7 +47,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
 
     case 'ring-buffer-rapidjson':
       return (
-        <svg viewBox="0 0 520 210" className="h-full w-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="TCP 원형 버퍼 및 RapidJSON 벤치마크 시각화">
+        <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="TCP 원형 버퍼 및 RapidJSON 벤치마크 시각화">
           {/* Left: Ring Buffer */}
           <text x="130" y="28" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">TCP Circular Buffer</text>
           <rect x="14" y="46" width="232" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
@@ -85,7 +85,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
 
     case 'authoritative-trade-acid':
       return (
-        <svg viewBox="0 0 520 210" className="h-full w-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="권위형 거래 서버 Deque 사전 시뮬레이션 및 Redis MULTI/EXEC 흐름도">
+        <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="권위형 거래 서버 Deque 사전 시뮬레이션 및 Redis MULTI/EXEC 흐름도">
           <defs>
             <marker id="dd-arrow-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
@@ -121,7 +121,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
 
     case 'async-gpu-job-burst':
       return (
-        <svg viewBox="0 0 520 210" className="h-full w-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="AsyncGPUReadback 및 Job System Burst 병렬 파이프라인 흐름도">
+        <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="AsyncGPUReadback 및 Job System Burst 병렬 파이프라인 흐름도">
           <defs>
             <marker id="dd-arrow-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />

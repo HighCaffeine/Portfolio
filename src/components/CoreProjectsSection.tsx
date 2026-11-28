@@ -27,7 +27,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
             <article
               key={project.id}
               onClick={() => onSelectProject(project)}
-              className="print-card group cursor-pointer rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-300 hover:shadow-sm sm:p-6 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50"
+              className="print-card group cursor-pointer overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-blue-300 hover:shadow-sm sm:p-6 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50"
             >
               {/* Top Metadata */}
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -51,8 +51,8 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
               </div>
 
               {/* Body Grid */}
-              <div className="mt-4 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-                <div>
+              <div className="mt-4 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+                <div className="min-w-0 max-w-full">
                   <h3 className="text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600 sm:text-xl dark:text-slate-50 dark:group-hover:text-sky-400">
                     {project.title}
                   </h3>
@@ -98,7 +98,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
                   )}
                 </div>
 
-                <div className="space-y-3">
+                <div className="min-w-0 max-w-full space-y-3">
                   <ProjectThumbnail
                     title={project.title}
                     thumbnail={project.thumbnail}
