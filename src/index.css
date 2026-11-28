@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Consolas", "Pretendard Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+:root {
+  --font-mono: "Consolas", "Pretendard Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --svg-bg: #f8fafc;
+  --svg-card: #ffffff;
+  --svg-surface: #f1f5f9;
+  --svg-border: #cbd5e1;
+  --svg-text: #0f172a;
+  --svg-muted: #64748b;
+  --svg-primary: #2563eb;
+  --svg-primary-soft: #dbeafe;
+  --svg-emerald: #059669;
+  --svg-emerald-soft: #d1fae5;
+  --svg-amber: #d97706;
+  --svg-amber-soft: #fef3c7;
+  --svg-rose: #e11d48;
+  --svg-rose-soft: #ffe4e6;
+}
+
+.dark {
+  --svg-bg: #0b0f17;
+  --svg-card: #111827;
+  --svg-surface: #1e293b;
+  --svg-border: #334155;
+  --svg-text: #f8fafc;
+  --svg-muted: #94a3b8;
+  --svg-primary: #38bdf8;
+  --svg-primary-soft: #0c4a6e;
+  --svg-emerald: #34d399;
+  --svg-emerald-soft: #064e3b;
+  --svg-amber: #fbbf24;
+  --svg-amber-soft: #78350f;
+  --svg-rose: #fb7185;
+  --svg-rose-soft: #881337;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering blueprint grid for SVG containers */
+.eng-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .eng-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+}
+
+/* Print / PDF Export Styles */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  :root,
+  .dark {
+    --svg-bg: #f8fafc !important;
+    --svg-card: #ffffff !important;
+    --svg-surface: #f1f5f9 !important;
+    --svg-border: #cbd5e1 !important;
+    --svg-text: #0f172a !important;
+    --svg-muted: #475569 !important;
+    --svg-primary: #1d4ed8 !important;
+    --svg-primary-soft: #dbeafe !important;
+    --svg-emerald: #047857 !important;
+    --svg-emerald-soft: #d1fae5 !important;
+    --svg-amber: #b45309 !important;
+    --svg-amber-soft: #fef3c7 !important;
+    --svg-rose: #be123c !important;
+    --svg-rose-soft: #ffe4e6 !important;
+    color-scheme: light !important;
+  }
+
+  html,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-reset-layout {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+  }
+
+  .print-page-break {
+    break-before: page !important;
+  }
+
+  a {
+    color: #1d4ed8 !important;
+    text-decoration: none !important;
+  }
+}
