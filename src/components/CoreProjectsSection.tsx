@@ -15,13 +15,14 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
           Core Server &amp; Network Projects
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          분산 C++ IOCP 서버, Redis 데이터 무결성, 저지연 프로토콜 및 멀티스레드 병렬 최적화 대표 프로젝트
+          분산 C++ IOCP 서버, Redis 데이터 무결성, 저지연 프로토콜과 멀티스레드 병렬 최적화를 구현한 대표 프로젝트입니다
         </p>
       </div>
 
       <div className="mt-6 space-y-7">
         {CORE_PROJECTS.map((project) => {
           const hasNotionUrl = Boolean(project.notionUrl.trim());
+          const primaryThumbnail = project.thumbnail.trim();
 
           return (
             <article
@@ -101,7 +102,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
                 <div className="min-w-0 max-w-full space-y-3">
                   <ProjectThumbnail
                     title={project.title}
-                    thumbnail={project.thumbnail}
+                    thumbnail={primaryThumbnail}
                     previewVariant={project.previewVariant}
                   />
 

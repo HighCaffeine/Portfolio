@@ -9,7 +9,7 @@ export function OverviewStackSection() {
           Overview &amp; Stack
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          엔지니어링 설계 철학, 실패 극복 사례 및 핵심 기술 스택 적용 근거
+          엔지니어링 설계 철학과 시행착오 극복 사례, 그리고 핵심 기술 스택을 선택한 근거를 정리했습니다
         </p>
       </div>
 

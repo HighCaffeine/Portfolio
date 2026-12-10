@@ -12,13 +12,20 @@ export type PreviewVariant =
   | 'pc-provisioning'
   | 'wak-ent-story'
   | 'monster-hair-salon'
-  | 'exorcister-audio';
+  | 'exosister-audio';
 
 export type DeepDiveDiagramId =
   | 'distributed-lobby-redis'
   | 'ring-buffer-rapidjson'
   | 'authoritative-trade-acid'
   | 'async-gpu-job-burst';
+
+export interface AwardItem {
+  title: string;
+  prize: string;
+  date: string;
+  project?: string;
+}
 
 export interface ProfileData {
   name: string;
@@ -29,11 +36,7 @@ export interface ProfileData {
   githubUrl: string;
   email: string;
   notionUrl: string;
-  award: {
-    title: string;
-    prize: string;
-    date: string;
-  };
+  awards: AwardItem[];
   education: string[];
 }
 
@@ -65,10 +68,51 @@ export interface TroubleshootingItem {
   result: string;
 }
 
+export interface InlineImage {
+  /** public/ 기준 상대 경로 (예: "images/project-run-timesync.webp") */
+  src: string;
+  /** 이미지 설명 캡션 */
+  caption: string;
+}
+
+export interface ArchitectureDetailItem {
+  text: string;
+  images?: InlineImage[];
+}
+
+export type ArchitectureDetailEntry = string | ArchitectureDetailItem;
+
+export interface ArchitectureItem {
+  title: string;
+  description?: string;
+  subItems?: string[];
+  images?: InlineImage[];
+}
+
+export interface ArchitectureGroup {
+  groupTitle?: string;
+  items: ArchitectureItem[];
+}
+
+export interface ProjectDetailPart {
+  id: string;
+  badge: string;
+  tabLabel: string;
+  title: string;
+  accent: 'blue' | 'emerald';
+  role: string;
+  overview: string[];
+  techRationale: { name: string; reason: string }[];
+  architectureGroups: ArchitectureGroup[];
+  troubleshooting: TroubleshootingItem[];
+}
+
 export interface ProjectItem {
   id: string;
   category: ProjectCategory;
+  additionalCategories?: Exclude<ArchiveCategory, 'all'>[];
   categoryLabel: string;
+  awardLabel?: string;
   isRepresentative?: boolean;
   title: string;
   subtitle: string;
@@ -84,7 +128,7 @@ export interface ProjectItem {
   }[];
   metrics: string[];
   previewVariant: PreviewVariant;
-  /** public/images/ 기준 상대 경로 (예: "images/project-run.png"). 비어 있으면 맞춤형 SVG 프리뷰 표시 */
+  /** public/images/ 기준 상대 경로 (예: "images/project-run-toon-result.webp"). 비어 있으면 맞춤형 SVG 프리뷰 표시 */
   thumbnail: string;
   githubUrl: string;
   extraGithubUrls?: { label: string; url: string }[];
@@ -93,9 +137,11 @@ export interface ProjectItem {
   details: {
     overview: string[];
     techRationale: { name: string; reason: string }[];
-    architecture: string[];
+    architecture: ArchitectureDetailEntry[];
     troubleshooting: TroubleshootingItem[];
   };
+  /** 2개 이상 전문 파트로 구분되는 프로젝트용 상세 데이터 (웹 모달 및 PDF 뷰 양쪽에서 활용) */
+  detailParts?: ProjectDetailPart[];
 }
 
 export interface DeepDiveItem {

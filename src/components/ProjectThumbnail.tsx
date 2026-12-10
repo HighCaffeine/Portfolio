@@ -1,55 +1,50 @@
 import { useState } from 'react';
 import type { PreviewVariant } from '../types/portfolio';
+import { resolvePublicAssetUrl } from '../utils/assetUrl';
 import { ProjectPreviewSvg } from './ProjectPreviewSvg';
 
 interface ProjectThumbnailProps {
   title: string;
   thumbnail: string;
   previewVariant: PreviewVariant;
-  compact?: boolean;
+  fallback?: 'svg' | 'none';
+  className?: string;
 }
 
 export function ProjectThumbnail({
   title,
   thumbnail,
   previewVariant,
-  compact = false,
+  fallback = 'svg',
+  className = '',
 }: ProjectThumbnailProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  const normalized = thumbnail.trim().replace(/^\/+/, '');
-  const resolvedSrc = normalized
-    ? /^https?:\/\//i.test(normalized)
-      ? normalized
-      : `${import.meta.env.BASE_URL}${normalized}`
-    : '';
+  const resolvedSrc = resolvePublicAssetUrl(thumbnail);
+  const showImage = Boolean(resolvedSrc) && failedSrc !== resolvedSrc;
 
-  const showImage = Boolean(resolvedSrc) && !imgFailed;
+  if (!showImage && fallback === 'none') {
+    return null;
+  }
 
   return (
     <div
-      className={`eng-grid-bg relative w-full max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-[#0B0F17] ${
+      className={`${
         showImage
-          ? compact
-            ? 'h-32'
-            : 'h-44 sm:h-48'
-          : compact
-            ? 'sm:h-32'
-            : 'sm:h-48'
-      }`}
+          ? 'aspect-video relative w-full max-w-full overflow-hidden rounded-lg border border-slate-200/90 bg-slate-100/70 ring-1 ring-inset ring-slate-900/5 dark:border-slate-700/80 dark:bg-[#0B0F17] dark:ring-white/5'
+          : 'eng-grid-bg aspect-video relative flex w-full max-w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200/90 bg-slate-50/90 p-2.5 sm:p-3 dark:border-slate-800 dark:bg-[#0B0F17]'
+      } ${className}`.trim()}
     >
       {showImage ? (
         <img
           src={resolvedSrc}
-          alt={`${title} 썸네일`}
-          onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover"
+          alt={`${title} 대표 썸네일`}
+          onError={() => setFailedSrc(resolvedSrc)}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
           loading="lazy"
         />
       ) : (
-        <div className="w-full max-w-full p-2.5 sm:flex sm:h-full sm:items-center sm:justify-center sm:p-3">
-          <ProjectPreviewSvg variant={previewVariant} />
-        </div>
+        <ProjectPreviewSvg variant={previewVariant} />
       )}
     </div>
   );

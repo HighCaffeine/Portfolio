@@ -46,6 +46,7 @@ export function MobileHeader({
             <button
               type="button"
               onClick={onPrint}
+              title="상세 모달(아키텍처·트러블슈팅)과 다이어그램을 모두 펼친 A4 전체 포트폴리오로 인쇄/저장합니다"
               className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white dark:bg-sky-500 dark:text-slate-950"
             >
               <FileDown className="h-3.5 w-3.5" />
@@ -78,8 +79,8 @@ export function MobileHeader({
         </nav>
       </header>
 
-      {/* Mobile Profile Summary + Print Header (Visible on <lg and always in Print) */}
-      <section className="print-card border-b border-slate-200 bg-white px-4 py-6 lg:hidden print:block print:border-b-2 print:border-slate-300 print:px-0 print:py-4 dark:border-slate-800 dark:bg-[#0F1522]">
+      {/* Mobile Profile Summary (Visible on <lg) */}
+      <section className="border-b border-slate-200 bg-white px-4 py-6 lg:hidden dark:border-slate-800 dark:bg-[#0F1522]">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -120,11 +121,26 @@ export function MobileHeader({
             <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
                 <Award className="h-3.5 w-3.5" />
-                수상 경력 ({PROFILE.award.date})
+                수상 경력 (AWARDS)
               </p>
-              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {PROFILE.award.title} {PROFILE.award.prize}
-              </p>
+              <ul className="mt-1.5 space-y-1.5 text-sm leading-snug text-slate-900 dark:text-slate-100">
+                {PROFILE.awards.map((award) => (
+                  <li key={`${award.title}-${award.date}`} className="font-semibold">
+                    <span>
+                      {award.title} {award.prize}
+                    </span>{' '}
+                    <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                      ({award.date})
+                    </span>
+                    {award.project && (
+                      <span className="font-mono text-xs font-normal text-slate-600 dark:text-slate-400">
+                        {' '}
+                        — 프로젝트: {award.project}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">

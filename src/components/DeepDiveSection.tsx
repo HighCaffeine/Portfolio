@@ -10,7 +10,7 @@ export function DeepDiveSection() {
           Architecture Deep Dive
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          서버 분산 인증·메모리 재사용·트랜잭션 원자성·비동기 병렬 처리의 핵심 메커니즘 시각화
+          분산 인증, 메모리 재사용, 트랜잭션 원자성과 비동기 병렬 처리의 핵심 동작 구조를 정리했습니다
         </p>
       </div>
 

@@ -51,20 +51,32 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
           </p>
         </div>
 
-        {/* Award Highlight Badge */}
+        {/* Awards Highlight Badge */}
         <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
               <Award className="h-3.5 w-3.5" />
-              AWARD · {PROFILE.award.date}
+              AWARDS
             </span>
           </div>
-          <p className="mt-1.5 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
-            {PROFILE.award.title}
-          </p>
-          <p className="mt-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
-            {PROFILE.award.prize}
-          </p>
+          <ul className="mt-2 divide-y divide-emerald-200/70 dark:divide-emerald-500/20">
+            {PROFILE.awards.map((award) => (
+              <li key={`${award.title}-${award.date}`} className="py-2 first:pt-0 last:pb-0">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <span>{award.prize}</span>
+                  <span className="shrink-0 opacity-85">{award.date}</span>
+                </div>
+                <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                  {award.title}
+                </p>
+                {award.project && (
+                  <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                    프로젝트: {award.project}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Education & Military */}
@@ -184,12 +196,16 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
           <button
             type="button"
             onClick={onPrint}
+            title="상세 모달(아키텍처·트러블슈팅)과 다이어그램을 모두 펼친 A4 전체 포트폴리오로 인쇄/저장합니다"
             className="inline-flex items-center justify-center gap-1.5 rounded-md bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             <FileDown className="h-3.5 w-3.5" />
             PDF 저장
           </button>
         </div>
+        <p className="mt-2 text-center font-mono text-[10.5px] leading-tight text-slate-500 dark:text-slate-400">
+          PDF 저장 시 상세 아키텍처·트러블슈팅이 전체 포함됩니다
+        </p>
       </div>
     </aside>
   );

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { DeepDiveDiagramId } from '../types/portfolio';
 
 interface DeepDiveDiagramsProps {
@@ -5,15 +6,21 @@ interface DeepDiveDiagramsProps {
 }
 
 export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
+  const uid = useId().replace(/:/g, '');
+  const arrow1Id = `${uid}-dd-arrow-1`;
+  const arrow1eId = `${uid}-dd-arrow-1e`;
+  const arrow3Id = `${uid}-dd-arrow-3`;
+  const arrow4Id = `${uid}-dd-arrow-4`;
+
   switch (diagramId) {
     case 'distributed-lobby-redis':
       return (
         <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="분산 로비-게임 서버 및 Redis TTL 2차 인증 흐름도">
           <defs>
-            <marker id="dd-arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id={arrow1Id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
             </marker>
-            <marker id="dd-arrow-1e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id={arrow1eId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-emerald)" />
             </marker>
           </defs>
@@ -22,14 +29,14 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <text x="63" y="50" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Client</text>
           <text x="63" y="70" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">DNS Lookup</text>
 
-          <line x1="114" y1="55" x2="162" y2="55" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#dd-arrow-1)" />
+          <line x1="114" y1="55" x2="162" y2="55" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrow1Id})`} />
           <text x="138" y="45" textAnchor="middle" fill="var(--svg-primary)" fontSize="11" fontWeight="600" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">1. Auth</text>
 
           <rect x="166" y="20" width="144" height="70" rx="7" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.4" />
           <text x="238" y="49" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Central Lobby</text>
           <text x="238" y="71" textAnchor="middle" fill="var(--svg-primary)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Dynamic Spawn</text>
 
-          <line x1="310" y1="55" x2="358" y2="55" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#dd-arrow-1)" />
+          <line x1="310" y1="55" x2="358" y2="55" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrow1Id})`} />
           <text x="334" y="45" textAnchor="middle" fill="var(--svg-primary)" fontSize="11" fontWeight="600" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">3. Route</text>
 
           <rect x="362" y="20" width="146" height="70" rx="7" fill="var(--svg-card)" stroke="var(--svg-emerald)" strokeWidth="1.4" />
@@ -40,8 +47,8 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <text x="337" y="153" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Redis In-Memory Store</text>
           <text x="337" y="175" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11.5" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">2. SETEX 60s  |  4. GET &amp; DEL</text>
 
-          <line x1="238" y1="90" x2="238" y2="124" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd="url(#dd-arrow-1e)" />
-          <line x1="435" y1="90" x2="435" y2="124" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd="url(#dd-arrow-1e)" />
+          <line x1="238" y1="90" x2="238" y2="124" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd={`url(#${arrow1eId})`} />
+          <line x1="435" y1="90" x2="435" y2="124" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd={`url(#${arrow1eId})`} />
         </svg>
       );
 
@@ -87,7 +94,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
       return (
         <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="권위형 거래 서버 Deque 사전 시뮬레이션 및 Redis MULTI/EXEC 흐름도">
           <defs>
-            <marker id="dd-arrow-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id={arrow3Id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
             </marker>
           </defs>
@@ -96,7 +103,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <text x="67" y="99" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Confirm A+B</text>
           <text x="67" y="121" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">IOCP Server</text>
 
-          <line x1="122" y1="105" x2="158" y2="105" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#dd-arrow-3)" />
+          <line x1="122" y1="105" x2="158" y2="105" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrow3Id})`} />
 
           <rect x="162" y="44" width="154" height="122" rx="8" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.4" />
           <text x="239" y="76" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Deque Pre-Sim</text>
@@ -123,7 +130,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
       return (
         <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="AsyncGPUReadback 및 Job System Burst 병렬 파이프라인 흐름도">
           <defs>
-            <marker id="dd-arrow-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id={arrow4Id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
             </marker>
           </defs>
@@ -136,7 +143,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <text x="69" y="148" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Main Thread</text>
           <text x="69" y="168" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">No Stall</text>
 
-          <line x1="126" y1="58" x2="162" y2="58" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#dd-arrow-4)" />
+          <line x1="126" y1="58" x2="162" y2="58" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrow4Id})`} />
 
           <rect x="166" y="20" width="184" height="168" rx="8" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.4" />
           <text x="258" y="48" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Job + Burst</text>
@@ -150,7 +157,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <rect x="180" y="140" width="156" height="32" rx="5" fill="var(--svg-card)" stroke="var(--svg-emerald)" strokeWidth="1" />
           <text x="258" y="161" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Parallel Compare</text>
 
-          <line x1="350" y1="104" x2="384" y2="104" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd="url(#dd-arrow-4)" />
+          <line x1="350" y1="104" x2="384" y2="104" stroke="var(--svg-emerald)" strokeWidth="1.6" markerEnd={`url(#${arrow4Id})`} />
 
           <rect x="388" y="46" width="120" height="116" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.4" />
           <text x="448" y="86" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Jaccard</text>

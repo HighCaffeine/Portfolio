@@ -34,11 +34,19 @@ export const PROFILE: ProfileData = {
   // 추후 노션 공개 URL을 채우면 사이드바 버튼이 즉시 표시됩니다.
   // 예: https://gigantic-end-0f0.notion.site/42663b92a03c81548d9ff343c640a798
   notionUrl: '',
-  award: {
-    title: '청강문화산업대학교 & 스마일게이트 산학 협업 샌드박스 게임 개발 프로젝트',
-    prize: '「창의상」 수상',
-    date: '2025.07',
-  },
+  awards: [
+    {
+      title: '네오위즈 졸업작품 전시회',
+      prize: '「Creative상」 수상',
+      date: '2026',
+      project: 'Monster Hair Salon',
+    },
+    {
+      title: '청강문화산업대학교 & 스마일게이트 산학 협업 샌드박스 게임 개발 프로젝트',
+      prize: '「창의상」 수상',
+      date: '2025.07',
+    },
+  ],
   education: [
     '청강문화산업대학교 게임콘텐츠스쿨 게임전공 (2022.02 ~ 2027.02 졸업 예정)',
     '부산남일고등학교 졸업',
@@ -51,7 +59,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
     id: 'why-full-pipeline',
     label: 'ENGINEERING PHILOSOPHY',
     title: '왜 서버·클라이언트·사운드를 모두 다루었는가?',
-    lead: '주력은 C++ 비동기 게임 서버와 데이터 무결성 설계이며, 서비스 병목을 끝까지 검증·해결하기 위해 인접 영역으로 역량을 확장했습니다.',
+    lead: '주력은 C++ 비동기 게임 서버와 데이터 무결성 설계입니다. 서비스 병목을 끝까지 직접 검증하고 해결하기 위해 인접 영역까지 역량을 넓혔습니다.',
     bullets: [
       {
         keyword: '서버 동기화 끝단 검증',
@@ -128,7 +136,7 @@ export const TECH_STACKS: TechStackRow[] = [
       {
         name: 'URP Shader · Lighting · Stencil',
         evidence:
-          'URP Render Asset 스텐실 버퍼 아웃라인, 커스텀 툰 쉐이더·갓레이 및 2.5D 다중 광원 라이팅 최적화',
+          'URP Render Asset 스텐실 버퍼 아웃라인, M_LitRawImage_URP·SpriteSkewShadow·WorldFogObject 커스텀 셰이더, MaterialPropertyBlock 및 TimeOfDay 2.5D 라이팅 파이프라인',
       },
     ],
   },
@@ -139,7 +147,7 @@ export const TECH_STACKS: TechStackRow[] = [
       {
         name: 'FMOD Studio · Wwise · Cakewalk',
         evidence:
-          'FMOD Studio 이벤트·파라미터 아키텍처 구축 및 메모리 최적화, Wwise RTPC·SoundBank·3D Spatialization 기반 Unity 연동 파이프라인 이해, Cakewalk 믹싱·마스터링',
+          '5대 카테고리 SFX 제작 및 DAW 믹싱·마스터링, 5종 SoundDataSO·4채널 VCA·스냅샷 덕킹, 한글 연음·억양 기반 대사 보이스 생성기 구현, Wwise RTPC·SoundBank·3D Spatialization 이해',
       },
       {
         name: 'Python · Discord API · GAS',
@@ -184,10 +192,10 @@ export const CORE_PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      '2인 실시간 협동 탈출 액션 게임의 분산 멀티플레이 서버와 라이브 운영 인프라를 총괄 설계·구현한 대표 프로젝트입니다. 전용 PC 중앙 로비 서버와 DNS를 구축해 게임 서버 포화 시 신규 게임 서버 인스턴스를 동적 할당하는 분산 구조를 설계했으며, 원형 버퍼 기반 TCP 패킷 최적화와 Redis 60초 TTL 일회성 토큰 2차 검증, UNIX 타임스탬프 기반 RTT/Offset 보정 및 데드레커닝을 구현했습니다.',
+      '2인 실시간 협동 탈출 액션 게임의 분산 멀티플레이 서버와 라이브 운영 인프라를 총괄 설계·구현한 대표 프로젝트입니다. 전용 PC에 중앙 로비 서버와 DNS를 구축해 게임 서버 포화 시 신규 인스턴스를 동적 할당하는 분산 구조를 만들었습니다. 또한 원형 버퍼 기반 TCP 패킷 최적화, Redis 60초 TTL 일회성 토큰 2차 검증, UNIX 타임스탬프 기반 RTT/Offset 보정 및 데드레커닝을 구현했습니다.',
     metrics: ['RTT 14ms · Offset -6ms', 'Redis 60초 TTL 2차 검증', '1만 건 RapidJSON 벤치마크'],
     previewVariant: 'project-run',
-    thumbnail: '', // 실제 이미지 배치 시 예: "images/project-run.png"
+    thumbnail: 'images/project-run-toon-result.webp',
     githubUrl: 'https://github.com/HighCaffeine/ProjectRun',
     extraGithubUrls: [
       { label: 'Server Repo', url: 'https://github.com/HighCaffeine/ProjectRunServer' },
@@ -197,7 +205,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
     details: {
       overview: [
         '2인 실시간 협동 탈출 액션 게임(청강문화산업대학교 졸업작품 1학기)의 분산 서버 아키텍처, 네트워크 동기화, 클라우드 배포 파이프라인 및 클라이언트 코어 툴을 총괄 설계·구현했습니다.',
-        '전용 PC에 중앙 로비 서버를 구축하고 DNS를 도입해 하드코딩 IP 종속성을 제거했으며, 게임 서버 수용량 포화 시 신규 게임 서버 인스턴스를 동적으로 할당·접속 처리하는 로비 분배 로직을 구현했습니다.',
+        '전용 PC에 중앙 로비 서버와 DNS를 구축해 하드코딩 IP 종속성을 제거했습니다. 게임 서버 수용량이 포화되면 신규 게임 서버 인스턴스를 동적으로 할당해 접속을 이어주는 로비 분배 로직도 구현했습니다.',
       ],
       techRationale: [
         {
@@ -206,51 +214,91 @@ export const CORE_PROJECTS: ProjectItem[] = [
         },
         {
           name: 'RapidJSON (vs nlohmann/json 1만 건 벤치마크)',
-          reason: '인게임 기믹·맵 데이터 로딩 시 틱 레이트 저하를 방지하기 위해 임의 데이터 1만 건 파싱 벤치마크를 수행했고, 속도·할당 효율이 압도적으로 앞선 RapidJSON을 최종 채택했습니다.',
+          reason: '인게임 기믹·맵 데이터 로딩 시 틱 레이트 저하를 막기 위해 임의 데이터 1만 건 파싱 벤치마크를 진행했습니다. 비교 결과 속도와 메모리 할당 효율이 압도적으로 앞선 RapidJSON을 최종 채택했습니다.',
         },
         {
           name: 'Redis (60초 TTL 일회성 토큰)',
-          reason: '로비-게임 분산 서버 간 2차 세션 검증 시 디스크 I/O 없이 고속 조회하고, mt19937 난수 토큰을 60초 TTL로 관리 및 검증 허가 즉시 삭제하기 위해 도입했습니다.',
+          reason: '로비-게임 분산 서버 간 2차 세션 검증 시 디스크 I/O 없이 고속으로 조회하기 위해 도입했습니다. mt19937 난수 토큰을 60초 TTL로 관리하고, 검증을 통과하는 즉시 삭제해 재사용을 막았습니다.',
         },
         {
           name: 'Docker (Windows NanoServer) & Azure / GitHub Actions',
-          reason: '로컬과 클라우드 간 C++ 런타임·DLL(Sentry, RecastNavigation) 종속성 차이를 제거하고, Redis와 멀티 컨테이너 자동 배포 파이프라인을 구축하기 위해 채택했습니다.',
+          reason: '로컬과 클라우드 간 C++ 런타임·DLL(Sentry, RecastNavigation) 종속성 차이를 없애고, Redis와 멀티 컨테이너 자동 배포 파이프라인을 구축하기 위해 채택했습니다.',
         },
         {
           name: 'spdlog · Sentry · Slack/Discord Webhook (Observability & BTS)',
-          reason: '장기 가동 서버의 단일 로그 파일 비대화를 방지하기 위해 spdlog 일자별 로그 로테이션을 적용하고, 크래시 발생 시 Sentry 예외 수집과 최신 로그(Tail 15줄) Webhook 알림을 결합해 즉각적인 원인 역추적 체계를 구축했습니다.',
+          reason: '장기 가동 서버에서 단일 로그 파일이 비대해지는 것을 막기 위해 spdlog 일자별 로그 로테이션을 적용했습니다. 크래시가 발생하면 Sentry 예외 수집과 최신 로그(Tail 15줄) Webhook 알림이 함께 동작해 즉시 원인을 역추적할 수 있습니다.',
         },
       ],
       architecture: [
         '로비-게임 분산 서버: 전용 PC 중앙 로비 서버 + DNS 라우팅 + 기존 게임 서버 포화 시 신규 게임 서버 인스턴스 동적 할당 및 접속 인계',
         '원형 버퍼(Circular Buffer) 패킷 엔진: TCP 스트림 분절(Fragmentation)·병합(Coalescing)을 고정 버퍼 재사용으로 조립·처리해 동적 메모리 할당 제거',
         '2차 세션 무결성 검증: 로비 승인 시 mt19937 기반 난수 토큰을 Redis에 SETEX(60초 TTL) 저장 → 게임 서버 진입 시 검증 후 즉시 DEL 소비, 미인증 세션 강제 종료',
-        'UNIX 타임스탬프 동기화: 패킷 절대 시각 기반 RTT(14ms) / Offset(-6ms) 계측 및 클라이언트 보간·데드레커닝 적용',
-        '로깅 및 장애 트래킹(Observability) 파이프라인: spdlog 기반 일자별 서버 로그 파일 자동 분할·적재(장기 가동 시 단일 로그 비대화 방지 및 날짜별 장애 역추적) → 크래시/예외 발생 시 Sentry 수집 및 docker inspect + spdlog 최신 로그(Tail 15줄) Slack/Discord Webhook 실시간 알림 연동',
-        'DevOps CI/CD & 핫스왑 자동화: CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 배포, docker cp 기반 무재빌드 런타임 NavMesh 핫스왑',
-        '클라이언트 코어/그래픽스: 인게임 맵 에디터 툴, URP Render Asset 스텐실 아웃라인, 툰 쉐이더, 갓레이 최적화',
+        {
+          text: 'UNIX 타임스탬프 동기화: 패킷 절대 시각 기반 RTT(14ms) / Offset(-6ms) 계측 및 클라이언트 보간·데드레커닝 적용',
+          images: [
+            {
+              src: 'images/project-run-timesync.webp',
+              caption: '로비→게임 서버 핸드오버 토큰 및 TimeSync 실측 로그 (RTT 14ms, Offset -6ms)',
+            },
+          ],
+        },
+        '로깅 및 장애 트래킹(Observability): spdlog 일자별 서버 로그 분할·적재 → 크래시 시 Sentry 예외 수집 및 docker inspect + 최신 로그(Tail 15줄) Slack/Discord Webhook 실시간 알림 연동',
+        {
+          text: 'DevOps CI/CD & 핫스왑 자동화: CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 배포, docker cp 기반 무재빌드 런타임 NavMesh 핫스왑',
+          images: [
+            {
+              src: 'images/project-run-cicd.webp',
+              caption: 'GitHub Actions Server CI/CD & Docker Push 파이프라인 및 DLL 종속성 해결 이력',
+            },
+          ],
+        },
+        {
+          text: '클라이언트 코어/그래픽스: 인게임 맵 에디터 툴, URP Render Asset 스텐실 아웃라인, 툰 쉐이더, 갓레이 최적화',
+          images: [
+            {
+              src: 'images/project-run-editor.webp',
+              caption: 'Unity 커스텀 기믹 배치 팔레트 및 MapEditorTool 생산성 툴',
+            },
+            {
+              src: 'images/project-run-toon-result.webp',
+              caption: 'URP 툰 쉐이더 및 스텐실 아웃라인 인게임 적용 결과',
+            },
+            {
+              src: 'images/project-run-stencil-urp.webp',
+              caption: 'URP Render Objects 스텐실 버퍼 아웃라인 설정',
+            },
+            {
+              src: 'images/project-run-toonshader.webp',
+              caption: 'ToonShader_Ver3 URP Shader Graph',
+            },
+            {
+              src: 'images/project-run-godray.webp',
+              caption: 'GodRay URP Shader Graph (Simple Noise · Fresnel · Depth Fade)',
+            },
+          ],
+        },
       ],
       troubleshooting: [
         {
           title: 'TCP 패킷 분절·병합 및 메모리 할당 오버헤드로 인한 RTT 폭증 해결',
-          problem: '멀티플레이 테스트 중 RTT가 지속적으로 누적 증가하며 정상적인 실시간 조작이 불가능할 수준의 서버 지연이 발생했습니다.',
-          cause: '초기 GC·힙 할당 의심 후 실무자 피드백과 송수신 로그를 대조한 결과, 서버-클라이언트 간 패킷 처리 단위 불일치와 수신부 반복 할당·복사가 병목 원인으로 규명되었습니다.',
+          problem: '멀티플레이 테스트 중 RTT가 계속 누적되며 실시간 조작이 불가능할 정도로 서버 지연이 커졌습니다.',
+          cause: '초기에는 GC·힙 할당을 의심했으나 실무자 피드백과 송수신 로그를 대조한 결과, 서버-클라이언트 간 패킷 처리 단위 불일치와 수신부의 반복 할당·복사가 핵심 병목임을 확인했습니다.',
           solution: '고정 크기 원형 버퍼(Circular Buffer)를 도입해 버퍼 메모리를 재사용하고, TCP 스트림 내 분절·병합된 패킷을 경계 단위로 일괄 조립·디스패치하도록 전면 리팩토링했습니다.',
-          result: '불필요한 동적 메모리 할당을 제거해 RTT 누적 병목을 안정적으로 해소했으며, 저수준 자료구조 기반 메모리 재사용이 실시간 서버 지연에 미치는 결정적 영향을 검증했습니다.',
+          result: '불필요한 동적 메모리 할당을 제거해 RTT 누적 병목을 해소했고, 저수준 자료구조 기반 메모리 재사용이 실시간 서버 지연에 미치는 영향을 직접 검증했습니다.',
         },
         {
           title: '분산 로비-게임 서버 우회 접속 차단 및 지터링 보정',
-          problem: '패킷 변조로 로비를 우회해 게임 룸에 무단 침입할 수 있는 취약점과, 네트워크 지연 구간에서 캐릭터 위치가 끊기는 지터링 현상이 확인되었습니다.',
+          problem: '패킷을 변조해 로비를 우회하고 게임 룸에 무단 침입할 수 있는 취약점과, 지연 구간에서 캐릭터 위치가 끊기는 지터링 현상이 확인되었습니다.',
           cause: '게임 서버 진입 시 로비 인가 이력을 저지연으로 교차 검증할 토큰 계층이 없었고, 단순 좌표 덮어쓰기로는 프레임·지연 편차를 흡수할 수 없었습니다.',
           solution: 'Redis 60초 TTL 일회성 토큰(mt19937 난수·허가 즉시 삭제) 2차 인증을 도입하고, UNIX 타임스탬프 기반 RTT(14ms)/Offset(-6ms) 산출 및 데드레커닝 보간을 적용했습니다.',
-          result: '입장 지연 없이 무단 접속을 원천 차단하고, 지연 변동 환경에서도 부드러운 이동 동기화 품질을 확보했습니다.',
+          result: '입장 지연 없이 무단 접속을 원천 차단했고, 지연이 변동되는 환경에서도 부드러운 이동 동기화 품질을 확보했습니다.',
         },
         {
           title: 'Azure 수동 배포 누락·크래시 인지 지연 해소(일자별 로깅·BTS 구축) 및 맵 핫스왑 자동화',
-          problem: 'C++ 바이너리·의존 DLL·NavMesh 수동 배포 과정에서 파일 누락이 잦았고, 장기 가동 시 단일 로그 비대화 및 원격 크래시 발생 시 수동 접속 전까지 원인 파악이 지연되었으며 맵 수정마다 도커 이미지를 전체 재빌드해야 했습니다.',
-          cause: '빌드·배포 자동화와 일자별 로그 분리·예외 수집·실시간 알림(Observability/BTS)·맵 데이터 갱신 파이프라인이 체계화되어 있지 않았습니다.',
-          solution: 'CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 CI/CD와 docker cp 기반 NavMesh 핫스왑을 구축하고, spdlog 일자별 로그 분리로 날짜별 장애 이력 추적성을 확보한 뒤 크래시 직전 로그(Tail 15줄)와 Sentry/Slack·Discord Webhook BTS를 연계했습니다.',
-          result: '배포 소요 시간을 초 단위로 단축했으며, spdlog 일자별 로그 분리로 날짜별 장애 이력 추적성을 확보하고 크래시 직전 로그(15줄)와 Sentry/Webhook BTS를 연계해 원격 접속 없이도 즉시 원인 파악이 가능하도록 개선했습니다.',
+          problem: 'C++ 바이너리·의존 DLL·NavMesh를 수동 배포하면서 파일 누락이 잦았고, 장기 가동 시 단일 로그 비대화·원격 크래시 파악 지연 문제가 겹쳤습니다. 맵을 수정할 때마다 도커 이미지를 통째로 재빌드해야 하는 비효율도 있었습니다.',
+          cause: '빌드·배포 자동화, 일자별 로그 분리·예외 수집·실시간 알림(Observability/BTS), 맵 데이터 갱신 파이프라인이 체계화되어 있지 않았습니다.',
+          solution: 'CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 CI/CD와 docker cp 기반 NavMesh 핫스왑을 구축했습니다. 이어 spdlog 일자별 로그를 분리하고 크래시 직전 로그(Tail 15줄)를 Sentry 및 Slack/Discord Webhook BTS와 연동했습니다.',
+          result: '배포 소요 시간을 초 단위로 줄이고 날짜별 장애 이력 추적성을 확보했습니다. 원격 서버에 직접 접속하지 않아도 Webhook 알림과 크래시 직전 로그(15줄)만으로 즉시 원인을 파악할 수 있게 되었습니다.',
         },
       ],
     },
@@ -285,7 +333,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       '온라인 게임 경제 시스템에서 치명적인 아이템 복사·증발 및 패킷 변조 어뷰징을 원천 차단하기 위해 설계·구현한 권위형 거래 서버입니다. 양측 확정 시 DB 접근 전 Deque 기반 서버 메모리 인벤토리 사전 시뮬레이션과 Redis MULTI/EXEC 단일 트랜잭션을 적용했습니다.',
     metrics: ['DB 접근 전 100% 사전 차단', 'Redis MULTI/EXEC 원자성', '권위형 IOCP 거래 제어'],
     previewVariant: 'item-trade',
-    thumbnail: '', // 예: "images/item-trade-server.png"
+    thumbnail: '',
     githubUrl: 'https://github.com/HighCaffeine/CKOnlineGameProgramming',
     youtubeUrl: 'https://youtu.be/eQ0fqWbNnHA',
     notionUrl: '',
@@ -315,17 +363,17 @@ export const CORE_PROJECTS: ProjectItem[] = [
       troubleshooting: [
         {
           title: '패킷 변조 어뷰징 및 인벤토리 슬롯 부족에 따른 아이템 증발 차단',
-          problem: '클라이언트가 거래 유효성을 판단하거나 서버가 단순 중계할 경우, 패킷 변조를 통한 아이템 복사나 인벤토리 공간 부족으로 인한 아이템 증발 리스크가 존재했습니다.',
-          cause: 'DB에 차감·지급을 순차 반영하기 전에 교환 결과의 최종 유효성을 검증하는 서버 메모리 계층이 부재했습니다.',
+          problem: '클라이언트가 거래 유효성을 판단하거나 서버가 단순 중계만 하면, 패킷 변조로 아이템을 복사하거나 인벤토리 공간 부족으로 아이템이 증발할 위험이 있었습니다.',
+          cause: 'DB에 차감·지급을 순차 반영하기 전에 교환 결과를 미리 검증하는 서버 메모리 계층이 없었습니다.',
           solution: '양측 Confirm 패킷 수신 후 서버가 Redis 인벤토리를 임시 Deque에 복제해 교환 완료 후 상태를 사전 시뮬레이션하고, 슬롯 부족 시 DB 접근 없이 즉시 거래를 취소하도록 구현했습니다.',
           result: '인벤토리 초과 예외와 패킷 변조 어뷰징을 DB 접근 전 단계에서 100% 차단했습니다.',
         },
         {
           title: '거래 도중 크래시·지연 시 발생하는 부분 갱신(데이터 불일치) 방지',
-          problem: 'A 유저 인벤토리에서 아이템이 차감된 직후 장애가 발생하면 B 유저에게 지급되지 않는 치명적 데이터 불일치 위험이 확인되었습니다.',
+          problem: 'A 유저 인벤토리에서 아이템이 차감된 직후 장애가 나면 B 유저에게 지급되지 않는 치명적인 데이터 불일치가 발생할 수 있었습니다.',
           cause: '두 유저의 인벤토리 업데이트가 개별 독립 쿼리로 분리되어 원자성이 보장되지 않았습니다.',
-          solution: '사전 검증 완료 거래에 대해 Redis MULTI로 양측 인벤토리 갱신 명령을 단일 트랜잭션 블록에 적재하고 EXEC로 일괄 커밋하도록 파이프라인을 설계했습니다.',
-          result: '예외 발생 시에도 양측 데이터가 동시에 반영되거나 전혀 반영되지 않는 경제 시스템 무결성을 확보했습니다.',
+          solution: '사전 검증을 통과한 거래만 Redis MULTI로 양측 인벤토리 갱신 명령을 단일 트랜잭션 블록에 적재하고 EXEC로 일괄 커밋하도록 파이프라인을 설계했습니다.',
+          result: '예외가 발생해도 양측 데이터가 동시에 반영되거나 전혀 반영되지 않도록 경제 시스템 무결성을 확보했습니다.',
         },
       ],
     },
@@ -360,14 +408,14 @@ export const CORE_PROJECTS: ProjectItem[] = [
       '버추얼 라이브 모션캡처 환경에서 초당 수십 프레임의 센서 데이터를 저지연으로 송출·동기화하기 위한 네트워크 최적화 및 에디터 툴 R&D 프로젝트입니다. MVN 바이너리 역직렬화, Protobuf IDL, 3-Tier 분산 아키텍처 기획 및 비동기 UDP 수신·3D 수학 보정 툴을 개발했습니다.',
     metrics: ['MVN 바이너리 · Protobuf IDL', '3-Tier 분산 아키텍처 기획', '논블로킹 UDP · RTT 계측'],
     previewVariant: 'mocap-rd',
-    thumbnail: '', // 예: "images/mocap-network-rd.png"
+    thumbnail: '',
     githubUrl: 'https://github.com/HighCaffeine/VirtualMotionCapture',
     youtubeUrl: '',
     notionUrl: '',
     details: {
       overview: [
-        '실제 버추얼 라이브 방송 환경 투입을 목표로 Xsens 모션캡처 장비의 고빈도 센서 데이터를 저지연 송출·수신하고 다양한 리깅 구조의 VRM 아바타에 실시간 동기화하는 1차 네트워크·툴링 R&D를 완료했습니다.',
-        '단일 클라이언트 실시간 동기화 프로토타입 검증을 마쳤으며, 설계해 둔 Protobuf IDL 스키마 실연동 및 3-Tier 다중 기기 송출 환경으로 단계적 고도화를 진행할 수 있도록 구조를 모듈화했습니다.',
+        '버추얼 라이브 방송 환경 투입을 목표로 Xsens 모션캡처 장비의 고빈도 센서 데이터를 저지연으로 송수신하고, 다양한 리깅 구조의 VRM 아바타에 실시간 동기화하는 1차 네트워크·툴링 R&D를 마쳤습니다.',
+        '단일 클라이언트 실시간 동기화 프로토타입 검증을 완료했습니다. 설계해 둔 Protobuf IDL 스키마 실연동과 3-Tier 다중 기기 송출 환경으로 단계적 고도화가 가능하도록 구조를 모듈화했습니다.',
       ],
       techRationale: [
         {
@@ -395,10 +443,10 @@ export const CORE_PROJECTS: ProjectItem[] = [
         },
         {
           title: '좌표계 불일치 관절 뒤틀림 및 센서 노이즈·아바타 교체 세팅 병목 해결',
-          problem: 'Xsens(오른손) 데이터를 Unity(왼손) 아바타에 적용 시 관절이 뒤틀렸고, 손 미세 떨림으로 카메라 멀미가 발생했으며 아바타 교체마다 Bone/BindPose를 수동 재설정해야 했습니다.',
+          problem: 'Xsens(오른손) 데이터를 Unity(왼손) 아바타에 적용하면 관절이 뒤틀리고, 손의 미세 떨림으로 카메라 멀미가 발생했습니다. 아바타를 교체할 때마다 Bone/BindPose를 수동으로 다시 잡아야 하는 병목도 있었습니다.',
           cause: '엔진 간 축 정의 및 기준·타겟 아바타 리깅 오프셋 차이, 노이즈 필터 부재, 씬 종속 수동 세팅 구조가 원인이었습니다.',
           solution: '축 변환 + Quaternion.Inverse 역연산 보정, SelfieCamController(wristDeadzone/pinchDeadzone) 필터, BoneRebinder·SensorEditorWindow(JSON 직렬화) 커스텀 툴을 구현했습니다.',
-          result: '다양한 VRM 아바타에 일관된 모션 매핑과 흔들림 없는 가상 짐벌 연출을 구현하고 아바타 교체 시 발생하던 수동 재설정 병목을 해소했습니다.',
+          result: '다양한 VRM 아바타에 일관된 모션 매핑과 흔들림 없는 가상 짐벌 연출을 구현했고, 아바타 교체 시 발생하던 수동 재설정 병목도 해소했습니다.',
         },
       ],
     },
@@ -433,7 +481,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       '플레이어가 실시간으로 그린 도안을 판정해 무기를 생성하는 2D 드로잉 액션 게임의 코어 아키텍처와 병렬 연산 최적화를 주도했습니다. 2주 비교 검증으로 자카드 유사도를 채택하고 AsyncGPUReadback + Job System·Burst 멀티스레드 처리로 실시간 병목을 해결했습니다.',
     metrics: ['AsyncGPUReadback + Job/Burst', '2주 비교 검증 → 자카드 채택', 'Douglas-Peucker · EdgeCollider2D'],
     previewVariant: 'coloring-nightmare',
-    thumbnail: '', // 예: "images/coloring-nightmare.png"
+    thumbnail: '',
     githubUrl: 'https://github.com/HighCaffeine/ColoringNightmare',
     youtubeUrl: 'https://youtu.be/S8MezkMypk8',
     notionUrl: '',
@@ -483,6 +531,253 @@ export const CORE_PROJECTS: ProjectItem[] = [
 
 export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   {
+    id: 'monster-hair-salon',
+    category: 'audio',
+    additionalCategories: ['award'],
+    categoryLabel: 'Audio · TA',
+    awardLabel: '네오위즈 졸업작품 전시회 「Creative상」 수상 (2026)',
+    title: 'Monster Hair Salon',
+    subtitle:
+      '데이터 주도 Unity–FMOD 오디오 시스템(한글 연음 보이스·동적 UI 바인더) & 2.5D URP 라이팅·커스텀 셰이더 파이프라인',
+    period: '2026.07 ~ 2026.11',
+    status: '개발 완료',
+    role: '테크니컬 오디오 디렉터 & 테크니컬 아티스트 (TA)',
+    tags: [
+      'Unity URP',
+      'FMOD Studio',
+      '5종 SoundDataSO · VCA',
+      'Custom Shader · MPB',
+      'Editor Snapshot · Addressables',
+    ],
+    summary:
+      '데이터 주도 Unity–FMOD 파이프라인(5종 SoundDataSO·4채널 VCA·스냅샷 덕킹)과 한글 연음·억양 기반 대사 보이스 생성기, 동적 UI 사운드 자동 바인더를 구축했습니다. 아울러 TimeOfDay 2.5D 라이팅·커스텀 셰이더(갓레이·기울임 그림자·월드 포그), 원본 씬 스냅샷 에디터 툴 및 Addressables RenderTexture 진단·복구 시스템을 구현해 전시 빌드를 완성했습니다.',
+    metrics: [
+      '네오위즈 「Creative상」 수상 (2026)',
+      'FMOD 파이프라인 · 한글 연음 보이스',
+      '2.5D URP 셰이더 · 에디터 스냅샷 툴',
+    ],
+    previewVariant: 'monster-hair-salon',
+    thumbnail: '',
+    githubUrl: '',
+    youtubeUrl: '',
+    notionUrl: '',
+    details: {
+      overview: [
+        '2.5D 미용실 경영·전투 게임에서 테크니컬 오디오 디렉터(Part 1)와 테크니컬 아티스트(Part 2) 역할을 겸하며 사운드 제작·믹싱/마스터링, 데이터 주도 Unity–FMOD 파이프라인, 2.5D URP 라이팅·커스텀 셰이더, 아티스트용 에디터 툴 및 빌드 렌더링 진단·복구 시스템을 총괄 구현해 네오위즈 졸업작품 전시회 「Creative상」(2026)을 수상했습니다.',
+      ],
+      techRationale: [
+        {
+          name: 'FMOD Studio & VCA 라우팅 / 5종 SoundDataSO + 정적 파사드',
+          reason:
+            'ToolSpeed, IsCutting, Regrow_Type, BossPhase, IsShadow 등 게임 상태를 파라미터·스냅샷·4채널 VCA(VCA_Master/BGM/SFX/UI)로 제어하고, Battle·BGM·HairSalon·UI·Voice 5개 SoundDataSO와 SoundManager/SoundEvents 정적 계층으로 오디오 에셋과 로직을 완전히 분리했습니다.',
+        },
+        {
+          name: 'ScriptableObject 프리셋 · TimeOfDayEditor & URP 커스텀 셰이더 · MaterialPropertyBlock',
+          reason:
+            'TimeOfDayLightPreset·TimeOfDayScheduleData·TimeOfDayEditor로 4단계 조명과 방향별(Diagonal/Down/Right)·성급·전투 라이트를 즉시 프리뷰·튜닝할 수 있게 했고, M_LitRawImage_URP·SpriteSkewShadow.shader·WorldFogObject.shader·RendererFeatureToggle과 MaterialPropertyBlock으로 저비용 실시간 제어를 구현했습니다.',
+        },
+      ],
+      architecture: [
+        'Part 1 (Technical Audio): 5대 카테고리 SFX·대사 제작 및 DAW 믹싱·마스터링, dialogueLayer·demonBossP3IaidoDuckSnapshot 스냅샷 덕킹, 한글 연음·억양 계산 대사 보이스 생성기(_dialogueGeneration 세대 토큰), UIButtonSoundBinder 동적 자동 바인딩, CoGroggySlowMoAudio 테이프 스톱 & 15초 IaidoDuckWatchdogRoutine, HandleLoopSound 수명주기 관리',
+        'Part 2 (2.5D URP TA & Rendering): TimeOfDayLightingController 시간대·영업·성급·전투 통합 제어, MaterialPropertyBlock 기반 갓레이·WindowLightCookie·SpriteSkewShadow·WorldFogObject 셰이더 파이프라인, EditorSceneSnapshot 원본 씬 복구 에디터 툴, MonsterCameraBinder 런타임 단일 RT 및 [BeautyDiag] 빌드 자동 진단 시스템',
+      ],
+      troubleshooting: [
+        {
+          title: '[Audio] 씬 전환 오디오 누수 및 UI·전투 사운드 중첩 재생 해결',
+          problem:
+            '씬 전환 시 대사·루프 사운드가 조기 재생되거나 잔류하고, 몬스타그램 UI 댓글/뒤로가기 및 전투 그로기·공격 구간에서 효과음이 중복 재생되거나 SmartPhoneUI·DayClosingUIWidget에서 NullReferenceException이 발생했습니다.',
+          cause:
+            '씬 전환 시 활성 FMOD 이벤트 인스턴스 해제 시점이 분산되어 있었고, 타자기 지연 코루틴 취소 가드·그로기 트리거 재진입 방어·UI 널 체크가 누락되어 있었습니다.',
+          solution:
+            'OnDestroy/씬 전환 훅에서 BGM·루프 인스턴스를 일괄 해제하고, 대사 세대 토큰(_dialogueGeneration) 취소 처리, 그로기 알람 코루틴·핸들 초기화 및 AHDSR 페이드아웃, UI 위젯 널 방어 코드를 적용했습니다.',
+          result:
+            '전시 빌드 기준 씬 전환 오디오 누수, 중복 재생, UI 예외를 모두 제거하고 안정적인 오디오 피드백 품질을 확보했습니다.',
+        },
+        {
+          title: '[TA] Addressables 빌드 환경 미용 화면 RenderTexture 단절(검은 화면) 해결',
+          problem:
+            'Unity 에디터에서는 정상 출력되던 미용 RawImage 화면이 Addressables 빌드 환경에서 검거나 흰 사각형으로 깨지는 현상이 발생했습니다.',
+          cause:
+            '씬과 Addressables 번들에 포함된 UI 프리팹(PF_UIManager)이 동일한 BeautyRenderTexture 에셋을 각각 참조하면서, 빌드 런타임에 에셋이 씬용·번들용 두 개로 복제되어 미용 카메라와 RawImage가 서로 다른 텍스처 인스턴스를 바라보고 있었습니다.',
+          solution:
+            '정적 RT 에셋 참조를 제거하고 MonsterCameraBinder가 런타임에 단일 RenderTexture(CurrentRT)를 생성·해상도 동기화하도록 변경했습니다. BeautyUIWidget에서는 RT 준비 전 RawImage를 비활성화해 흰 사각형 깜빡임을 막고, [BeautyDiag] 런타임 픽셀·카메라·프러스텀 진단 로그를 구축해 빌드 검증을 완료했습니다.',
+          result:
+            '에디터와 Addressables 빌드, 창 해상도 변경 환경 모두에서 미용 화면 렌더링 단절 없이 일관된 출력을 확보했습니다.',
+        },
+        {
+          title: '[TA] 인게임 저녁·밤 과노출 및 URP Global Volume Priority 충돌 해결',
+          problem:
+            'AD가 잡은 밤 레퍼런스 대비 인게임 밤 화면이 하얗게 날아가는 과노출이 발생했고, 저녁 구간에서도 BaseObjects가 켜져 있는데 밤 톤으로 출력되는 현상이 나타났습니다.',
+          cause:
+            '① 밤 구간에 BaseObjects 실내 라이트와 nightObjects 라이트가 동시 중첩되어 광량이 과다 합산되었고, ② 저녁에 뒤늦게 활성화된 nightObjects 하위 URP Global Volume(GaruPostProcessing)이 BaseObjects Volume과 동일한 Priority를 가져 Unity VolumeManager 등록 순서상 기존 저녁 Volume을 덮어쓰고 있었습니다.',
+          solution:
+            'SyncBaseObjectsActive() 단일 진입점과 _isInitializingState 재귀 방어 가드로 Evening은 병행, Night는 BaseObjects가 자동 소등되도록 리팩토링하고, Global Volume 계층 Priority를 nightObjects(0) < BaseObjects(1) < GaryuObjects(2) < Combat(3+) 순으로 명확히 분리했습니다.',
+          result:
+            '수동 토글 없이 낮→저녁→밤→전투 전 구간에서 AD 레퍼런스와 동일한 라이팅 톤과 노출 일관성을 확보했습니다.',
+        },
+      ],
+    },
+    detailParts: [
+      {
+        id: 'technical-audio',
+        badge: 'PART 1 · TECHNICAL AUDIO',
+        tabLabel: 'Part 1. Technical Audio',
+        title: 'Part 1. 사운드 파이프라인 (Technical Audio)',
+        accent: 'blue',
+        role: '테크니컬 오디오 디렉터 (사운드 디자인·제작·믹싱/마스터링, FMOD Studio 파이프라인, Unity C# 오디오 시스템 구축)',
+        overview: [
+          '2.5D 미용실 경영·전투 게임에서 오디오 에셋과 게임 로직을 완전히 분리하는 데이터 주도 Unity–FMOD 파이프라인을 설계했습니다.',
+          '한글 연음·억양을 계산하는 대사 보이스 생성기와 동적 UI 자동 바인더, 전투 연출 연동 오디오 시스템을 구현해 전시 빌드를 완성했습니다.',
+        ],
+        techRationale: [
+          {
+            name: 'FMOD Studio & VCA 라우팅',
+            reason:
+              '미용 도구 속도(ToolSpeed), 표면·커팅 판정(IsCutting, Regrow_Type), 보스 페이즈(BossPhase) 및 거울 세계 전환(IsShadow) 등 실시간 게임 상태를 코드 하드코딩 없이 파라미터·스냅샷·4채널 VCA(VCA_Master/BGM/SFX/UI)로 제어하기 위해 채택했습니다.',
+          },
+          {
+            name: 'ScriptableObject + 정적 파사드 분리 (SoundManager / SoundEvents / 5종 SoundDataSO)',
+            reason:
+              'Battle·BGM·HairSalon·UI·Voice 5개 카테고리의 EventReference를 데이터 에셋으로 분리하고 정적 이벤트 계층(SoundEvents)으로 감싸, 클라이언트 로직 수정 없이 에셋 교체와 믹스 튜닝이 가능하도록 설계했습니다.',
+          },
+        ],
+        architectureGroups: [
+          {
+            groupTitle: 'FMOD Studio 단 — 사운드 제작 · 믹싱/마스터링 · 미들웨어',
+            items: [
+              {
+                title: '사운드 제작 및 마스터링 파이프라인',
+                description:
+                  'Battle / BGM / Salon / UI / Dialogue 5대 카테고리 기준으로 SFX·대사 소스를 제작하고 DAW 믹싱·마스터링, 마스터 버스 리미터·LPF 음압 제어 및 미사용 에셋(#unused) 정리로 뱅크를 경량화했습니다.',
+              },
+              {
+                title: '스냅샷 덕킹 및 실시간 파라미터 설계',
+                description:
+                  '대사 출력(dialogueLayer)과 마왕 보스 3페이즈 발도술(demonBossP3IaidoDuckSnapshot) 구간에 스냅샷 덕킹을 적용했습니다. 도구 드래그 속도(ToolSpeed), 실제 절삭 여부(IsCutting), 발모제 표면(Regrow_Type: Bone/Hair), 발소리 무게(Weight_type), 몬스터별 사망·회피 분기(Monster_Type), 보스 페이즈·그림자 세계(BossPhase, IsShadow), 정산 증감(IsFollowerIncrease) 파라미터 연동 및 AHDSR 엔벨로프 튜닝을 구축했습니다.',
+              },
+            ],
+          },
+          {
+            groupTitle: 'Unity 엔진 단 — C# 오디오 시스템 · 런타임 안전성',
+            items: [
+              {
+                title: '한글 연음·억양 기반 대사 보이스 생성기',
+                description:
+                  '여성 음원 피치 변조 기반 자·모음 에셋을 분리하고, DialogueLineBegin / DialogueTypeAt 훅에서 겹받침까지 반영한 한글 연음 규칙(ApplyKoreanLiaison, JongToCho/JongRemain), 절 단위 억양 곡선(CalculateProsodyOffsets), 연속 생략을 막는 소프트 멈블, 거센/된소리 자음 감압을 계산했습니다. 대사 스킵 시 지연 코루틴 오동작을 차단하는 세대 토큰(_dialogueGeneration)과 캐릭터별(샌즈, 용족 브레스 등) 전용 레이어 분기를 구현했습니다.',
+              },
+              {
+                title: '동적 UI 사운드 자동 바인더 (UIButtonSoundBinder)',
+                description:
+                  'ScrollRect·LayoutGroup 컨테이너에 ChildButtonWatcher(OnTransformChildrenChanged)를 부착해 런타임에 동적 생성되는 버튼과 좋아요 버튼까지 인스펙터 수동 연결 없이 ButtonSoundRelay로 자동 바인딩했습니다.',
+              },
+              {
+                title: '전역 슬로우 모션 테이프 스톱 & 워치독 방어',
+                description:
+                  'SoundManager.Update()에서 Time.timeScale이 0.001~0.85 구간에 0.08초 이상 유지될 때(일시정지·짧은 히트스톱 제외) CoGroggySlowMoAudio를 트리거해 0.04초 타격 어택감을 유지한 뒤 3차 곡선으로 BGM·타격음 피치를 감속·복구했습니다. 발도술 덕킹 스냅샷에는 15초 실시간 워치독(IaidoDuckWatchdogRoutine)을 둬 비정상 흐름에서도 덕킹 고착을 방지했습니다.',
+              },
+              {
+                title: '리소스 수명주기 관리',
+                description:
+                  'HandleLoopSound 딕셔너리 기반 지속형 루프 중복 방지 및 OnDestroy 일괄 해제, FMOD 공식 라이선스 스플래시(All Sequential) 연동을 구현했습니다.',
+              },
+            ],
+          },
+        ],
+        troubleshooting: [
+          {
+            title: '씬 전환 오디오 누수 및 UI·전투 사운드 중첩 재생 해결',
+            problem:
+              '씬 전환 시 대사·루프 사운드가 조기 재생되거나 잔류하고, 몬스타그램 UI 댓글/뒤로가기 및 전투 그로기·공격 구간에서 효과음이 중복 재생되거나 일부 UI(SmartPhoneUI, DayClosingUIWidget)에서 NullReferenceException이 발생했습니다.',
+            cause:
+              '씬 전환 시 활성 FMOD 이벤트 인스턴스 해제 시점이 분산되어 있었고, 타자기 지연 코루틴 취소 가드·그로기 트리거 재진입 방어·UI 널 체크가 누락되어 있었습니다.',
+            solution:
+              'OnDestroy/씬 전환 훅에서 BGM·루프 인스턴스를 일괄 해제하고, 대사 세대 토큰(_dialogueGeneration) 취소 처리, 그로기 알람 코루틴·핸들 초기화 및 AHDSR 페이드아웃, UI 위젯 널 방어 코드를 적용했습니다.',
+            result:
+              '전시 빌드 기준 씬 전환 오디오 누수, 중복 재생, UI 예외를 모두 제거하고 안정적인 오디오 피드백 품질을 확보했습니다.',
+          },
+        ],
+      },
+      {
+        id: 'urp-ta-rendering',
+        badge: 'PART 2 · 2.5D URP TA & RENDERING',
+        tabLabel: 'Part 2. 2.5D URP TA & Rendering',
+        title: 'Part 2. TA 파트 작업 (2.5D URP TA & Rendering Pipeline)',
+        accent: 'emerald',
+        role: '테크니컬 아티스트 (2.5D URP 라이팅 아키텍처, 커스텀 셰이더·머티리얼, 그림자·갓레이·월드 포그 파이프라인, 아티스트용 에디터 툴 제작)',
+        overview: [
+          '2.5D 미용실의 시간대 변화와 전투 전환을 자동화하는 ScriptableObject 기반 라이팅 컨트롤러와 갓레이·기울임 그림자·월드 포그 커스텀 셰이더를 구현했습니다.',
+          '원본 씬 오염 없이 검증하는 에디터 스냅샷 툴과 Addressables 빌드 렌더링 버그 진단·복구 시스템까지 구축했습니다.',
+        ],
+        techRationale: [
+          {
+            name: 'ScriptableObject 프리셋 & 커스텀 에디터 (TimeOfDayLightPreset / TimeOfDayScheduleData / TimeOfDayEditor)',
+            reason:
+              '아침·점심·저녁·밤 4단계 조명과 방향별(Diagonal/Down/Right)·성급·전투 라이트를 런타임 실행 없이 인스펙터에서 즉시 프리뷰하고 아티스트가 직접 튜닝할 수 있게 분리했습니다.',
+          },
+          {
+            name: 'URP 커스텀 셰이더 & MaterialPropertyBlock (M_LitRawImage_URP / SpriteSkewShadow.shader / WorldFogObject.shader / RendererFeatureToggle)',
+            reason:
+              '2.5D 배경과 2D 캐릭터 간 조명 톤 이질감을 해소하고, 머티리얼 인스턴스 복제 없이 다수의 갓레이·그림자·월드 포그 파라미터와 URP 렌더러 피처를 저비용으로 실시간 제어하기 위해 적용했습니다.',
+          },
+        ],
+        architectureGroups: [
+          {
+            items: [
+              {
+                title: '시간대·영업·전투·성급 통합 라이팅 컨트롤러 (TimeOfDayLightingController)',
+                subItems: [
+                  'Morning → Noon → Evening → Night 전환 시 Directional Light, URP Global Volume(ColorAdjustments), Ambient/Fog를 보간하고 저녁→밤 구간 일몰 궤적(LerpSunsetToNight)을 적용했습니다.',
+                  '영업 오픈 시 형광등 깜빡임 커브(FlickerThenLerp)와 점등 사운드를 연동하고 마감 시 자동 소등되도록 구성했습니다. 실내 라이트 원본 광량(CachedIndoorLightInfo)을 캐싱하고 BaseObjects·성급별 그룹(Star 0~3)·GaryuObjects·nightOnlyObjects·전투 타입별(Normal/MidBoss/DemonBoss) 라이트를 충돌 없이 전환합니다.',
+                ],
+              },
+              {
+                title: '2.5D 갓레이 · 그림자 · 월드 포그 셰이더 파이프라인',
+                subItems: [
+                  'MaterialPropertyBlock으로 갓레이 색상·알파·회전을 제어하고 WindowLightCookie(Directional Light Cookie) 회전·UV 오프셋을 갓레이 각도와 연동했습니다. 밤에는 달빛 갓레이로 전환하고 전투 시 자동 소등됩니다.',
+                  'SpriteSkewShadow.shader·BlobShadowFollowLight 기반 캐릭터 그림자 동적 부착(풀링 재사용 대응) 및 글로벌 셰이더 변수(_BlobShadowParams, _FloorCookieWorldToUV, _FloorLightFactor) 프레임 동기화, WorldFogObject.shader 기반 공간 안개 연출 및 전투/미용 Cast Shadows 자동 분기를 구축했습니다.',
+                ],
+              },
+              {
+                title: '아티스트 협업용 커스텀 에디터 & 원본 씬 스냅샷 복구 (TimeOfDayEditor)',
+                description:
+                  '에디터 모드에서 시간대 프리셋·구간 전환(From→To)·전체 사이클·성급·전투 모드를 즉시 프리뷰하고, 테스트 시작 시 EditorSceneSnapshot으로 원본 씬 상태를 백업해 종료 시 100% 복구함으로써 협업 중 씬 Dirty 오염을 방지했습니다.',
+              },
+              {
+                title: '런타임 RenderTexture 바인딩 & 빌드 자동 진단 시스템 (MonsterCameraBinder / BeautyUIWidget)',
+                description:
+                  '에셋 참조 대신 런타임 단일 RenderTexture를 생성해 해상도 변경(Screen.width/height)에 맞춰 재생성하고 RawImage와 매 프레임 동기화했습니다. 빌드 검은 화면 추적용 [BeautyDiag] 진단 루틴(RT 픽셀 ReadPixels 샘플링, 카메라 프러스텀·URP 설정·레이어 렌더러 덤프)을 구축했습니다.',
+              },
+            ],
+          },
+        ],
+        troubleshooting: [
+          {
+            title: '트러블슈팅 1 — Addressables 빌드 환경 미용 화면 RenderTexture 단절(검은 화면) 해결',
+            problem:
+              'Unity 에디터에서는 정상 출력되던 미용 RawImage 화면이 Addressables 빌드 환경에서 검거나 흰 사각형으로 깨지는 현상이 발생했습니다.',
+            cause:
+              '씬과 Addressables 번들에 포함된 UI 프리팹(PF_UIManager)이 동일한 BeautyRenderTexture 에셋을 각각 참조하면서, 빌드 런타임에 에셋이 씬용·번들용 두 개로 복제되어 미용 카메라와 RawImage가 서로 다른 텍스처 인스턴스를 바라보고 있었습니다.',
+            solution:
+              '정적 RT 에셋 참조를 제거하고 MonsterCameraBinder가 런타임에 단일 RenderTexture(CurrentRT)를 생성·해상도 동기화하도록 변경했습니다. BeautyUIWidget에서는 RT가 준비되기 전 RawImage를 비활성화해 흰 사각형 깜빡임을 막고, [BeautyDiag] 런타임 픽셀·카메라·프러스텀 진단 로그를 구축해 빌드 검증을 완료했습니다.',
+            result:
+              '에디터와 Addressables 빌드, 창 해상도 변경 환경 모두에서 미용 화면 렌더링 단절 없이 일관된 출력을 확보했습니다.',
+          },
+          {
+            title: '트러블슈팅 2 — 인게임 저녁·밤 과노출 및 URP Global Volume Priority 충돌 해결',
+            problem:
+              'AD가 잡은 밤 레퍼런스 대비 인게임 밤 화면이 하얗게 날아가는 과노출이 발생했고, 저녁 구간에서도 BaseObjects가 켜져 있는데 밤 톤으로 출력되는 현상이 발생했습니다.',
+            cause:
+              '① 밤 구간에 BaseObjects 실내 라이트와 nightObjects 라이트가 동시 중첩되어 광량이 과다 합산되었고, ② 저녁에 뒤늦게 활성화된 nightObjects 하위 URP Global Volume(GaruPostProcessing)이 BaseObjects Volume과 동일한 Priority를 가져 Unity VolumeManager 등록 순서상 기존 저녁 Volume을 덮어쓰고 있었습니다.',
+            solution:
+              'SyncBaseObjectsActive() 단일 진입점과 _isInitializingState 재귀 방어 가드로 Evening은 병행, Night는 BaseObjects가 자동 소등되도록 리팩토링하고, Global Volume 계층 Priority를 nightObjects(0) < BaseObjects(1) < GaryuObjects(2) < Combat(3+) 순으로 명확히 분리했습니다.',
+            result:
+              '수동 토글 없이 낮→저녁→밤→전투 전 구간에서 AD 레퍼런스와 동일한 라이팅 톤과 노출 일관성을 확보했습니다.',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'smilegate-sandbox',
     category: 'award',
     categoryLabel: '수상 · 산학 협업',
@@ -502,8 +797,8 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     notionUrl: '',
     details: {
       overview: [
-        '청강문화산업대학교 & 스마일게이트 산학 협업 과정으로 수행한 샌드박스 게임 개발 프로젝트입니다.',
-        '기업 NDA(비밀유지계약)를 철저히 준수하는 범위 내에서, 2인 팀 구성으로 핵심 게임플레이 시스템의 구조 설계, 빠른 프로토타이핑, 반복 검증을 주도해 「창의상」을 수상했습니다.',
+        '청강문화산업대학교 & 스마일게이트 산학 협업 과정으로 진행한 샌드박스 게임 개발 프로젝트입니다.',
+        '기업 NDA(비밀유지계약)를 철저히 지키는 범위 내에서, 2인 팀으로 핵심 게임플레이 시스템의 구조 설계, 빠른 프로토타이핑, 반복 검증을 주도해 「창의상」을 수상했습니다.',
       ],
       techRationale: [
         {
@@ -518,10 +813,10 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       troubleshooting: [
         {
           title: '협업 초기 개발 툴 실행 불가·무한 재설치 루프 규명 및 테스트 정상화',
-          problem: '프로젝트 초기, 제공된 개발 툴이 로딩 단계에서 멈추거나 실행되지 않고 반복적으로 재설치를 요구해 개발 착수가 지연될 수 있는 블로커가 발생했습니다.',
-          cause: '현업 측에 버그 리포트가 접수된 상태에서 외부 패치를 기다리지 않고 툴의 실제 설치 파일 및 로컬 디렉터리 구조를 직접 점검한 결과, 기본 실행 경로의 재설치 루프와 달리 로컬 경로(Local 영역) 내부의 실제 설치 파일로 재설치 시 정상 초기화·구동되는 지점을 특정했습니다.',
-          solution: '로컬 경로 기반 정상 재설치 절차와 재현 조건을 정리해 스마일게이트 측에 공유하고, 즉시 팀 개발 환경을 복구했습니다.',
-          result: '패치 대기 없이 당일 테스트와 개발을 재개해 짧은 2개월 일정의 초기 병목을 해소했으며, 완성도 확보 및 「창의상」 수상으로 이어졌습니다.',
+          problem: '프로젝트 초기, 제공된 개발 툴이 로딩 단계에서 멈추거나 실행되지 않고 재설치를 반복 요구해 개발 착수가 지연될 수 있는 블로커가 발생했습니다.',
+          cause: '현업 측에 버그 리포트가 접수된 상태에서 외부 패치를 기다리지 않고 툴의 실제 설치 파일과 로컬 디렉터리 구조를 직접 점검했습니다. 그 결과 기본 실행 경로의 재설치 루프와 달리, 로컬 경로(Local 영역) 내부의 실제 설치 파일로 재설치하면 정상 초기화·구동된다는 점을 특정했습니다.',
+          solution: '로컬 경로 기반 정상 재설치 절차와 재현 조건을 정리해 스마일게이트 측에 공유하고, 팀 개발 환경을 즉시 복구했습니다.',
+          result: '패치 대기 없이 당일 테스트와 개발을 재개해 짧은 2개월 일정의 초기 병목을 해소했고, 완성도를 끌어올려 「창의상」 수상으로 이어졌습니다.',
         },
         {
           title: '단기 2인 팀 일정 내 코어 재미 검증 및 완성도 확보',
@@ -553,7 +848,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     notionUrl: '',
     details: {
       overview: [
-        'Wak Ent. Story에서 구축한 Google Sheets 데이터 파이프라인 경험을 보안·데이터 무결성 관점으로 확장해 출퇴근 로그 위변조 문제를 해결하고, Ubuntu 상시 예약 봇으로 실습실 신청 누락 리스크까지 원천 제거한 운영 자동화 프로젝트입니다.',
+        'Wak Ent. Story에서 구축한 Google Sheets 데이터 파이프라인 경험을 보안·데이터 무결성 관점으로 확장해 출퇴근 로그 위변조 문제를 해결했습니다. 또한 Ubuntu 상시 예약 봇으로 실습실 신청 누락 리스크까지 원천 제거한 운영 자동화 프로젝트입니다.',
       ],
       techRationale: [
         {
@@ -579,10 +874,10 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         },
         {
           title: '실습실 수동 예약 누락 및 반복 수작업 제거',
-          problem: '매번 수동으로 웹 예약 페이지에 접속해야 했으며, 예약 누락 시 팀 전체의 오프라인 작업 공간이 손실되는 리스크가 존재했습니다.',
-          cause: '정기적 운영 업무가 사람의 기억과 수작업에 의존하고 있었습니다.',
-          solution: '예약 웹 요청 구조를 분석해 Python 자동 예약 봇을 개발하고 Ubuntu 서버에 24시간 상시 구동 및 Discord 알림을 연동했습니다.',
-          result: '매일 반복되던 수동 예약을 완전 자동화(예약 누락 방지)하여 팀원들이 개발에만 집중할 수 있는 안정적인 오프라인 스튜디오 환경을 유지했습니다.',
+          problem: '매번 수동으로 웹 예약 페이지에 접속해야 했고, 예약을 놓치면 팀 전체의 오프라인 작업 공간이 사라질 위험이 있었습니다.',
+          cause: '정기 운영 업무가 담당자의 기억과 수작업에 의존하고 있었습니다.',
+          solution: '예약 웹 요청 구조를 분석해 Python 자동 예약 봇을 개발하고, Ubuntu 서버에서 24시간 상시 구동하며 Discord 알림까지 연동했습니다.',
+          result: '매일 반복되던 수동 예약을 완전 자동화(예약 누락 방지)해 팀원들이 개발에만 집중할 수 있는 안정적인 스튜디오 환경을 유지했습니다.',
         },
       ],
     },
@@ -601,13 +896,13 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       '군 복무 중 다룬 배치 스크립트·XML 자동화 경험을 발전시켜, 설정을 config.txt로 완전 분리한 강의실별 대량 PC 일괄 설치 유틸리티를 단독 개발했습니다. 시리얼 자동 입력·예외 처리 및 인수인계 매뉴얼로 소프트웨어 설치 누락 0건을 달성했습니다.',
     metrics: ['소프트웨어 설치 누락 0건', 'config.txt 완전 모듈화'],
     previewVariant: 'pc-provisioning',
-    thumbnail: '',
+    thumbnail: 'images/pc-provisioning-config.webp',
     githubUrl: '',
     youtubeUrl: '',
     notionUrl: '',
     details: {
       overview: [
-        '군 복무 중 수행한 배치 스크립트·XML 자동화 경험을 실무 프로비저닝 구조로 발전시켜, 포맷 직후의 클린 Windows 환경 수십 대에 강의실별 필수 개발 툴과 OS 설정을 원클릭으로 배포하는 대량 PC 자동 프로비저닝 유틸리티를 단독 설계·개발했습니다.',
+        '군 복무 시절 다뤘던 배치 스크립트·XML 자동화 경험을 실무 프로비저닝 구조로 발전시켰습니다. 포맷 직후의 클린 Windows 환경 수십 대에 강의실별 필수 개발 툴과 OS 설정을 원클릭으로 배포하는 대량 PC 자동 프로비저닝 유틸리티를 단독 설계·개발했습니다.',
       ],
       techRationale: [
         {
@@ -620,7 +915,15 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         },
       ],
       architecture: [
-        '설정 분리형 프로비저닝 엔진: config.txt 파싱 → 강의실별 맞춤 설치 목록 로드 → 순차 자동 설치 실행',
+        {
+          text: '설정 분리형 프로비저닝 엔진: config.txt 파싱 → 강의실별 맞춤 설치 목록 로드 → 순차 자동 설치 실행',
+          images: [
+            {
+              src: 'images/pc-provisioning-config.webp',
+              caption: '강의실별 소프트웨어 설치 구성을 코드와 분리한 config.txt 모듈화 구조',
+            },
+          ],
+        },
         '시리얼 자동 입력 및 예외 처리 파이프라인 + 차기 운영자용 표준 인수인계 매뉴얼 문서화',
       ],
       troubleshooting: [
@@ -645,7 +948,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     role: '프로젝트 리드 / 클라이언트 및 데이터 파이프라인 설계',
     tags: ['Unity C#', 'Google Sheets API', 'JSON Serialization', 'FSM · A*'],
     summary:
-      '시트 이원화로 기획-개발 간 덮어쓰기 충돌을 원천 차단하고 JSON 자동 역직렬화 및 FSM+A* 길찾기·Z-Fighting 해결을 수행했습니다. 당시 코사인 유사도 R&D 오답노트가 후속작 Coloring Nightmare 병렬 최적화 성공으로 이어졌습니다.',
+      '시트 이원화로 기획-개발 간 덮어쓰기 충돌을 원천 차단하고, JSON 자동 역직렬화와 FSM+A* 길찾기·Z-Fighting 렌더링 이슈를 해결했습니다. 당시 정리한 코사인 유사도 R&D 오답노트는 후속작 Coloring Nightmare의 병렬 최적화 성공으로 이어졌습니다.',
     metrics: ['시트 이원화로 기획-개발 간 덮어쓰기 충돌 원천 차단', 'R&D 오답노트 → 차기작 돌파'],
     previewVariant: 'wak-ent-story',
     thumbnail: '',
@@ -654,7 +957,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     notionUrl: '',
     details: {
       overview: [
-        'Unity 기반 게임 프로젝트의 리드 및 클라이언트·데이터 파이프라인 설계를 담당하며, 협업 데이터 자동화, AI 길찾기, 렌더링 최적화 및 장기 프로젝트 스코프·R&R 리스크 관리를 수행했습니다.',
+        'Unity 기반 게임 프로젝트의 리드 및 클라이언트·데이터 파이프라인 설계를 맡았습니다. 협업 데이터 자동화, AI 길찾기, 렌더링 최적화와 함께 장기 프로젝트의 스코프·R&R 리스크 관리까지 주도했습니다.',
       ],
       techRationale: [
         {
@@ -685,64 +988,10 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'monster-hair-salon',
+    id: 'exosister-audio',
     category: 'audio',
     categoryLabel: 'Audio · TA',
-    title: 'Monster Hair Salon',
-    subtitle: '데이터 주도 Unity-FMOD 파이프라인 & 2.5D 시간대별 라이팅·URP 쉐이더 시스템',
-    period: '2026.07 ~ 2026.11',
-    status: '완료',
-    role: '테크니컬 오디오 디렉터 / TA',
-    tags: ['Unity URP', 'FMOD Studio', 'ScriptableObject', 'Shader', 'Cakewalk'],
-    summary:
-      'ScriptableObject 기반 Unity-FMOD 데이터 분리 아키텍처(CustomerAnger·TurnOwner 파라미터, VCA·Ducking 믹싱)와 4단계 시간대별 2.5D 라이팅 프리셋·에디터 프리뷰 툴·M_LitRawImage_URP 쉐이더를 설계·구현해 전시 빌드를 완성했습니다.',
-    metrics: ['ScriptableObject 오디오·라이팅 모듈화', 'FMOD 동적 믹싱 · 2.5D URP 쉐이더'],
-    previewVariant: 'monster-hair-salon',
-    thumbnail: '',
-    githubUrl: '',
-    youtubeUrl: '',
-    notionUrl: '',
-    details: {
-      overview: [
-        '이세계 몬스터 미용실 운영과 전투(야차)가 결합된 2.5D 게임에서 테크니컬 오디오 디렉터 및 TA로서 데이터 주도형 Unity-FMOD 사운드 파이프라인과 시간대별 2.5D 라이팅·URP 쉐이더 시스템을 총괄 설계·구현하여 전시 빌드를 완성했습니다.',
-      ],
-      techRationale: [
-        {
-          name: 'FMOD Studio & ScriptableObject (HairSalonSoundDataSO)',
-          reason: '오디오 에셋과 게임 로직을 데이터 주도로 분리하고, 미용↔전투·보스 페이즈 전이에 연동되는 파라미터(CustomerAnger, TurnOwner)와 VCA·Salon_Reverb·Sidechain Ducking 라우팅을 정밀 제어하기 위해 채택했습니다.',
-        },
-        {
-          name: 'Unity URP Custom Shader (M_LitRawImage_URP) & Lighting Preset SO',
-          reason: '아침·점심·저녁·밤 4단계 조명 전환을 에디터에서 즉시 프리뷰·검증하고, 2.5D 배경과 캐릭터 스프라이트 간 조명 톤 통일 및 라이팅 강도 캐싱(Intensity Cache) 최적화를 구현하기 위해 설계했습니다.',
-        },
-      ],
-      architecture: [
-        '데이터 주도 Unity-FMOD 파이프라인: SoundManager · SoundEvents · HairSalonSoundDataSO(ScriptableObject) 기반 오디오 데이터 분리, 미용↔전투·보스 페이즈 상태 전이에 연동되는 FMOD 파라미터(CustomerAnger, TurnOwner) 및 VCA·Salon_Reverb·Ducking(Sidechain) 믹싱 라우팅 설계',
-        '2.5D 시간대별 라이팅 & URP 쉐이더 시스템: 아침·점심·저녁·밤 4단계 라이팅 프리셋 ScriptableObject 모듈화 및 에디터 프리뷰/테스트 드롭다운 툴 개발, M_LitRawImage_URP 쉐이더·창문 GodRay 각도 제어·Directional Light 일몰 연출·Blob Shadow 및 라이팅 강도 캐싱(Intensity Cache) 구현',
-      ],
-      troubleshooting: [
-        {
-          title: '씬 전환 오디오 누수 및 UI·전투 사운드 중첩 재생 해결',
-          problem: '타이틀·씬 전환 시 대사 오디오가 잔류하거나, 스마트폰 UI(댓글·뒤로가기)와 전투 그로기/공격 구간에서 효과음이 중복 재생되고 일부 UI 위젯에서 NullReferenceException이 발생했습니다.',
-          cause: '씬 전환 시 활성 FMOD 이벤트 인스턴스 정리 시점이 불명확했고, 연속 입력·전투 상태 전이 구간에서 사운드 트리거 제어와 위젯 참조 방어가 누락되어 있었습니다.',
-          solution: 'SoundManager 단에서 씬 전환 시 이벤트 수명 주기를 일괄 정리하도록 보강하고, UI·전투 상태 머신과 사운드 트리거 타이밍(AHDSR/쿨타임)을 동기화하며 UI 위젯 예외 방어 로직을 적용했습니다.',
-          result: '전시 빌드 기준 오디오 누수·중첩 재생과 UI 예외를 해소해 안정적인 사운드 피드백 품질을 확보했습니다.',
-        },
-        {
-          title: '2.5D 시간대별 라이팅 수동 튜닝 병목 및 쉐이더 이질감 해소',
-          problem: '아침·점심·저녁·밤 시간대 전환 시 다수의 광원, 창문 갓레이, 그림자 값을 수동 조정해야 해 반복 수정 비용이 컸고, 2.5D 배경과 캐릭터 스프라이트 간 조명 톤 이질감이 발생했습니다.',
-          cause: '시간대별 조명 파라미터가 씬 오브젝트에 분산 하드코딩되어 런타임 실행 없이는 시각 검증이 어려웠고, 2.5D 스프라이트와 환경광의 강도 기준이 분리되어 있었습니다.',
-          solution: '시간대별 라이팅 설정을 ScriptableObject 프리셋으로 통합하고 인스펙터에서 즉시 전환·확인 가능한 에디터 프리뷰 툴을 구현했으며, M_LitRawImage_URP 쉐이더·GodRay 배열 각도·라이팅 강도 캐싱 로직을 정비했습니다.',
-          result: '아티스트·기획자 피드백을 에디터에서 즉각 반영할 수 있는 협업 파이프라인을 구축하고, 시간대 변화에 자연스럽게 어우러지는 2.5D 비주얼 완성도를 달성했습니다.',
-        },
-      ],
-    },
-  },
-  {
-    id: 'exorcister-audio',
-    category: 'audio',
-    categoryLabel: 'Audio · TA',
-    title: '엑소시스터 오디오 파이프라인 구축',
+    title: 'Exosister 오디오 파이프라인 구축',
     subtitle: '외부 팀 FMOD Studio 초기 아키텍처 구축 · 동시 재생/메모리 최적화 및 온보딩 인계',
     period: '2026.06 (4일)',
     status: '완료',
@@ -751,8 +1000,8 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     summary:
       '외부 팀의 FMOD Studio 이벤트·파라미터 초기 아키텍처를 4일 만에 구축하고 동시 재생 수 제한 및 압축 포맷으로 메모리·버퍼를 최적화했습니다. 외부 사운드 팀이 자립 운영할 수 있도록 기술 온보딩 가이드를 문서화해 인계했습니다.',
     metrics: ['4일 내 FMOD 아키텍처 구축', '동시 재생·메모리 최적화'],
-    previewVariant: 'exorcister-audio',
-    thumbnail: '',
+    previewVariant: 'exosister-audio',
+    thumbnail: 'images/exosister-fmod-mixer.webp',
     githubUrl: '',
     youtubeUrl: '',
     notionUrl: '',
@@ -767,17 +1016,29 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         },
       ],
       architecture: [
-        '기획서 기반 BGM 전환·효과음 트리거·3D 거리 감쇄(Attenuation) FMOD Event/Parameter 초기 아키텍처',
+        {
+          text: '기획서 기반 BGM 전환·효과음 트리거·3D 거리 감쇄(Attenuation) FMOD Event/Parameter 초기 아키텍처',
+          images: [
+            {
+              src: 'images/exosister-fmod-mixer.webp',
+              caption: 'FMOD Studio 버스(BGM/SFX/UI) · Return Reverb · VCA 믹서 아키텍처',
+            },
+            {
+              src: 'images/exosister-fmod-event.webp',
+              caption: 'FMOD Saw_Combo 이벤트 타임라인 및 3D Spatializer 거리 감쇄 설정',
+            },
+          ],
+        },
         '동시 재생 보이스(Max Instances) 제한 + 용도별 자산 압축 포맷 최적화 + 사운드 마스킹 방지 EQ/공간감 믹싱',
         '외부 사운드 인원이 독립적으로 이벤트를 확장할 수 있는 FMOD 실무 운영 가이드 및 템플릿 인계',
       ],
       troubleshooting: [
         {
           title: '외부 팀 미들웨어 진입 장벽 및 오디오 리소스 성능 리스크 단기 해소',
-          problem: '외부 사운드 팀이 FMOD-Unity 연동 기준을 잡지 못해 제작이 지연되었고, 비압축 에셋 남용 및 무제한 동시 재생으로 런타임 메모리·버퍼 과부하와 마스킹 우려가 있었습니다.',
-          cause: '초기 단계에서 이벤트 네이밍, 파라미터 규격, 보이스 제한, 압축 정책의 아키텍처 기준선이 부재했습니다.',
+          problem: '외부 사운드 팀이 FMOD-Unity 연동 기준을 잡지 못해 제작이 지연되고 있었습니다. 비압축 에셋 남용과 무제한 동시 재생으로 런타임 메모리·버퍼 과부하와 마스킹 우려도 컸습니다.',
+          cause: '초기 단계에서 이벤트 네이밍, 파라미터 규격, 보이스 제한, 압축 정책의 공통 기준이 잡혀 있지 않았습니다.',
           solution: '4일간 핵심 FMOD 이벤트·파라미터와 3D 감쇄·EQ 프리셋, 동시 재생 제한·압축 기준을 직접 구축하고 단계별 기술 온보딩 가이드를 문서화해 인계했습니다.',
-          result: '단기간 내 안정적인 FMOD 오디오 파이프라인을 가동시키고 외부 사운드 팀의 자립 운영을 이끌어냈습니다.',
+          result: '단기간 내 안정적인 FMOD 오디오 파이프라인을 가동했고, 외부 사운드 팀이 스스로 운영할 수 있는 기반을 마련했습니다.',
         },
       ],
     },

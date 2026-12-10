@@ -1,0 +1,1 @@
+npm run build; npx vite preview --port 4173 --open

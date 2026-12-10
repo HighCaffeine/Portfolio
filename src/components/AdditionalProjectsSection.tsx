@@ -16,7 +16,11 @@ export function AdditionalProjectsSection({
   const visibleProjects =
     activeFilter === 'all'
       ? ADDITIONAL_PROJECTS
-      : ADDITIONAL_PROJECTS.filter((project) => project.category === activeFilter);
+      : ADDITIONAL_PROJECTS.filter(
+          (project) =>
+            project.category === activeFilter ||
+            Boolean(project.additionalCategories?.includes(activeFilter))
+        );
 
   return (
     <section
@@ -29,7 +33,7 @@ export function AdditionalProjectsSection({
             Additional Projects &amp; Automation
           </h2>
           <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-            산학 협업 수상작, DevOps·운영 자동화, 데이터 파이프라인 및 Technical Audio·TA 확장 역량
+            산학 협업 수상작부터 DevOps·운영 자동화, 데이터 파이프라인, Technical Audio·TA 확장 프로젝트까지 모았습니다
           </p>
         </div>
 
@@ -61,10 +65,10 @@ export function AdditionalProjectsSection({
         </div>
       </div>
 
-      {/* Compact 2-Column Grid (Simple Header Bar, SVG omitted unless actual image provided) */}
+      {/* Compact 2-Column Grid */}
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         {visibleProjects.map((project) => {
-          const hasThumbnail = Boolean(project.thumbnail.trim());
+          const primaryThumbnail = project.thumbnail.trim();
           const hasNotionUrl = Boolean(project.notionUrl.trim());
 
           return (
@@ -75,31 +79,35 @@ export function AdditionalProjectsSection({
             >
               {/* Clean Header Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/80">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${
-                    project.category === 'award'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  }`}
-                >
-                  {project.category === 'award' && <Award className="h-3.5 w-3.5" />}
-                  {project.categoryLabel}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${
+                      project.category === 'award'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {project.category === 'award' && <Award className="h-3.5 w-3.5" />}
+                    {project.categoryLabel}
+                  </span>
+                  {project.awardLabel && (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                      <Award className="h-3 w-3 shrink-0" />
+                      <span>{project.awardLabel}</span>
+                    </span>
+                  )}
+                </div>
                 <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
                   {project.period} ({project.status.split(' · ')[0]})
                 </span>
               </div>
 
-              {hasThumbnail && (
-                <div className="mt-3.5">
-                  <ProjectThumbnail
-                    title={project.title}
-                    thumbnail={project.thumbnail}
-                    previewVariant={project.previewVariant}
-                    compact
-                  />
-                </div>
-              )}
+              <ProjectThumbnail
+                title={project.title}
+                thumbnail={primaryThumbnail}
+                previewVariant={project.previewVariant}
+                className="mt-3.5"
+              />
 
               <h3 className="mt-3.5 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-50 dark:group-hover:text-sky-400">
                 {project.title}
@@ -130,14 +138,16 @@ export function AdditionalProjectsSection({
                 className="no-print mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs dark:border-slate-800/80"
                 onClick={(e) => e.stopPropagation()}
               >
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-sky-400"
-                >
-                  상세 보기
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-sky-400"
+                  >
+                    상세 보기
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
 
                 <div className="flex items-center gap-3">
                   {project.githubUrl.trim() && (

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { PreviewVariant } from '../types/portfolio';
 
 interface ProjectPreviewSvgProps {
@@ -5,12 +6,15 @@ interface ProjectPreviewSvgProps {
 }
 
 export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
+  const uid = useId().replace(/:/g, '');
+  const arrowPrId = `${uid}-arrow-pr`;
+
   switch (variant) {
     case 'project-run':
       return (
         <svg viewBox="0 0 460 178" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="Project Run 분산 서버 아키텍처 프리뷰">
           <defs>
-            <marker id="arrow-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <marker id={arrowPrId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-primary)" />
             </marker>
           </defs>
@@ -19,13 +23,13 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
           <text x="66" y="45" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Unity Client</text>
           <text x="66" y="64" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">DeadReckon</text>
 
-          <line x1="122" y1="49" x2="162" y2="49" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#arrow-pr)" />
+          <line x1="122" y1="49" x2="162" y2="49" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrowPrId})`} />
 
           <rect x="166" y="16" width="128" height="64" rx="7" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.4" />
           <text x="230" y="43" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Lobby Server</text>
           <text x="230" y="63" textAnchor="middle" fill="var(--svg-primary)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Dynamic Spawn</text>
 
-          <line x1="294" y1="49" x2="332" y2="49" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd="url(#arrow-pr)" />
+          <line x1="294" y1="49" x2="332" y2="49" stroke="var(--svg-primary)" strokeWidth="1.6" markerEnd={`url(#${arrowPrId})`} />
 
           <rect x="336" y="16" width="114" height="64" rx="7" fill="var(--svg-card)" stroke="var(--svg-emerald)" strokeWidth="1.4" />
           <text x="393" y="43" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Game IOCP</text>
@@ -211,19 +215,27 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
     case 'monster-hair-salon':
       return (
         <svg viewBox="0 0 460 144" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="Monster Hair Salon 오디오 및 TA 프리뷰">
-          <rect x="16" y="28" width="204" height="88" rx="7" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.3" />
-          <text x="118" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Unity ↔ FMOD</text>
-          <text x="118" y="88" textAnchor="middle" fill="var(--svg-primary)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Dynamic Params</text>
+          <rect x="14" y="28" width="128" height="88" rx="7" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
+          <text x="78" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">FMOD · 4ch VCA</text>
+          <text x="78" y="88" textAnchor="middle" fill="var(--svg-muted)" fontSize="10.5" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">5 SoundDataSO</text>
 
-          <rect x="240" y="28" width="204" height="88" rx="7" fill="var(--svg-card)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
-          <text x="342" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">2.5D URP TA</text>
-          <text x="342" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Lighting · Shader</text>
+          <line x1="142" y1="72" x2="164" y2="72" stroke="var(--svg-primary)" strokeWidth="1.5" />
+
+          <rect x="166" y="28" width="132" height="88" rx="7" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.3" />
+          <text x="232" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Korean VoiceGen</text>
+          <text x="232" y="88" textAnchor="middle" fill="var(--svg-primary)" fontSize="10.5" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Liaison · Prosody</text>
+
+          <line x1="298" y1="72" x2="320" y2="72" stroke="var(--svg-emerald)" strokeWidth="1.5" />
+
+          <rect x="322" y="28" width="124" height="88" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
+          <text x="384" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">2.5D URP TA</text>
+          <text x="384" y="88" textAnchor="middle" fill="var(--svg-text)" fontSize="10.5" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">TimeOfDay · Shader</text>
         </svg>
       );
 
-    case 'exorcister-audio':
+    case 'exosister-audio':
       return (
-        <svg viewBox="0 0 460 144" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="엑소시스터 오디오 파이프라인 프리뷰">
+        <svg viewBox="0 0 460 144" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="Exosister 오디오 파이프라인 프리뷰">
           <rect x="14" y="28" width="124" height="88" rx="7" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
           <text x="76" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">FMOD Bank</text>
           <text x="76" y="88" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">3D Atten</text>
