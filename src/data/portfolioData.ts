@@ -77,7 +77,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
   {
     id: 'experience-transfer',
     label: 'EXPERIENCE TRANSFER · BREAKTHROUGH',
-    title: '경험의 확장과 기술적 돌파 (Experience Transfer)',
+    title: '경험의 확장과 기술적 돌파',
     lead: '선행 경험에서 검증한 자동화 구조와 시행착오의 오답노트를 다음 프로젝트의 핵심 아키텍처와 성능 돌파로 확장해 왔습니다.',
     bullets: [
       {
@@ -230,7 +230,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       ],
       architecture: [
         '로비-게임 분산 서버: 전용 PC 중앙 로비 서버 + DNS 라우팅 + 기존 게임 서버 포화 시 신규 게임 서버 인스턴스 동적 할당 및 접속 인계',
-        '원형 버퍼(Circular Buffer) 패킷 엔진: TCP 스트림 분절(Fragmentation)·병합(Coalescing)을 고정 버퍼 재사용으로 조립·처리해 동적 메모리 할당 제거',
+        '원형 버퍼 패킷 엔진: TCP 스트림 분절·병합을 고정 버퍼 재사용으로 조립·처리해 동적 메모리 할당 제거',
         '2차 세션 무결성 검증: 로비 승인 시 mt19937 기반 난수 토큰을 Redis에 SETEX(60초 TTL) 저장 → 게임 서버 진입 시 검증 후 즉시 DEL 소비, 미인증 세션 강제 종료',
         {
           text: 'UNIX 타임스탬프 동기화: 패킷 절대 시각 기반 RTT(14ms) / Offset(-6ms) 계측 및 클라이언트 보간·데드레커닝 적용',
@@ -241,7 +241,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
             },
           ],
         },
-        '로깅 및 장애 트래킹(Observability): spdlog 일자별 서버 로그 분할·적재 → 크래시 시 Sentry 예외 수집 및 docker inspect + 최신 로그(Tail 15줄) Slack/Discord Webhook 실시간 알림 연동',
+        '로깅 및 장애 트래킹: spdlog 일자별 서버 로그 분할·적재 → 크래시 시 Sentry 예외 수집 및 docker inspect + 최신 로그(Tail 15줄) Slack/Discord Webhook 실시간 알림 연동',
         {
           text: 'DevOps CI/CD & 핫스왑 자동화: CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 배포, docker cp 기반 무재빌드 런타임 NavMesh 핫스왑',
           images: [
@@ -282,7 +282,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
           title: 'TCP 패킷 분절·병합 및 메모리 할당 오버헤드로 인한 RTT 폭증 해결',
           problem: '멀티플레이 테스트 중 RTT가 계속 누적되며 실시간 조작이 불가능할 정도로 서버 지연이 커졌습니다.',
           cause: '초기에는 GC·힙 할당을 의심했으나 실무자 피드백과 송수신 로그를 대조한 결과, 서버-클라이언트 간 패킷 처리 단위 불일치와 수신부의 반복 할당·복사가 핵심 병목임을 확인했습니다.',
-          solution: '고정 크기 원형 버퍼(Circular Buffer)를 도입해 버퍼 메모리를 재사용하고, TCP 스트림 내 분절·병합된 패킷을 경계 단위로 일괄 조립·디스패치하도록 전면 리팩토링했습니다.',
+          solution: '고정 크기 원형 버퍼를 도입해 버퍼 메모리를 재사용하고, TCP 스트림 내 분절·병합된 패킷을 경계 단위로 일괄 조립·디스패치하도록 전면 리팩토링했습니다.',
           result: '불필요한 동적 메모리 할당을 제거해 RTT 누적 병목을 해소했고, 저수준 자료구조 기반 메모리 재사용이 실시간 서버 지연에 미치는 영향을 직접 검증했습니다.',
         },
         {
@@ -295,7 +295,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
         {
           title: 'Azure 수동 배포 누락·크래시 인지 지연 해소(일자별 로깅·BTS 구축) 및 맵 핫스왑 자동화',
           problem: 'C++ 바이너리·의존 DLL·NavMesh를 수동 배포하면서 파일 누락이 잦았고, 장기 가동 시 단일 로그 비대화·원격 크래시 파악 지연 문제가 겹쳤습니다. 맵을 수정할 때마다 도커 이미지를 통째로 재빌드해야 하는 비효율도 있었습니다.',
-          cause: '빌드·배포 자동화, 일자별 로그 분리·예외 수집·실시간 알림(Observability/BTS), 맵 데이터 갱신 파이프라인이 체계화되어 있지 않았습니다.',
+          cause: '빌드·배포 자동화, 일자별 로그 분리·예외 수집·실시간 알림, 맵 데이터 갱신 파이프라인이 체계화되어 있지 않았습니다.',
           solution: 'CMake POST_BUILD + PowerShell + GitHub Actions 원클릭 CI/CD와 docker cp 기반 NavMesh 핫스왑을 구축했습니다. 이어 spdlog 일자별 로그를 분리하고 크래시 직전 로그(Tail 15줄)를 Sentry 및 Slack/Discord Webhook BTS와 연동했습니다.',
           result: '배포 소요 시간을 초 단위로 줄이고 날짜별 장애 이력 추적성을 확보했습니다. 원격 서버에 직접 접속하지 않아도 Webhook 알림과 크래시 직전 로그(15줄)만으로 즉시 원인을 파악할 수 있게 되었습니다.',
         },
@@ -317,7 +317,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
     keyBullets: [
       {
         keyword: 'IOCP/TCP 권위형 상태 통제',
-        text: '클라이언트의 거래 요청과 확정(Confirm) 패킷을 신뢰하지 않고 서버가 모든 소유권·상태 전이를 직접 검증·통제했습니다.',
+        text: '클라이언트의 거래 요청과 확정 패킷을 신뢰하지 않고 서버가 모든 소유권·상태 전이를 직접 검증·통제했습니다.',
       },
       {
         keyword: 'Deque 메모리 사전 시뮬레이션',
@@ -355,7 +355,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
         },
       ],
       architecture: [
-        '권위형 거래 상태 머신: 클라이언트의 요청·확정(Confirm) 패킷만 수신하고 모든 소유권 검증과 상태 전이는 서버가 통제',
+        '권위형 거래 상태 머신: 클라이언트의 요청·확정 패킷만 수신하고 모든 소유권 검증과 상태 전이는 서버가 통제',
         '2단계 방어선 (1차 메모리 검증): Redis에서 양측 인벤토리 스냅샷을 서버 메모리 Deque에 적재 → 교환 후 슬롯 여유 사전 시뮬레이션 → 실패 시 DB 미접근 즉시 반려',
         '2단계 방어선 (2차 원자 커밋): 사전 검증을 통과한 거래에 한해 MULTI ~ EXEC 블록으로 양측 인벤토리 갱신 쿼리를 일괄 실행',
       ],
@@ -469,7 +469,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
       },
       {
         keyword: '유사도 비교 채택 & MVP ID 아키텍처',
-        text: '1주 프로토타입 검증 후 2주간 코사인·자카드·다이스를 비교해 자카드(Jaccard)를 채택하고 MVP·데이터 테이블 ID 체계를 구축했습니다.',
+        text: '1주 프로토타입 검증 후 2주간 코사인·자카드·다이스를 비교해 자카드를 채택하고 MVP·데이터 테이블 ID 체계를 구축했습니다.',
       },
       {
         keyword: '물리 최적화 & 커스텀 도안 툴',
@@ -494,7 +494,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
           reason: '동기 GPU 읽기(ReadPixels)의 파이프라인 스톨과 메인 스레드 픽셀 비교 병목을 제거하기 위해 비동기 GPU 회수 + 무할당 NativeArray + 멀티스레드 SIMD 병렬 처리를 채택했습니다.',
         },
         {
-          name: '자카드(Jaccard) 유사도 (2주 비교 검증)',
+          name: '자카드 유사도 (2주 비교 검증)',
           reason: '1주 프로토타입 직후 2주간 코사인·자카드·다이스 계수를 실제 드로잉 데이터로 비교 분석한 결과, 외곽·면적 변별력이 가장 우수한 자카드 유사도를 최종 채택했습니다.',
         },
         {
@@ -540,7 +540,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       '데이터 주도 Unity–FMOD 오디오 시스템(한글 연음 보이스·동적 UI 바인더) & 2.5D URP 라이팅·커스텀 셰이더 파이프라인',
     period: '2026.07 ~ 2026.11',
     status: '개발 완료',
-    role: '테크니컬 오디오 디렉터 & 테크니컬 아티스트 (TA)',
+    role: '테크니컬 오디오 디렉터 & 테크니컬 아티스트',
     tags: [
       'Unity URP',
       'FMOD Studio',
@@ -621,7 +621,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         id: 'technical-audio',
         badge: 'PART 1 · TECHNICAL AUDIO',
         tabLabel: 'Part 1. Technical Audio',
-        title: 'Part 1. 사운드 파이프라인 (Technical Audio)',
+        title: 'Part 1. 사운드 파이프라인',
         accent: 'blue',
         role: '테크니컬 오디오 디렉터 (사운드 디자인·제작·믹싱/마스터링, FMOD Studio 파이프라인, Unity C# 오디오 시스템 구축)',
         overview: [
@@ -700,7 +700,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         id: 'urp-ta-rendering',
         badge: 'PART 2 · 2.5D URP TA & RENDERING',
         tabLabel: 'Part 2. 2.5D URP TA & Rendering',
-        title: 'Part 2. TA 파트 작업 (2.5D URP TA & Rendering Pipeline)',
+        title: 'Part 2. TA 파트 작업',
         accent: 'emerald',
         role: '테크니컬 아티스트 (2.5D URP 라이팅 아키텍처, 커스텀 셰이더·머티리얼, 그림자·갓레이·월드 포그 파이프라인, 아티스트용 에디터 툴 제작)',
         overview: [
@@ -797,7 +797,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     details: {
       overview: [
         '청강문화산업대학교 & 스마일게이트 산학 협업 과정으로 진행한 샌드박스 게임 개발 프로젝트입니다.',
-        '기업 NDA(비밀유지계약)를 철저히 지키는 범위 내에서, 2인 팀으로 핵심 게임플레이 시스템의 구조 설계, 빠른 프로토타이핑, 반복 검증을 주도해 「창의상」을 수상했습니다.',
+        '기업 NDA를 철저히 지키는 범위 내에서, 2인 팀으로 핵심 게임플레이 시스템의 구조 설계, 빠른 프로토타이핑, 반복 검증을 주도해 「창의상」을 수상했습니다.',
       ],
       techRationale: [
         {
@@ -813,7 +813,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         {
           title: '협업 초기 개발 툴 실행 불가·무한 재설치 루프 규명 및 테스트 정상화',
           problem: '프로젝트 초기, 제공된 개발 툴이 로딩 단계에서 멈추거나 실행되지 않고 재설치를 반복 요구해 개발 착수가 지연될 수 있는 블로커가 발생했습니다.',
-          cause: '현업 측에 버그 리포트가 접수된 상태에서 외부 패치를 기다리지 않고 툴의 실제 설치 파일과 로컬 디렉터리 구조를 직접 점검했습니다. 그 결과 기본 실행 경로의 재설치 루프와 달리, 로컬 경로(Local 영역) 내부의 실제 설치 파일로 재설치하면 정상 초기화·구동된다는 점을 특정했습니다.',
+          cause: '현업 측에 버그 리포트가 접수된 상태에서 외부 패치를 기다리지 않고 툴의 실제 설치 파일과 로컬 디렉터리 구조를 직접 점검했습니다. 그 결과 기본 실행 경로의 재설치 루프와 달리, 로컬 설치 경로 내부의 실제 설치 파일로 재설치하면 정상 초기화·구동된다는 점을 특정했습니다.',
           solution: '로컬 경로 기반 정상 재설치 절차와 재현 조건을 정리해 스마일게이트 측에 공유하고, 팀 개발 환경을 즉시 복구했습니다.',
           result: '패치 대기 없이 당일 테스트와 개발을 재개해 짧은 2개월 일정의 초기 병목을 해소했고, 완성도를 끌어올려 「창의상」 수상으로 이어졌습니다.',
         },
@@ -861,7 +861,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       ],
       architecture: [
         'Ubuntu 24시간 백그라운드 Python 예약 봇 + Discord 명령/알림 연동 파이프라인',
-        '학번·이름 외 전체 로그 셀 쓰기 차단(읽기 전용) + GAS 버튼 클릭 시 구글 서버 시간(Server Time) 기준 강제 타임스탬프 기록',
+        '학번·이름 외 전체 로그 셀 쓰기 차단(읽기 전용) + GAS 버튼 클릭 시 구글 서버 시간 기준 강제 타임스탬프 기록',
       ],
       troubleshooting: [
         {
@@ -1016,7 +1016,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       ],
       architecture: [
         {
-          text: '기획서 기반 BGM 전환·효과음 트리거·3D 거리 감쇄(Attenuation) FMOD Event/Parameter 초기 아키텍처',
+          text: '기획서 기반 BGM 전환·효과음 트리거·3D 거리 감쇄 FMOD Event/Parameter 초기 아키텍처',
           images: [
             {
               src: 'images/exosister-fmod-mixer.webp',
@@ -1028,7 +1028,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
             },
           ],
         },
-        '동시 재생 보이스(Max Instances) 제한 + 용도별 자산 압축 포맷 최적화 + 사운드 마스킹 방지 EQ/공간감 믹싱',
+        '동시 재생 보이스 제한 + 용도별 자산 압축 포맷 최적화 + 사운드 마스킹 방지 EQ/공간감 믹싱',
         '외부 사운드 인원이 독립적으로 이벤트를 확장할 수 있는 FMOD 실무 운영 가이드 및 템플릿 인계',
       ],
       troubleshooting: [
@@ -1074,7 +1074,7 @@ export const DEEP_DIVES: DeepDiveItem[] = [
       'TCP 스트림 분절·병합 처리 과정에서 발생하던 반복 힙 할당을 고정 크기 원형 버퍼(ReadIdx/WriteIdx)로 제거해 RTT 누적 병목을 해결했습니다. 서버 JSON 파서는 임의 데이터 1만 건 파싱 벤치마크로 nlohmann/json과 RapidJSON을 직접 비교해 RapidJSON을 최종 채택했습니다.',
     highlights: [
       'Zero-Allocation 고정 원형 버퍼 메모리 재사용',
-      'TCP 패킷 분절(Fragmentation)·병합(Coalescing) 일괄 조립',
+      'TCP 패킷 분절·병합 일괄 조립',
       '1만 건 임의 데이터 벤치마크 기반 RapidJSON 최종 채택',
     ],
   },

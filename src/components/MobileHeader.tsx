@@ -123,7 +123,7 @@ export function MobileHeader({
             <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
                 <Award className="h-3.5 w-3.5" />
-                수상 경력 (AWARDS)
+                수상 경력
               </p>
               <ul className="mt-1.5 space-y-1.5 text-sm leading-snug text-slate-900 dark:text-slate-100">
                 {PROFILE.awards.map((award) => (
