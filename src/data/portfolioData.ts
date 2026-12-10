@@ -27,7 +27,6 @@ export const PROFILE: ProfileData = {
   name: '정호준',
   handle: 'HighCaffeine',
   role: 'C++ Game Server Programmer',
-  statusBadge: 'AVAILABLE FOR NEW GRAD',
   positioning: '데이터 무결성과 비동기 성능 최적화를 설계하는 C++ 게임 서버 프로그래머',
   githubUrl: 'https://github.com/HighCaffeine',
   email: 'ghwns9099@naver.com',

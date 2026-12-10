@@ -1,4 +1,4 @@
-import { Award, FileDown, Github, Mail, Moon, Sun, Terminal } from 'lucide-react';
+import { Award, FileDown, Github, Mail, Moon, Sun } from 'lucide-react';
 import { PROFILE, SECTION_NAV } from '../data/portfolioData';
 import type { Theme } from '../hooks/useTheme';
 
@@ -21,7 +21,6 @@ export function MobileHeader({
       <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-[#0F1522]/95">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-blue-600 dark:text-sky-400" />
             <span className="text-sm font-bold text-slate-900 dark:text-slate-50">
               {PROFILE.name}
             </span>
@@ -84,12 +83,15 @@ export function MobileHeader({
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="flex items-baseline gap-2">
+              <div className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50/80 px-2.5 py-0.5 font-mono text-xs font-semibold tracking-tight text-blue-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
+                {PROFILE.role}
+              </div>
+              <div className="mt-2 flex items-baseline gap-2">
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
                   {PROFILE.name}
                 </h1>
                 <span className="font-mono text-xs font-semibold text-blue-600 dark:text-sky-400">
-                  @{PROFILE.handle} · {PROFILE.role}
+                  @{PROFILE.handle}
                 </span>
               </div>
               <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">

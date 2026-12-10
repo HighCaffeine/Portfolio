@@ -8,7 +8,6 @@ import {
   Mail,
   Moon,
   Sun,
-  Terminal,
 } from 'lucide-react';
 import { PROFILE, SECTION_NAV } from '../data/portfolioData';
 import type { Theme } from '../hooks/useTheme';
@@ -26,14 +25,13 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
   return (
     <aside className="no-print hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-72 lg:flex-col lg:border-r lg:border-slate-200 lg:bg-white dark:lg:border-slate-800 dark:lg:bg-[#0F1522]">
       <div className="flex-1 overflow-y-auto px-5 py-6">
-        {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold tracking-tight text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-          {PROFILE.statusBadge}
+        {/* Role Badge */}
+        <div className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50/80 px-2.5 py-1 font-mono text-xs font-semibold tracking-tight text-blue-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
+          {PROFILE.role}
         </div>
 
         {/* Name & Positioning */}
-        <div className="mt-4">
+        <div className="mt-3.5">
           <div className="flex items-baseline gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
               {PROFILE.name}
@@ -42,11 +40,7 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
               @{PROFILE.handle}
             </span>
           </div>
-          <p className="mt-1.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <Terminal className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-sky-400" />
-            {PROFILE.role}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {PROFILE.positioning}
           </p>
         </div>

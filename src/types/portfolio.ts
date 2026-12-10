@@ -31,7 +31,6 @@ export interface ProfileData {
   name: string;
   handle: string;
   role: string;
-  statusBadge: string;
   positioning: string;
   githubUrl: string;
   email: string;
