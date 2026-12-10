@@ -89,18 +89,18 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     if (resolved.length === 1) {
       const shot = resolved[0];
       return (
-        <div className="mt-2.5 w-full max-w-lg">
+        <div className="mt-2.5 w-full max-w-xl">
           <button
             type="button"
             onClick={() => setLightboxUrl(shot.url)}
-            className="group flex w-full cursor-zoom-in flex-col overflow-hidden rounded-lg border border-slate-200 bg-slate-50/70 text-left transition-all hover:border-blue-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-500/60"
+            className="group flex w-full cursor-zoom-in flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-sky-500/60"
           >
-            <div className="eng-grid-bg relative flex max-h-56 min-h-32 w-full items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-100/80 p-2 dark:border-slate-800 dark:bg-[#0B0F17]">
+            <div className="relative w-full border-b border-slate-200/80 bg-slate-950/5 p-2 dark:border-slate-800 dark:bg-slate-900/60">
               <img
                 src={shot.url}
                 alt={shot.caption || `${project.title} 구현 이미지`}
                 onError={() => markImageFailed(shot.url)}
-                className="max-h-52 w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.015]"
+                className="block h-auto max-h-80 w-full object-contain"
                 loading="lazy"
               />
               <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded bg-slate-950/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white opacity-80 transition-opacity group-hover:opacity-100">
@@ -133,18 +133,16 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             key={shot.url}
             type="button"
             onClick={() => setLightboxUrl(shot.url)}
-            className="group flex cursor-zoom-in flex-col overflow-hidden rounded-lg border border-slate-200 bg-slate-50/70 text-left transition-all hover:border-blue-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-500/60"
+            className="group flex cursor-zoom-in flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-sky-500/60"
           >
-            <div
-              className={`eng-grid-bg relative flex w-full items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-100/80 p-1.5 dark:border-slate-800 dark:bg-[#0B0F17] ${
-                isCompactMulti ? 'h-28 sm:h-32' : 'h-36'
-              }`}
-            >
+            <div className="relative flex flex-1 w-full items-center justify-center border-b border-slate-200/80 bg-slate-950/5 p-1.5 dark:border-slate-800 dark:bg-slate-900/60">
               <img
                 src={shot.url}
                 alt={shot.caption || `${project.title} 구현 이미지 ${idx + 1}`}
                 onError={() => markImageFailed(shot.url)}
-                className="max-h-full w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                className={`block h-auto w-full object-contain ${
+                  isCompactMulti ? 'max-h-44' : 'max-h-52'
+                }`}
                 loading="lazy"
               />
               <span className="pointer-events-none absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded bg-slate-950/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white opacity-80 transition-opacity group-hover:opacity-100">

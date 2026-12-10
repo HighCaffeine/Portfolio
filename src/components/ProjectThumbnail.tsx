@@ -31,7 +31,7 @@ export function ProjectThumbnail({
     <div
       className={`${
         showImage
-          ? 'aspect-video relative w-full max-w-full overflow-hidden rounded-lg border border-slate-200/90 bg-slate-100/70 ring-1 ring-inset ring-slate-900/5 dark:border-slate-700/80 dark:bg-[#0B0F17] dark:ring-white/5'
+          ? 'eng-grid-bg aspect-video relative flex w-full max-w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200/90 bg-slate-950/5 p-1.5 dark:border-slate-800 dark:bg-slate-900/60'
           : 'eng-grid-bg aspect-video relative flex w-full max-w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200/90 bg-slate-50/90 p-2.5 sm:p-3 dark:border-slate-800 dark:bg-[#0B0F17]'
       } ${className}`.trim()}
     >
@@ -40,7 +40,7 @@ export function ProjectThumbnail({
           src={resolvedSrc}
           alt={`${title} 대표 썸네일`}
           onError={() => setFailedSrc(resolvedSrc)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+          className="h-full w-full rounded-[5px] object-contain"
           loading="lazy"
         />
       ) : (

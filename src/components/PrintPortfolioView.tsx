@@ -30,7 +30,6 @@ import type {
 import {
   normalizeArchitectureEntry,
   resolveInlineImages,
-  resolvePublicAssetUrl,
   type ResolvedInlineImage,
 } from '../utils/assetUrl';
 import { DeepDiveDiagrams } from './DeepDiveDiagrams';
@@ -68,19 +67,19 @@ function PrintTechRationaleSection({
     <div
       key={tech.name}
       className={`min-w-0 rounded-md border border-slate-200 bg-slate-50 ${
-        isAdditional ? 'px-2.5 py-1.5' : 'px-3 py-2'
+        isAdditional ? 'px-2.5 py-1.5' : 'px-2.5 py-1.5'
       } ${extraClass}`.trim()}
     >
       <p
         className={`font-mono font-bold break-words ${headingCls} ${
-          isAdditional ? 'text-[10px]' : 'text-[11px]'
+          isAdditional ? 'text-[10px]' : 'text-[10.5px]'
         }`}
       >
         {tech.name}
       </p>
       <p
         className={`mt-0.5 break-words text-slate-800 ${
-          isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[11px] leading-relaxed'
+          isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[10.4px] leading-[1.38]'
         }`}
       >
         {tech.reason}
@@ -102,10 +101,10 @@ function PrintTechRationaleSection({
   const [first, ...rest] = items;
 
   return (
-    <div className={isAdditional ? 'space-y-1.5' : 'space-y-2'}>
+    <div className="space-y-1">
       <div className="print-avoid-break">
         <HeadingTag className={headingTextClass}>2. 기술 선택 근거</HeadingTag>
-        <div className={isAdditional ? 'mt-1' : 'mt-1.5'}>{renderCard(first)}</div>
+        <div className="mt-1">{renderCard(first)}</div>
       </div>
       {rest.map((tech) => renderCard(tech, 'print-avoid-break'))}
     </div>
@@ -134,14 +133,14 @@ function PrintTroubleshootingSection({
     <div
       key={ts.title}
       className={`min-w-0 rounded-md border border-slate-300 bg-slate-50 ${
-        isAdditional ? 'p-2 text-[10px] leading-[1.4]' : 'p-2.5 text-[11px] leading-relaxed'
+        isAdditional ? 'p-2 text-[10px] leading-[1.4]' : 'px-2.5 py-1.5 text-[10.3px] leading-[1.38]'
       } ${extraClass}`.trim()}
     >
       <p className="flex items-center gap-1.5 font-bold break-words text-slate-900">
         <Wrench className={`shrink-0 ${isAdditional ? 'h-3 w-3' : 'h-3.5 w-3.5'} ${iconCls}`} />
         <span>{ts.title}</span>
       </p>
-      <dl className={isAdditional ? 'mt-1 space-y-0.5' : 'mt-1.5 space-y-1'}>
+      <dl className="mt-1 space-y-0.5">
         <div
           className={`grid ${
             isAdditional ? 'grid-cols-[52px_1fr] gap-1.5' : 'grid-cols-[62px_1fr] gap-2'
@@ -205,12 +204,12 @@ function PrintTroubleshootingSection({
   const [first, ...rest] = items;
 
   return (
-    <div className={isAdditional ? 'space-y-1.5' : 'space-y-2'}>
+    <div className="space-y-1.5">
       <div className="print-avoid-break">
         <HeadingTag className={headingTextClass}>
           4. 트러블슈팅 (문제 → 원인 분석 → 해결 → 결과)
         </HeadingTag>
-        <div className={isAdditional ? 'mt-1' : 'mt-1.5'}>{renderCard(first)}</div>
+        <div className="mt-1">{renderCard(first)}</div>
       </div>
       {rest.map((ts) => renderCard(ts, 'print-avoid-break'))}
     </div>
@@ -226,9 +225,9 @@ function buildPrintImageRows(resolved: ResolvedInlineImage[]): {
   if (resolved.length === 1) {
     return {
       colsClass: '',
-      imgHeightClass: (isAdditional) => (isAdditional ? 'max-h-24' : 'max-h-28'),
+      imgHeightClass: (isAdditional) => (isAdditional ? 'max-h-[185px]' : 'max-h-[104px]'),
       singleWrapperClass: (isAdditional) =>
-        isAdditional ? 'mt-1.5 max-w-[300px]' : 'mt-1.5 max-w-[340px]',
+        isAdditional ? 'mt-1.5 max-w-[340px]' : 'mt-1 max-w-[350px]',
       rows: [resolved],
     };
   }
@@ -236,7 +235,7 @@ function buildPrintImageRows(resolved: ResolvedInlineImage[]): {
   if (resolved.length === 2) {
     return {
       colsClass: 'grid grid-cols-2 gap-2',
-      imgHeightClass: (isAdditional) => (isAdditional ? 'max-h-20' : 'max-h-24'),
+      imgHeightClass: (isAdditional) => (isAdditional ? 'max-h-[116px]' : 'max-h-[130px]'),
       singleWrapperClass: () => '',
       rows: [resolved],
     };
@@ -249,8 +248,7 @@ function buildPrintImageRows(resolved: ResolvedInlineImage[]): {
 
   return {
     colsClass: 'grid grid-cols-3 gap-1.5',
-    imgHeightClass: (isAdditional) =>
-      resolved.length >= 4 ? 'max-h-20' : isAdditional ? 'max-h-20' : 'max-h-24',
+    imgHeightClass: () => (resolved.length >= 4 ? 'max-h-[78px]' : 'max-h-[108px]'),
     singleWrapperClass: () => '',
     rows,
   };
@@ -282,19 +280,25 @@ function PrintInlineImageRow({
   const renderFigure = (shot: ResolvedInlineImage, idx: number) => (
     <figure
       key={shot.url}
-      className="print-avoid-break break-inside-avoid min-w-0 rounded-md border border-slate-300 bg-slate-50 p-1.5"
+      className={`print-avoid-break break-inside-avoid min-w-0 rounded-md border border-slate-300 bg-white ${
+        totalCount >= 4 ? 'p-1' : 'p-1.5'
+      }`}
     >
-      <div className="flex items-center justify-center overflow-hidden rounded border border-slate-200 bg-white p-1">
+      <div className="rounded border border-slate-200 bg-slate-950/5 p-1">
         <img
           src={shot.url}
           alt={shot.caption || `${projectTitle} 구현 이미지 ${idx + 1}`}
           loading="eager"
           onError={() => onImageError(shot.url)}
-          className={`w-auto max-w-full object-contain ${heightCls}`}
+          className={`block h-auto w-full object-contain ${heightCls}`}
         />
       </div>
       {shot.caption && (
-        <figcaption className="mt-1 text-[9px] font-medium leading-snug break-words text-slate-700">
+        <figcaption
+          className={`mt-1 font-medium leading-snug break-words text-slate-700 ${
+            totalCount >= 4 ? 'text-[8.5px]' : 'text-[9px]'
+          }`}
+        >
           {shot.caption}
         </figcaption>
       )}
@@ -511,7 +515,7 @@ function PrintArchitectureSection({
         <div className="min-w-0 flex-1">
           <p
             className={`break-words text-slate-800 ${
-              isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[11px] leading-relaxed'
+              isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[10.4px] leading-[1.4]'
             }`}
           >
             {text}
@@ -567,7 +571,7 @@ function PrintArchitectureSection({
   const [firstEntryRow, ...firstEntryRestRows] = firstPrepared.imageLayout.rows;
 
   return (
-    <div className={isAdditional ? 'space-y-1' : 'space-y-1.5'}>
+    <div className="space-y-1">
       <div className="print-avoid-break">
         <h4
           className={`font-mono font-bold uppercase tracking-wide text-slate-900 ${
@@ -576,14 +580,14 @@ function PrintArchitectureSection({
         >
           3. 핵심 아키텍처 및 구현 디테일
         </h4>
-        <ul className="mt-1">
+        <ul className="mt-0.5">
           <li className="min-w-0">
             <div className="flex items-start gap-1.5">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" />
               <div className="min-w-0 flex-1">
                 <p
                   className={`break-words text-slate-800 ${
-                    isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[11px] leading-relaxed'
+                    isAdditional ? 'text-[10px] leading-[1.4]' : 'text-[10.4px] leading-[1.4]'
                   }`}
                 >
                   {firstPrepared.text}
@@ -627,7 +631,7 @@ function PrintArchitectureSection({
       )}
 
       {restEntries.length > 0 && (
-        <ul className={isAdditional ? 'space-y-1' : 'space-y-1.5'}>
+        <ul className="space-y-1">
           {restEntries.map((entry) => {
             const prepared = prepareEntry(entry);
             return renderEntryRows(
@@ -652,8 +656,7 @@ function PrintProjectDetailBlock({
   onImageError,
 }: PrintProjectDetailBlockProps) {
   const isAdditional = tier === 'additional';
-  const resolvedThumbnail = resolvePublicAssetUrl(project.thumbnail);
-  const thumbnailUrl = resolvedThumbnail && !failedUrls[resolvedThumbnail] ? resolvedThumbnail : '';
+  const hasDetailParts = Boolean(project.detailParts && project.detailParts.length > 0);
 
   const matchingLogs = DEEP_DIVES.filter(
     (dd) => dd.projectRef === project.title && dd.logSnippet && dd.logSnippet.length > 0
@@ -669,368 +672,355 @@ function PrintProjectDetailBlock({
       notionUrl
   );
 
-  const showVisualColumn = !isAdditional || Boolean(thumbnailUrl);
+  const showVisualColumn = !isAdditional;
   const articleBorderCls = project.isRepresentative
     ? 'border-2 border-blue-300'
     : 'border border-slate-300';
 
-  return (
-    <article
-      className={`rounded-xl bg-white ${articleBorderCls} ${
-        isAdditional ? 'p-2.5' : 'p-4'
-      } ${pageBreakBefore ? 'print-page-break' : ''}`.trim()}
-    >
-      {/* 상단 요약 및 시각 자료 (페이지 경계 잘림 방지) */}
-      <div className="print-avoid-break">
-        <div
-          className={`flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 ${
-            isAdditional ? 'pb-1.5' : 'pb-2'
-          }`}
-        >
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-800 ${
-                isAdditional ? 'text-[10px]' : 'text-[10.5px]'
-              }`}
-            >
-              {indexLabel}
-            </span>
-            {project.isRepresentative && (
-              <span className="inline-flex items-center gap-1 rounded border border-blue-300 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-blue-700">
-                <Server className="h-3 w-3" />
-                대표작
-              </span>
-            )}
-            <span
-              className={`rounded border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono font-medium text-slate-700 ${
-                isAdditional ? 'text-[10px]' : 'text-[10.5px]'
-              }`}
-            >
-              {project.categoryLabel}
-            </span>
-            {project.awardLabel && (
-              <span
-                className={`inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono font-bold text-emerald-700 ${
-                  isAdditional ? 'text-[10px]' : 'text-[10.5px]'
-                }`}
-              >
-                <Award className="h-3 w-3 shrink-0" />
-                <span>{project.awardLabel}</span>
-              </span>
-            )}
-          </div>
+  const headerSummaryBlock = (
+    <div className="print-avoid-break print-keep-with-next">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span
-            className={`font-mono text-slate-700 ${
+            className={`rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-800 ${
               isAdditional ? 'text-[10px]' : 'text-[10.5px]'
             }`}
           >
-            {project.period} · {project.status}
+            {indexLabel}
           </span>
-        </div>
-
-        <div
-          className={`${isAdditional ? 'mt-2' : 'mt-2.5'} ${
-            showVisualColumn ? 'grid grid-cols-[1.25fr_1fr] items-start gap-4' : ''
-          }`}
-        >
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3
-                className={`font-bold tracking-tight text-slate-900 ${
-                  isAdditional ? 'text-[13.5px]' : 'text-base'
-                }`}
-              >
-                {project.title}
-              </h3>
-              {isAdditional && (
-                <p className="font-mono text-[10px] font-semibold text-blue-700">
-                  {project.role}
-                </p>
-              )}
-            </div>
-            <p
-              className={`mt-0.5 font-medium text-slate-700 ${
-                isAdditional ? 'text-[11px]' : 'text-xs'
+          {project.isRepresentative && (
+            <span className="inline-flex items-center gap-1 rounded border border-blue-300 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-blue-700">
+              <Server className="h-3 w-3" />
+              대표작
+            </span>
+          )}
+          <span
+            className={`rounded border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono font-medium text-slate-700 ${
+              isAdditional ? 'text-[10px]' : 'text-[10.5px]'
+            }`}
+          >
+            {project.categoryLabel}
+          </span>
+          {project.awardLabel && (
+            <span
+              className={`inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono font-bold text-emerald-700 ${
+                isAdditional ? 'text-[10px]' : 'text-[10.5px]'
               }`}
             >
-              {project.subtitle}
-            </p>
-            {!isAdditional && (
-              <p className="mt-1 font-mono text-[10.5px] font-semibold text-blue-700">
+              <Award className="h-3 w-3 shrink-0" />
+              <span>{project.awardLabel}</span>
+            </span>
+          )}
+        </div>
+        <span
+          className={`font-mono text-slate-700 ${
+            isAdditional ? 'text-[10px]' : 'text-[10.5px]'
+          }`}
+        >
+          {project.period} · {project.status}
+        </span>
+      </div>
+
+      <div
+        className={`${isAdditional ? 'mt-1.5' : 'mt-2'} ${
+          showVisualColumn ? 'grid grid-cols-[1.25fr_1fr] items-start gap-3.5' : ''
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3
+              className={`font-bold tracking-tight text-slate-900 ${
+                isAdditional ? 'text-[13.5px]' : 'text-base'
+              }`}
+            >
+              {project.title}
+            </h3>
+            {isAdditional && (
+              <p className="font-mono text-[10px] font-semibold text-blue-700">
                 {project.role}
               </p>
             )}
+          </div>
+          <p
+            className={`mt-0.5 font-medium text-slate-700 ${
+              isAdditional ? 'text-[11px]' : 'text-xs'
+            }`}
+          >
+            {project.subtitle}
+          </p>
+          {!isAdditional && (
+            <p className="mt-0.5 font-mono text-[10.5px] font-semibold text-blue-700">
+              {project.role}
+            </p>
+          )}
 
-            <div className={`flex flex-wrap gap-1 ${isAdditional ? 'mt-1.5' : 'mt-2'}`}>
-              {project.tags.map((tag) => (
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className={`rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-mono font-medium text-slate-800 ${
+                  isAdditional ? 'text-[9.5px]' : 'text-[10px]'
+                }`}
+              >
+                {tag}
+              </span>
+            ))}
+            {isAdditional &&
+              project.metrics.map((metric) => (
                 <span
-                  key={tag}
-                  className={`rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-mono font-medium text-slate-800 ${
-                    isAdditional ? 'text-[9.5px]' : 'text-[10px]'
-                  }`}
+                  key={metric}
+                  className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700"
                 >
-                  {tag}
+                  <span className="h-1 w-1 rounded-full bg-emerald-600" />
+                  {metric}
                 </span>
               ))}
-              {isAdditional &&
-                project.metrics.map((metric) => (
+          </div>
+
+          <p
+            className={`break-words text-slate-800 ${
+              isAdditional
+                ? 'mt-1.5 text-[10.5px] leading-[1.42]'
+                : 'mt-1.5 text-[11px] leading-[1.48]'
+            }`}
+          >
+            {project.summary}
+          </p>
+
+          {project.keyBullets && project.keyBullets.length > 0 && (
+            <ul className="mt-1.5 space-y-0.5">
+              {project.keyBullets.map((bullet) => (
+                <li
+                  key={bullet.keyword}
+                  className="flex items-start gap-1.5 text-[10.5px] leading-[1.38] text-slate-700"
+                >
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-700" />
+                  <span>
+                    <strong className="font-semibold text-slate-900">
+                      {bullet.keyword}:
+                    </strong>{' '}
+                    {bullet.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {showVisualColumn && (
+          <div className="min-w-0 space-y-1.5">
+            <div className="eng-grid-bg flex h-28 w-full items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 p-2">
+              <ProjectPreviewSvg variant={project.previewVariant} />
+            </div>
+
+            <div className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1.5">
+              <div className="flex flex-wrap gap-x-3 gap-y-1">
+                {project.metrics.map((metric) => (
                   <span
                     key={metric}
-                    className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-emerald-700"
                   >
-                    <span className="h-1 w-1 rounded-full bg-emerald-600" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                     {metric}
                   </span>
                 ))}
+              </div>
             </div>
 
-            <p
-              className={`break-words text-slate-800 ${
-                isAdditional
-                  ? 'mt-1.5 text-[10.5px] leading-[1.42]'
-                  : 'mt-2 text-[11.5px] leading-relaxed'
-              }`}
-            >
-              {project.summary}
-            </p>
-
-            {project.keyBullets && project.keyBullets.length > 0 && (
-              <ul className="mt-2 space-y-1">
-                {project.keyBullets.map((bullet) => (
-                  <li
-                    key={bullet.keyword}
-                    className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-700"
-                  >
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-blue-700" />
-                    <span>
-                      <strong className="font-semibold text-slate-900">
-                        {bullet.keyword}:
-                      </strong>{' '}
-                      {bullet.text}
-                    </span>
-                  </li>
+            {matchingLogs.length > 0 && (
+              <div className="rounded-md border border-slate-300 bg-slate-100 p-2 font-mono text-[9.5px] leading-snug text-slate-900">
+                <div className="mb-0.5 flex items-center gap-1 font-bold uppercase text-emerald-700">
+                  <TerminalSquare className="h-3 w-3" />
+                  Runtime Verification Log
+                </div>
+                {matchingLogs.map((line) => (
+                  <div key={line} className="whitespace-pre-wrap break-words">
+                    {line}
+                  </div>
                 ))}
-              </ul>
+              </div>
             )}
           </div>
+        )}
+      </div>
+    </div>
+  );
 
-          {showVisualColumn && (
-            <div className="min-w-0 space-y-2">
-              {!thumbnailUrl ? (
-                <div
-                  className={`eng-grid-bg flex w-full items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 p-2 ${
-                    project.isRepresentative ? 'h-36' : 'h-32'
-                  }`}
-                >
-                  <ProjectPreviewSvg variant={project.previewVariant} />
-                </div>
-              ) : (
-                <div className="aspect-video overflow-hidden rounded-lg border border-slate-300 bg-slate-50">
-                  <img
-                    src={thumbnailUrl}
-                    alt={`${project.title} 대표 썸네일`}
-                    loading="eager"
-                    onError={() => onImageError(thumbnailUrl)}
-                    className={`h-full w-full object-cover ${isAdditional ? 'max-h-24' : 'max-h-32'}`}
+  return (
+    <article
+      className={`rounded-xl bg-white ${articleBorderCls} ${
+        isAdditional ? 'p-2.5' : 'p-3.5'
+      } ${pageBreakBefore ? 'print-page-break' : ''}`.trim()}
+    >
+      {hasDetailParts && project.detailParts ? (
+        <>
+          {headerSummaryBlock}
+          <div
+            className={`border-t border-slate-200 ${
+              isAdditional ? 'mt-2 space-y-2 pt-1.5' : 'mt-3 space-y-3 pt-2.5'
+            }`}
+          >
+            {project.detailParts.map((part) => {
+              const isEmerald = part.accent === 'emerald';
+              const bannerCls = isEmerald
+                ? 'border-emerald-200 border-l-emerald-700 bg-emerald-50'
+                : 'border-blue-200 border-l-blue-700 bg-blue-50';
+              const badgeCls = isEmerald ? 'text-emerald-700' : 'text-blue-700';
+              const dotCls = isEmerald ? 'bg-emerald-700' : 'bg-blue-700';
+
+              return (
+                <div key={part.id} className={isAdditional ? 'space-y-2' : 'space-y-2'}>
+                  {/* Part Header Banner + 1. 개요 및 역할 묶음 (제목만 하단에 남는 현상 방지) */}
+                  <div className="print-avoid-break space-y-1.5">
+                    <div
+                      className={`rounded-lg border border-l-4 ${bannerCls} ${
+                        isAdditional ? 'px-2.5 py-1.5' : 'px-3.5 py-2'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4
+                          className={`font-bold text-slate-900 ${
+                            isAdditional ? 'text-xs' : 'text-sm'
+                          }`}
+                        >
+                          {part.title}
+                        </h4>
+                        <span
+                          className={`font-mono font-bold tracking-wide ${badgeCls} ${
+                            isAdditional ? 'text-[9.5px]' : 'text-[10px]'
+                          }`}
+                        >
+                          {part.badge}
+                        </span>
+                      </div>
+                      <p
+                        className={`mt-0.5 font-medium leading-snug text-slate-700 ${
+                          isAdditional ? 'text-[10px]' : 'text-[11px]'
+                        }`}
+                      >
+                        역할: {part.role}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h5
+                        className={`font-mono font-bold uppercase tracking-wide text-slate-900 ${
+                          isAdditional ? 'text-[10px]' : 'text-[11px]'
+                        }`}
+                      >
+                        1. 개요 및 역할
+                      </h5>
+                      <div
+                        className={`mt-0.5 space-y-1 text-slate-800 ${
+                          isAdditional ? 'text-[10.5px] leading-[1.4]' : 'text-[11px] leading-[1.46]'
+                        }`}
+                      >
+                        {part.overview.map((paragraph) => (
+                          <p key={paragraph} className="break-words">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. 기술 선택 근거 */}
+                  <PrintTechRationaleSection
+                    items={part.techRationale}
+                    tier={tier}
+                    headingCls={badgeCls}
+                    headingTag="h5"
+                  />
+
+                  {/* 3. 핵심 아키텍처 및 구현 디테일 */}
+                  <PrintArchitectureGroupsSection
+                    groups={part.architectureGroups}
+                    projectTitle={project.title}
+                    bannerCls={bannerCls}
+                    badgeCls={badgeCls}
+                    dotCls={dotCls}
+                    isAdditional={isAdditional}
+                    failedUrls={failedUrls}
+                    onImageError={onImageError}
+                  />
+
+                  {/* 4. 트러블슈팅 */}
+                  <PrintTroubleshootingSection
+                    items={part.troubleshooting}
+                    tier={tier}
+                    iconCls={badgeCls}
+                    headingTag="h5"
                   />
                 </div>
-              )}
-
-              {!isAdditional && (
-                <div className="rounded-md border border-slate-300 bg-slate-50 px-2.5 py-2">
-                  <div className="flex flex-wrap gap-x-3 gap-y-1">
-                    {project.metrics.map((metric) => (
-                      <span
-                        key={metric}
-                        className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold text-emerald-700"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                        {metric}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {matchingLogs.length > 0 && (
-                <div className="rounded-md border border-slate-300 bg-slate-100 p-2 font-mono text-[10px] leading-snug text-slate-900">
-                  <div className="mb-1 flex items-center gap-1 font-bold uppercase text-emerald-700">
-                    <TerminalSquare className="h-3 w-3" />
-                    Runtime Verification Log
-                  </div>
-                  {matchingLogs.map((line) => (
-                    <div key={line} className="whitespace-pre-wrap break-words">
-                      {line}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {project.detailParts && project.detailParts.length > 0 ? (
-        <div
-          className={`border-t border-slate-200 ${
-            isAdditional ? 'mt-2 space-y-2 pt-1.5' : 'mt-3.5 space-y-4 pt-3'
-          }`}
-        >
-          {project.detailParts.map((part) => {
-            const isEmerald = part.accent === 'emerald';
-            const bannerCls = isEmerald
-              ? 'border-emerald-200 border-l-emerald-700 bg-emerald-50'
-              : 'border-blue-200 border-l-blue-700 bg-blue-50';
-            const badgeCls = isEmerald ? 'text-emerald-700' : 'text-blue-700';
-            const dotCls = isEmerald ? 'bg-emerald-700' : 'bg-blue-700';
-
-            return (
-              <div key={part.id} className={isAdditional ? 'space-y-2' : 'space-y-2.5'}>
-                {/* Part Header Banner + 1. 개요 및 역할 묶음 (제목만 하단에 남는 현상 방지) */}
-                <div className="print-avoid-break space-y-1.5">
-                  <div
-                    className={`rounded-lg border border-l-4 ${bannerCls} ${
-                      isAdditional ? 'px-2.5 py-1.5' : 'px-3.5 py-2'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4
-                        className={`font-bold text-slate-900 ${
-                          isAdditional ? 'text-xs' : 'text-sm'
-                        }`}
-                      >
-                        {part.title}
-                      </h4>
-                      <span
-                        className={`font-mono font-bold tracking-wide ${badgeCls} ${
-                          isAdditional ? 'text-[9.5px]' : 'text-[10px]'
-                        }`}
-                      >
-                        {part.badge}
-                      </span>
-                    </div>
-                    <p
-                      className={`mt-0.5 font-medium leading-snug text-slate-700 ${
-                        isAdditional ? 'text-[10px]' : 'text-[11px]'
-                      }`}
-                    >
-                      역할: {part.role}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h5
-                      className={`font-mono font-bold uppercase tracking-wide text-slate-900 ${
-                        isAdditional ? 'text-[10px]' : 'text-[11px]'
-                      }`}
-                    >
-                      1. 개요 및 역할
-                    </h5>
-                    <div
-                      className={`mt-0.5 space-y-1 text-slate-800 ${
-                        isAdditional ? 'text-[10.5px] leading-[1.4]' : 'text-[11.5px] leading-relaxed'
-                      }`}
-                    >
-                      {part.overview.map((paragraph) => (
-                        <p key={paragraph} className="break-words">
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. 기술 선택 근거 */}
-                <PrintTechRationaleSection
-                  items={part.techRationale}
-                  tier={tier}
-                  headingCls={badgeCls}
-                  headingTag="h5"
-                />
-
-                {/* 3. 핵심 아키텍처 및 구현 디테일 */}
-                <PrintArchitectureGroupsSection
-                  groups={part.architectureGroups}
-                  projectTitle={project.title}
-                  bannerCls={bannerCls}
-                  badgeCls={badgeCls}
-                  dotCls={dotCls}
-                  isAdditional={isAdditional}
-                  failedUrls={failedUrls}
-                  onImageError={onImageError}
-                />
-
-                {/* 4. 트러블슈팅 */}
-                <PrintTroubleshootingSection
-                  items={part.troubleshooting}
-                  tier={tier}
-                  iconCls={badgeCls}
-                  headingTag="h5"
-                />
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </>
       ) : (
-        <div
-          className={`border-t border-slate-200 ${
-            isAdditional ? 'mt-1.5 space-y-1.5 pt-1.5' : 'mt-3 space-y-2.5 pt-2.5'
-          }`}
-        >
-          {/* 1. 개요 및 역할 */}
+        <>
+          {/* 상단 요약 + 1. 개요 및 역할을 하나로 묶어 헤더 고립 방지 */}
           <div className="print-avoid-break">
-            <h4
-              className={`font-mono font-bold uppercase tracking-wide text-slate-900 ${
-                isAdditional ? 'text-[10px]' : 'text-[11px]'
-              }`}
-            >
-              1. 개요 및 역할
-            </h4>
+            {headerSummaryBlock}
             <div
-              className={`mt-1 space-y-1 text-slate-800 ${
-                isAdditional ? 'text-[10.5px] leading-[1.4]' : 'text-[11.5px] leading-relaxed'
+              className={`border-t border-slate-200 ${
+                isAdditional ? 'mt-1.5 pt-1.5' : 'mt-2 pt-2'
               }`}
             >
-              {project.details.overview.map((paragraph) => (
-                <p key={paragraph} className="break-words">
-                  {paragraph}
-                </p>
-              ))}
+              <h4
+                className={`font-mono font-bold uppercase tracking-wide text-slate-900 ${
+                  isAdditional ? 'text-[10px]' : 'text-[11px]'
+                }`}
+              >
+                1. 개요 및 역할
+              </h4>
+              <div
+                className={`mt-0.5 space-y-1 text-slate-800 ${
+                  isAdditional ? 'text-[10.5px] leading-[1.4]' : 'text-[10.8px] leading-[1.45]'
+                }`}
+              >
+                {project.details.overview.map((paragraph) => (
+                  <p key={paragraph} className="break-words">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* 2. 기술 선택 근거 */}
-          <PrintTechRationaleSection
-            items={project.details.techRationale}
-            tier={tier}
-            headingCls="text-blue-700"
-            headingTag="h4"
-          />
+          <div className={isAdditional ? 'mt-1.5 space-y-1.5' : 'mt-2 space-y-2'}>
+            {/* 2. 기술 선택 근거 */}
+            <PrintTechRationaleSection
+              items={project.details.techRationale}
+              tier={tier}
+              headingCls="text-blue-700"
+              headingTag="h4"
+            />
 
-          {/* 3. 핵심 아키텍처 및 구현 디테일 */}
-          <PrintArchitectureSection
-            entries={project.details.architecture}
-            projectTitle={project.title}
-            isAdditional={isAdditional}
-            failedUrls={failedUrls}
-            onImageError={onImageError}
-          />
+            {/* 3. 핵심 아키텍처 및 구현 디테일 */}
+            <PrintArchitectureSection
+              entries={project.details.architecture}
+              projectTitle={project.title}
+              isAdditional={isAdditional}
+              failedUrls={failedUrls}
+              onImageError={onImageError}
+            />
 
-          {/* 4. 트러블슈팅 */}
-          <PrintTroubleshootingSection
-            items={project.details.troubleshooting}
-            tier={tier}
-            iconCls="text-blue-700"
-            headingTag="h4"
-          />
-        </div>
+            {/* 4. 트러블슈팅 */}
+            <PrintTroubleshootingSection
+              items={project.details.troubleshooting}
+              tier={tier}
+              iconCls="text-blue-700"
+              headingTag="h4"
+            />
+          </div>
+        </>
       )}
 
       {/* 관련 저장소 및 시연 링크 */}
       {hasLinks && (
         <div
           className={`print-avoid-break flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-200 font-mono text-slate-700 ${
-            isAdditional ? 'mt-2 pt-1.5 text-[9.5px]' : 'mt-2.5 pt-2 text-[10.5px]'
+            isAdditional ? 'mt-1.5 pt-1.5 text-[9.5px]' : 'mt-2 pt-1.5 text-[10px]'
           }`}
         >
           {githubUrl && (
@@ -1110,8 +1100,8 @@ export function PrintPortfolioView() {
   return (
     <div className="print-portfolio-root hidden print:block bg-white text-slate-900">
       {/* 1. 문서 헤더 & 프로필 요약 */}
-      <header className="print-avoid-break rounded-xl border border-slate-300 bg-white p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+      <header className="print-avoid-break rounded-xl border border-slate-300 bg-white p-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-2.5">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-emerald-700">
@@ -1171,8 +1161,8 @@ export function PrintPortfolioView() {
           </div>
         </div>
 
-        <div className="mt-3.5 grid grid-cols-2 gap-3">
-          <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3">
+        <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+          <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-2.5">
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-emerald-700">
               <Award className="h-3.5 w-3.5" />
               Awards
@@ -1195,7 +1185,7 @@ export function PrintPortfolioView() {
             </ul>
           </div>
 
-          <div className="rounded-lg border border-slate-300 bg-slate-50 p-3">
+          <div className="rounded-lg border border-slate-300 bg-slate-50 p-2.5">
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-slate-700">
               <GraduationCap className="h-3.5 w-3.5" />
               Education &amp; Profile
@@ -1213,20 +1203,20 @@ export function PrintPortfolioView() {
       </header>
 
       {/* 2. Overview & Core Technology Stack */}
-      <section className="mt-5">
-        <div className="print-keep-with-next border-b-2 border-slate-300 pb-1.5">
+      <section className="mt-3.5">
+        <div className="print-keep-with-next border-b-2 border-slate-300 pb-1">
           <h2 className="text-base font-bold text-slate-900">
             Overview · Engineering Philosophy &amp; Core Tech Stack
           </h2>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-2 grid grid-cols-2 gap-2.5">
           {ENGINEERING_NOTES.map((note, idx) => (
             <article
               key={note.id}
-              className="print-avoid-break rounded-lg border border-slate-300 bg-white p-3.5"
+              className="print-avoid-break rounded-lg border border-slate-300 bg-white p-2.5"
             >
-              <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-blue-700">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-blue-700">
                 {idx === 0 ? (
                   <Compass className="h-3.5 w-3.5 shrink-0" />
                 ) : (
@@ -1234,15 +1224,15 @@ export function PrintPortfolioView() {
                 )}
                 <span className={idx === 1 ? 'text-emerald-700' : undefined}>{note.label}</span>
               </div>
-              <h3 className="mt-1 text-sm font-bold text-slate-900">{note.title}</h3>
-              <p className="mt-1 text-[11.5px] font-medium leading-relaxed text-slate-800">
+              <h3 className="mt-1 text-[13px] font-bold text-slate-900">{note.title}</h3>
+              <p className="mt-1 text-[10.8px] font-medium leading-[1.42] text-slate-800">
                 {note.lead}
               </p>
-              <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2">
+              <ul className="mt-1.5 space-y-0.5 border-t border-slate-200 pt-1.5">
                 {note.bullets.map((bullet) => (
                   <li
                     key={bullet.keyword}
-                    className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-700"
+                    className="flex items-start gap-1.5 text-[10.3px] leading-[1.35] text-slate-700"
                   >
                     <span
                       className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${
@@ -1262,8 +1252,8 @@ export function PrintPortfolioView() {
           ))}
         </div>
 
-        <div className="mt-3 overflow-hidden rounded-lg border border-slate-300 bg-white">
-          <div className="print-keep-with-next flex items-center justify-between border-b border-slate-300 bg-slate-100 px-3.5 py-2">
+        <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-300 bg-white">
+          <div className="print-keep-with-next flex items-center justify-between border-b border-slate-300 bg-slate-100 px-3 py-1.5">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
               <Layers className="h-3.5 w-3.5 text-blue-700" />
               Core Technology Stack
@@ -1276,24 +1266,24 @@ export function PrintPortfolioView() {
             {TECH_STACKS.map((group) => (
               <div
                 key={group.category}
-                className="print-avoid-break grid grid-cols-[180px_1fr] gap-3 px-3.5 py-2.5"
+                className="print-avoid-break grid grid-cols-[170px_1fr] gap-2.5 px-3 py-1.5"
               >
                 <div>
-                  <span className="inline-block rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700">
+                  <span className="inline-block rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-700">
                     {group.badge}
                   </span>
-                  <p className="mt-1 text-xs font-bold text-slate-900">{group.category}</p>
+                  <p className="mt-0.5 text-[11.5px] font-bold text-slate-900">{group.category}</p>
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   {group.items.map((item) => (
                     <div
                       key={item.name}
-                      className="grid grid-cols-[190px_1fr] items-baseline gap-2.5"
+                      className="grid grid-cols-[180px_1fr] items-baseline gap-2"
                     >
-                      <span className="font-mono text-[11px] font-bold text-blue-700">
+                      <span className="font-mono text-[10.5px] font-bold text-blue-700">
                         {item.name}
                       </span>
-                      <p className="text-[11px] leading-snug text-slate-800">{item.evidence}</p>
+                      <p className="text-[10.3px] leading-[1.35] text-slate-800">{item.evidence}</p>
                     </div>
                   ))}
                 </div>
@@ -1314,7 +1304,7 @@ export function PrintPortfolioView() {
           </p>
         </div>
 
-        <div className="mt-3 space-y-4">
+        <div className="mt-2.5 space-y-3">
           {CORE_PROJECTS.map((project, idx) => (
             <PrintProjectDetailBlock
               key={project.id}
@@ -1338,7 +1328,7 @@ export function PrintPortfolioView() {
           </p>
         </div>
 
-        <div className="mt-3 space-y-4">
+        <div className="mt-2.5 space-y-3">
           {DEEP_DIVES.map((item, idx) => (
             <article
               key={item.id}
@@ -1422,7 +1412,7 @@ export function PrintPortfolioView() {
           </p>
         </div>
 
-        <div className="mt-2 space-y-2.5">
+        <div className="mt-2 space-y-2">
           {ADDITIONAL_PROJECTS.map((project, idx) => (
             <PrintProjectDetailBlock
               key={project.id}
@@ -1436,7 +1426,7 @@ export function PrintPortfolioView() {
         </div>
       </section>
 
-      <footer className="print-avoid-break mt-4 border-t border-slate-300 pt-2.5 font-mono text-[10px] text-slate-600">
+      <footer className="print-avoid-break mt-1.5 border-t border-slate-300 pt-1.5 font-mono text-[9.5px] text-slate-600">
         <div className="flex items-center justify-between gap-4">
           <span>
             {PROFILE.name} (@{PROFILE.handle}) · {PROFILE.role}

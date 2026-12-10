@@ -896,7 +896,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       '군 복무 중 다룬 배치 스크립트·XML 자동화 경험을 발전시켜, 설정을 config.txt로 완전 분리한 강의실별 대량 PC 일괄 설치 유틸리티를 단독 개발했습니다. 시리얼 자동 입력·예외 처리 및 인수인계 매뉴얼로 소프트웨어 설치 누락 0건을 달성했습니다.',
     metrics: ['소프트웨어 설치 누락 0건', 'config.txt 완전 모듈화'],
     previewVariant: 'pc-provisioning',
-    thumbnail: 'images/pc-provisioning-config.webp',
+    thumbnail: '',
     githubUrl: '',
     youtubeUrl: '',
     notionUrl: '',
