@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Award, BookOpen, Github, Play } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Github, Play } from 'lucide-react';
 import { ADDITIONAL_PROJECTS, ARCHIVE_FILTERS } from '../data/portfolioData';
 import type { ArchiveCategory, ProjectItem } from '../types/portfolio';
 import { ProjectThumbnail } from './ProjectThumbnail';
@@ -29,7 +29,7 @@ export function AdditionalProjectsSection({
     >
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-3.5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+          <h2 className="border-l-[3px] border-blue-600 pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:border-sky-400 dark:text-slate-50">
             협업·오디오·툴 프로젝트
           </h2>
           <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
@@ -81,18 +81,16 @@ export function AdditionalProjectsSection({
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/80">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${
+                    className={`inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${
                       project.category === 'award'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
                         : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
-                    {project.category === 'award' && <Award className="h-3.5 w-3.5" />}
                     {project.categoryLabel}
                   </span>
                   {project.awardLabel && (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-                      <Award className="h-3 w-3 shrink-0" />
+                    <span className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
                       <span>{project.awardLabel}</span>
                     </span>
                   )}

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Table2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { ALL_PROJECTS, PROJECT_OVERVIEW_ROWS } from '../data/portfolioData';
 import type { ProjectItem, ProjectOverviewRow } from '../types/portfolio';
 
@@ -43,8 +43,7 @@ export function ProjectOverviewTable({ mode, onSelectProject }: ProjectOverviewT
     return (
       <div className="print-avoid-break mt-2.5 overflow-hidden rounded-lg border border-slate-300 bg-white">
         <div className="flex items-center justify-between border-b border-slate-300 bg-slate-100 px-3 py-1.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
-            <Table2 className="h-3.5 w-3.5 text-blue-700" />
+          <span className="border-l-[3px] border-blue-700 pl-2 text-xs font-bold text-slate-900">
             전체 프로젝트 일람
           </span>
           <span className="font-mono text-[10px] text-slate-600">중요도순 10개</span>
@@ -95,12 +94,9 @@ export function ProjectOverviewTable({ mode, onSelectProject }: ProjectOverviewT
       className="print-card mt-6 scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white lg:scroll-mt-10 dark:border-slate-800 dark:bg-[#111827]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
-        <div className="flex items-center gap-2">
-          <Table2 className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-            전체 프로젝트 일람
-          </h3>
-        </div>
+        <h3 className="border-l-[3px] border-blue-600 pl-2.5 text-sm font-bold text-slate-900 dark:border-sky-400 dark:text-slate-100">
+          전체 프로젝트 일람
+        </h3>
         <span className="text-xs text-slate-500 dark:text-slate-400">
           중요도순 10개 · 행 클릭 시 상세 보기
         </span>

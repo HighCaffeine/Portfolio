@@ -1,10 +1,8 @@
 import {
-  Award,
   BookOpen,
   ExternalLink,
   FileDown,
   Github,
-  GraduationCap,
   Mail,
   Moon,
   Sun,
@@ -48,8 +46,7 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
         {/* Awards Highlight Badge */}
         <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
-              <Award className="h-3.5 w-3.5" />
+            <span className="border-l-2 border-emerald-600 pl-2 text-xs font-bold tracking-wide text-emerald-700 dark:border-emerald-400 dark:text-emerald-300">
               수상 경력
             </span>
           </div>
@@ -75,8 +72,7 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
 
         {/* Education & Military */}
         <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <h2 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">
-            <GraduationCap className="h-3.5 w-3.5" />
+          <h2 className="border-l-2 border-slate-400 pl-2 text-xs font-semibold tracking-wider text-slate-500 dark:border-slate-500 dark:text-slate-400">
             학력 및 이력
           </h2>
           <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">

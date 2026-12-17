@@ -179,7 +179,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
     bullets: [
       {
         keyword: '군 복무(Batch·XML 자동화) -> 강의실 PC 자동 설치 도구',
-        text: '군 복무 중 다룬 배치 스크립트·XML 자동화 경험을 바탕으로, config.txt로 설치 목록을 분리한 강의실 PC 자동 설치 도구를 단독 개발해 설치 누락 0건을 달성했습니다.',
+        text: '군 복무 중 다룬 배치 스크립트·XML 자동화 경험을 바탕으로, config.txt로 설치 목록을 분리한 강의실 PC 자동 설치 도구를 단독 개발해 빠지는 프로그램 없이 한 번에 설치되도록 만들었습니다.',
       },
       {
         keyword: 'Wak Ent. Story(시트 분리) -> 스튜디오 출퇴근부 시간 검증',
@@ -253,7 +253,7 @@ export const TECH_STACKS: TechStackRow[] = [
       {
         name: 'Batch · PowerShell',
         evidence:
-          'config.txt 설정 분리를 통한 강의실 PC 자동 설치(설치 누락 0건), docker inspect + spdlog Webhook 크래시 감시 연동',
+          'config.txt 설정 분리 기반 강의실 PC 일괄 자동 설치, docker inspect + spdlog Webhook 크래시 감시 연동',
       },
     ],
   },
@@ -397,6 +397,8 @@ export const CORE_PROJECTS: ProjectItem[] = [
           result: '배포 시간을 초 단위로 줄이고 날짜별 장애 추적이 쉬워졌습니다. 원격 서버에 직접 붙지 않아도 Webhook 알림과 로그 15줄만으로 바로 원인을 파악했습니다.',
         },
       ],
+      limitationAndNext:
+        '2인 협동 환경에서는 현재 로비-게임 분산 구조와 원형 버퍼로 안정적인 지연을 유지했지만, 수천~수만 명 단위의 대규모 동시접속에서는 스레드 락 경합과 메모리 관리 한계가 생길 수 있어 다음 MMORPG 서버 프로젝트에서 구조를 확장할 계획입니다.',
     },
   },
   {
@@ -427,7 +429,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
     ],
     summary:
       '온라인 게임 거래에서 생기는 아이템 복사·증발과 패킷 변조를 막기 위해 만든 권위형 거래 서버입니다. 양쪽이 확정 패킷을 보내면 DB를 건드리기 전에 서버 메모리 Deque에서 교환 결과를 먼저 계산해 보고, 통과한 거래만 Redis MULTI/EXEC 단일 트랜잭션으로 반영했습니다.',
-    metrics: ['DB 접근 전 100% 사전 차단', 'Redis MULTI/EXEC 원자성', '권위형 IOCP 거래 제어'],
+    metrics: ['DB 접근 전 사전 차단', 'Redis MULTI/EXEC 원자성', '권위형 IOCP 거래 제어'],
     previewVariant: 'item-trade',
     thumbnail: '',
     githubUrl: 'https://github.com/HighCaffeine/CKOnlineGameProgramming',
@@ -462,7 +464,7 @@ export const CORE_PROJECTS: ProjectItem[] = [
           problem: '클라이언트 판단을 믿거나 서버가 단순 중계만 하면 패킷을 조작해 아이템을 복사하거나 빈칸이 모자라 아이템이 증발할 수 있었습니다.',
           cause: 'DB에 차감·지급을 차례대로 쓰기 전에 교환 후 상태를 미리 확인하는 서버 메모리 단계가 없었습니다.',
           solution: '양측 확정 패킷을 받으면 Redis 인벤토리를 임시 Deque에 복사해 교환 완료 후 빈 슬롯을 먼저 계산하고, 공간이 모자라면 DB 접근 없이 바로 거래를 취소하게 만들었습니다.',
-          result: '인벤토리 초과 오류와 패킷 변조 시도를 DB 접근 전 단계에서 100% 막았습니다.',
+          result: '인벤토리 초과 오류와 패킷 변조 시도를 DB에 쓰기 전에 걸러내도록 만들었습니다.',
         },
         {
           title: '거래 도중 장애 시 한쪽만 갱신되는 데이터 불일치 방지',
@@ -472,6 +474,8 @@ export const CORE_PROJECTS: ProjectItem[] = [
           result: '중간에 예외가 나더라도 양쪽 데이터가 같이 바뀌거나 아예 안 바뀌도록 안전장치를 갖췄습니다.',
         },
       ],
+      limitationAndNext:
+        'Redis 단일 인메모리 환경에서 거래 원자성을 검증했지만, 실제 라이브 서비스 수준의 영속 데이터 보장을 위해서는 RDBMS(MySQL) 연동과 장애 복구 처리가 추가로 필요해 후속 서버 구조에 반영할 예정입니다.',
     },
   },
   {
@@ -896,12 +900,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
         '청강문화산업대학교 & 스마일게이트 산학 협력 과정으로 진행한 샌드박스 게임 개발 프로젝트입니다.',
         '기업 NDA를 지키는 범위 안에서 2인 팀으로 핵심 게임플레이 시스템 설계, 빠른 프로토타이핑, 반복 테스트를 맡아 「창의상」을 수상했습니다.',
       ],
-      techRationale: [
-        {
-          name: '신속 프로토타이핑 & 모듈화 코어 설계',
-          reason: '2개월이라는 짧은 협업 기간 동안 멘토링 피드백을 바로 코드에 반영하고, 2인 팀 리소스를 핵심 샌드박스 재미 검증에 집중하려고 구조를 단순하게 나눴습니다.',
-        },
-      ],
+      techRationale: [],
       architecture: [
         '2인 팀으로 역할을 나눠 핵심 샌드박스 상호작용 루프 설계 및 구현',
         '현업 멘토링 리뷰 주기에 맞춘 주 단위 플레이어블 빌드 검증 및 코드 정리',
@@ -913,13 +912,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
           cause: '버그 리포트 후 패치만 기다리지 않고 툴의 설치 파일과 로컬 폴더 구조를 직접 확인해 보니, 기본 실행 경로 대신 로컬 설치 경로 안쪽의 실제 설치 파일로 다시 설치해야 정상 초기화·실행되는 문제였습니다.',
           solution: '로컬 경로 재설치 절차와 재현 조건을 정리해 스마일게이트 측에 전달하고, 팀 개발 환경을 바로 복구했습니다.',
           result: '패치 대기 없이 당일 테스트와 개발을 재개해 2개월 일정의 초기 지연을 막았고, 완성도를 높여 「창의상」을 수상했습니다.',
-        },
-        {
-          title: '단기 2인 팀 일정 내 핵심 재미 검증 및 완성도 확보',
-          problem: '약 2개월 안에 2인 팀으로 기획과 플레이어블 완성도를 같이 끌어올려야 해 일정이 빠듯했습니다.',
-          cause: '초기 범위를 너무 넓게 잡으면 핵심 샌드박스 기능 완성도가 떨어질 위험이 컸습니다.',
-          solution: '핵심 상호작용 루프부터 먼저 구현해 매주 직접 플레이하며 멘토링 피드백을 바로 반영하는 방식으로 개발했습니다.',
-          result: '핵심 시스템 완성도와 아이디어를 인정받아 최종 평가에서 「창의상」을 수상했습니다.',
         },
       ],
     },
@@ -936,7 +928,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     tags: ['Python', 'Discord API', 'Ubuntu Linux', 'Google Apps Script'],
     summary:
       'Google Sheets에서 학번·이름 외 셀은 읽기 전용으로 잠그고 GAS 버튼을 누를 때만 구글 서버 시간이 찍히도록 만들어 임의 수정을 막았습니다. 실습실 예약도 Ubuntu 서버에서 24시간 도는 Python 봇과 Discord 알림으로 자동화해 수동 예약 누락을 없앴습니다.',
-    metrics: ['매일 반복되던 수동 예약 완전 자동화 (예약 누락 방지)', '구글 서버 시간 동기화'],
+    metrics: ['매일 하던 수동 예약 자동화 (예약 누락 방지)', '구글 서버 시간 동기화'],
     previewVariant: 'studio-automation',
     thumbnail: '',
     githubUrl: '',
@@ -946,16 +938,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       overview: [
         'Wak Ent. Story에서 Google Sheets를 다룬 경험을 바탕으로, 출퇴근 기록 임의 수정을 막는 GAS 시간 기록 시트와 24시간 실습실 자동 예약 봇을 만들어 운영했습니다.',
       ],
-      techRationale: [
-        {
-          name: 'Ubuntu Linux + Python / Discord API',
-          reason: '팀원 개인 PC가 꺼져 있어도 24시간 예약 봇이 돌아가야 하고, Discord 채널에서 예약 요청과 결과를 바로 확인하려고 선택했습니다.',
-        },
-        {
-          name: 'Google Apps Script (GAS) & 셀 권한 잠금',
-          reason: '별도 DB나 사내 망 분리 없이도 구글 서버 절대 시간과 읽기 전용 셀 잠금만으로 출퇴근 기록 조작을 막기 위해 도입했습니다.',
-        },
-      ],
+      techRationale: [],
       architecture: [
         'Ubuntu 24시간 Python 예약 봇 -> 웹 예약 요청 처리 -> Discord 채널 알림 전송',
         '학번·이름 외 전체 로그 셀 읽기 전용 잠금 -> GAS 버튼 클릭 시 구글 서버 시간 강제 기록',
@@ -989,8 +972,8 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     role: '실습실 배포 자동화 프로그램 개발',
     tags: ['Batch Script', 'PowerShell', 'config.txt 모듈화'],
     summary:
-      '군 복무 시절 다룬 배치 스크립트·XML 자동화 경험을 발전시켜, 설치 목록을 config.txt로 분리한 강의실 PC 자동 설치 도구를 단독 개발했습니다. 시리얼 자동 입력, 예외 처리, 인수인계 매뉴얼까지 정리해 소프트웨어 설치 누락 0건을 달성했습니다.',
-    metrics: ['소프트웨어 설치 누락 0건', 'config.txt 완전 모듈화'],
+      '군 복무 시절 다룬 배치 스크립트·XML 자동화 경험을 발전시켜, 설치 목록을 config.txt로 분리한 강의실 PC 자동 설치 도구를 단독 개발했습니다. 시리얼 자동 입력, 예외 처리, 인수인계 매뉴얼까지 정리해 프로그램이 빠지는 일 없이 설치할 수 있게 했습니다.',
+    metrics: ['설치 누락 방지', 'config.txt 설정 분리'],
     previewVariant: 'pc-provisioning',
     thumbnail: '',
     githubUrl: '',
@@ -1000,16 +983,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       overview: [
         '군 복무 중 다룬 배치 스크립트·XML 자동화 경험을 실습실 배포 작업에 맞게 발전시켰습니다. 포맷 직후의 클린 Windows PC 수십 대에 강의실별 개발 툴과 OS 설정을 한 번에 설치하는 자동화 도구를 단독 개발했습니다.',
       ],
-      techRationale: [
-        {
-          name: 'Windows Batch Script & PowerShell',
-          reason: '별도 런타임을 깔지 않아도 클린 Windows에서 바로 실행되고, 프로그램 설치·시리얼 입력·OS 설정을 네이티브로 제어할 수 있어 선택했습니다.',
-        },
-        {
-          name: 'config.txt 외부 설정 분리',
-          reason: '학기나 강의실마다 바뀌는 소프트웨어 목록과 경로를 코드에서 빼두어 후임자가 스크립트를 고치지 않고도 유지보수할 수 있게 했습니다.',
-        },
-      ],
+      techRationale: [],
       architecture: [
         {
           text: '설정 분리형 설치 흐름: config.txt 읽기 -> 강의실별 설치 목록 로드 -> 순차 자동 설치 실행',
@@ -1028,7 +1002,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
           problem: '매 학기 수십 대 PC에 Visual Studio, Unity, 3ds Max 같은 무거운 툴을 일일이 설치하다 보니 시간이 오래 걸리고 빠지는 프로그램이 자주 생겼습니다.',
           cause: '강의실마다 다른 설치 목록과 시리얼 입력이 담당자 수작업과 스크립트 하드코딩에 의존하고 있었습니다.',
           solution: 'Batch/PowerShell 통합 설치 도구를 단독 개발하고 config.txt 설정 분리, 시리얼 자동 입력, 예외 처리, 인수인계 매뉴얼을 만들었습니다.',
-          result: '대량 PC 세팅 시간을 크게 줄이고 소프트웨어 설치 누락 0건을 달성했습니다.',
+          result: '대량 PC 세팅 시간을 줄이고 수작업 중 프로그램이 빠지는 실수를 없앴습니다.',
         },
       ],
     },
@@ -1055,12 +1029,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       overview: [
         '외부 팀에서 Unity 게임의 팀장 겸 프로그래머·기획 총괄을 맡아 협업 데이터 파이프라인, AI 길찾기, 렌더링 정리와 스코프·R&R 관리를 진행했습니다.',
       ],
-      techRationale: [
-        {
-          name: 'Google Sheets 이원화 + JSON Serialization',
-          reason: '기획자가 편하게 쓰는 스프레드시트 환경은 그대로 두면서 인게임 로드용 스키마를 물리적으로 분리해 JSON 변환 오류와 덮어쓰기 충돌을 막으려고 만들었습니다.',
-        },
-      ],
+      techRationale: [],
       architecture: [
         '기획자 입력 시트 -> 수식 자동 정리 -> 인게임 로드 시트 -> JSON 추출 -> Unity C# 구조체 자동 로드',
         'FSM 상태 기반 A* 경로 탐색 갱신 주기 최적화 및 깊이 정렬 기준 통일로 Z-Fighting 제거',
@@ -1105,12 +1074,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       overview: [
         '오디오 미들웨어 연동 경험이 없던 외부 졸업작품 팀(퀼트베어 팀)을 도와 4일 동안 FMOD Studio 기본 구조 설계, 런타임 오디오 최적화, 운영 가이드 인계를 마쳤습니다.',
       ],
-      techRationale: [
-        {
-          name: 'FMOD Studio & Cakewalk',
-          reason: 'Unity 기본 AudioSource의 동적 제어 한계를 보완하고, 이벤트·파라미터 기반 믹싱과 메모리 압축 정책을 맞추려고 도입했습니다.',
-        },
-      ],
+      techRationale: [],
       architecture: [
         {
           text: '기획서 기반 BGM 전환·효과음 트리거·3D 거리 감쇄 FMOD Event/Parameter 초기 구조',
@@ -1149,7 +1113,7 @@ export const DEEP_DIVES: DeepDiveItem[] = [
     projectRef: 'Project Run',
     diagramId: 'distributed-lobby-redis',
     summary:
-      '전용 PC의 중앙 로비 서버와 DNS로 접속 주소를 분리하고 게임 서버가 가득 차면 새 인스턴스를 띄워 넘겨줍니다. 로비 승인 시 mt19937 난수 일회용 토큰을 Redis에 60초 TTL(SETEX)로 넣고, 게임 서버 확인 즉시 DEL로 삭제해 우회·중복 접속을 막았습니다.',
+      '중앙 로비 동적 서버 할당부터 Redis 60초 일회용 토큰(SETEX → DEL) 2차 검증까지의 접속 인계 흐름입니다.',
     highlights: [
       '로비 포화 시 새 게임 서버 인스턴스 동적 할당',
       'Redis SETEX 60초 TTL 저장 + 확인 즉시 DEL 삭제',
@@ -1168,7 +1132,7 @@ export const DEEP_DIVES: DeepDiveItem[] = [
     projectRef: 'Project Run',
     diagramId: 'ring-buffer-rapidjson',
     summary:
-      'TCP 스트림 분절·병합 처리 과정에서 매번 새 메모리를 할당하던 문제를 고정 크기 원형 버퍼(ReadIdx/WriteIdx) 재사용으로 없애 RTT가 쌓이는 병목을 막았습니다. JSON 파서도 임의 데이터 1만 건 비교 테스트 후 부하가 적은 RapidJSON으로 교체했습니다.',
+      '고정 원형 버퍼(ReadIdx/WriteIdx) 기반 TCP 스트림 패킷 조립과 1만 건 파싱 비교를 통한 RapidJSON 채택 구조입니다.',
     highlights: [
       '고정 원형 버퍼 재사용으로 반복 동적 할당 제거',
       'TCP 패킷 분절·병합 경계 조립 처리',
@@ -1182,7 +1146,7 @@ export const DEEP_DIVES: DeepDiveItem[] = [
     projectRef: '온라인 아이템 거래 서버',
     diagramId: 'authoritative-trade-acid',
     summary:
-      '클라이언트를 믿지 않는 C++ IOCP/TCP 권위형 거래 구조 위에 2단계 검증을 뒀습니다. 양측 확정 패킷을 받으면 DB에 쓰기 전에 서버 메모리 Deque에서 인벤토리 교환과 빈 슬롯을 먼저 계산해 보고, 통과한 거래만 Redis MULTI/EXEC 단일 트랜잭션으로 묶어 반영합니다.',
+      '서버 메모리 Deque에서 슬롯 여유를 먼저 검증한 뒤 통과한 거래만 Redis MULTI/EXEC 단일 트랜잭션으로 반영하는 흐름입니다.',
     highlights: [
       'Deque 서버 메모리 인벤토리 사전 교환 계산',
       '슬롯 부족·잘못된 요청 시 DB 접근 전 즉시 취소',
@@ -1196,7 +1160,7 @@ export const DEEP_DIVES: DeepDiveItem[] = [
     projectRef: 'Coloring Nightmare',
     diagramId: 'async-gpu-job-burst',
     summary:
-      '실시간 드로잉 픽셀 비교 시 동기 GPU 대기와 메인 스레드 부하로 화면이 멈추는 문제를 해결하기 위해, GPU RenderTexture -> AsyncGPUReadback -> NativeArray -> Job System + Burst 워커 스레드 순서로 자카드 유사도를 병렬 계산했습니다.',
+      'GPU 텍스처 비동기 회수(AsyncGPUReadback)와 Job System·Burst 워커 스레드 병렬 비교로 메인 스레드 멈춤을 없앤 파이프라인입니다.',
     highlights: [
       'AsyncGPUReadback 비동기 GPU 텍스처 회수',
       'NativeArray + Job System/Burst 워커 스레드 병렬화',

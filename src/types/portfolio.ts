@@ -150,6 +150,7 @@ export interface ProjectItem {
     techRationale: { name: string; reason: string }[];
     architecture: ArchitectureDetailEntry[];
     troubleshooting: TroubleshootingItem[];
+    limitationAndNext?: string;
   };
   /** 2개 이상 전문 파트로 구분되는 프로젝트용 상세 데이터 (웹 모달 및 PDF 뷰 양쪽에서 활용) */
   detailParts?: ProjectDetailPart[];

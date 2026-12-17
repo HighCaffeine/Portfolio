@@ -1,17 +1,5 @@
 import { useState } from 'react';
-import {
-  Award,
-  CheckCircle2,
-  Compass,
-  Github,
-  GraduationCap,
-  Layers,
-  Mail,
-  Server,
-  TerminalSquare,
-  TrendingUp,
-  Wrench,
-} from 'lucide-react';
+import { Github, Mail } from 'lucide-react';
 import {
   ADDITIONAL_PROJECTS,
   CORE_PROJECTS,
@@ -114,13 +102,15 @@ function PrintTechRationaleSection({
 function PrintTroubleshootingSection({
   items,
   tier,
-  iconCls,
+  accentBorderCls = 'border-blue-700',
   headingTag: HeadingTag,
+  heading = '4. 트러블슈팅 (문제 → 원인 분석 → 해결 → 결과)',
 }: {
   items: TroubleshootingItem[];
   tier: 'core' | 'additional';
-  iconCls: string;
+  accentBorderCls?: string;
   headingTag: 'h4' | 'h5';
+  heading?: string;
 }) {
   if (items.length === 0) return null;
 
@@ -136,8 +126,7 @@ function PrintTroubleshootingSection({
         isAdditional ? 'p-2 text-[10px] leading-[1.4]' : 'px-2.5 py-1.5 text-[10.3px] leading-[1.38]'
       } ${extraClass}`.trim()}
     >
-      <p className="flex items-center gap-1.5 font-bold break-words text-slate-900">
-        <Wrench className={`shrink-0 ${isAdditional ? 'h-3 w-3' : 'h-3.5 w-3.5'} ${iconCls}`} />
+      <p className={`border-l-2 ${accentBorderCls} pl-2 font-bold break-words text-slate-900`}>
         <span>{ts.title}</span>
       </p>
       <dl className="mt-1 space-y-0.5">
@@ -210,9 +199,7 @@ function PrintTroubleshootingSection({
       }`}
     >
       <div className="print-avoid-break">
-        <HeadingTag className={headingTextClass}>
-          4. 트러블슈팅 (문제 → 원인 분석 → 해결 → 결과)
-        </HeadingTag>
+        <HeadingTag className={headingTextClass}>{heading}</HeadingTag>
         <div className="mt-1">{renderCard(first)}</div>
       </div>
       {rest.map((ts) => renderCard(ts, 'print-avoid-break'))}
@@ -229,9 +216,9 @@ function buildPrintImageRows(resolved: ResolvedInlineImage[]): {
   if (resolved.length === 1) {
     return {
       colsClass: '',
-      imgHeightClass: (isAdditional) => (isAdditional ? 'h-[160px]' : 'h-[102px]'),
+      imgHeightClass: (isAdditional) => (isAdditional ? 'h-[130px]' : 'h-[102px]'),
       singleWrapperClass: (isAdditional) =>
-        isAdditional ? 'mt-1.5 mb-2 max-w-[340px]' : 'mt-1 mb-2 max-w-[350px]',
+        isAdditional ? 'mt-1 mb-1.5 max-w-[330px]' : 'mt-1 mb-2 max-w-[350px]',
       rows: [resolved],
     };
   }
@@ -489,12 +476,14 @@ function PrintArchitectureSection({
   isAdditional,
   failedUrls,
   onImageError,
+  heading = '3. 핵심 구조 및 구현',
 }: {
   entries: ArchitectureDetailEntry[];
   projectTitle: string;
   isAdditional: boolean;
   failedUrls: Record<string, boolean>;
   onImageError: (url: string) => void;
+  heading?: string;
 }) {
   if (entries.length === 0) return null;
 
@@ -584,7 +573,7 @@ function PrintArchitectureSection({
             isAdditional ? 'text-[10px]' : 'text-[11px]'
           }`}
         >
-          3. 핵심 구조 및 구현
+          {heading}
         </h4>
         <ul className="mt-0.5">
           <li className="min-w-0">
@@ -663,6 +652,7 @@ function PrintProjectDetailBlock({
 }: PrintProjectDetailBlockProps) {
   const isAdditional = tier === 'additional';
   const hasDetailParts = Boolean(project.detailParts && project.detailParts.length > 0);
+  const isCompact = isAdditional && !hasDetailParts;
 
   const matchingLogs = DEEP_DIVES.filter(
     (dd) => dd.projectRef === project.title && dd.logSnippet && dd.logSnippet.length > 0
@@ -695,8 +685,7 @@ function PrintProjectDetailBlock({
             {indexLabel}
           </span>
           {project.isRepresentative && (
-            <span className="inline-flex items-center gap-1 rounded border border-blue-300 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-blue-700">
-              <Server className="h-3 w-3" />
+            <span className="inline-flex items-center rounded border border-blue-300 bg-blue-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-blue-700">
               대표작
             </span>
           )}
@@ -709,11 +698,10 @@ function PrintProjectDetailBlock({
           </span>
           {project.awardLabel && (
             <span
-              className={`inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono font-bold text-emerald-700 ${
+              className={`inline-flex items-center rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono font-bold text-emerald-700 ${
                 isAdditional ? 'text-[10px]' : 'text-[10.5px]'
               }`}
             >
-              <Award className="h-3 w-3 shrink-0" />
               <span>{project.awardLabel}</span>
             </span>
           )}
@@ -835,8 +823,7 @@ function PrintProjectDetailBlock({
 
             {matchingLogs.length > 0 && (
               <div className="rounded-md border border-slate-300 bg-slate-100 p-2 font-mono text-[9.5px] leading-snug text-slate-900">
-                <div className="mb-0.5 flex items-center gap-1 font-bold text-emerald-700">
-                  <TerminalSquare className="h-3 w-3" />
+                <div className="mb-0.5 border-l-2 border-emerald-700 pl-1.5 font-bold text-emerald-700">
                   실행 검증 로그
                 </div>
                 {matchingLogs.map((line) => (
@@ -856,7 +843,7 @@ function PrintProjectDetailBlock({
     <article
       className={`rounded-xl bg-white ${articleBorderCls} ${
         isAdditional ? 'p-2.5' : 'p-3.5'
-      } ${pageBreakBefore ? 'print-page-break' : ''}`.trim()}
+      } ${isCompact ? 'print-avoid-break' : ''} ${pageBreakBefore ? 'print-page-break' : ''}`.trim()}
     >
       {hasDetailParts && project.detailParts ? (
         <>
@@ -956,7 +943,7 @@ function PrintProjectDetailBlock({
                   <PrintTroubleshootingSection
                     items={part.troubleshooting}
                     tier={tier}
-                    iconCls={badgeCls}
+                    accentBorderCls={isEmerald ? 'border-emerald-700' : 'border-blue-700'}
                     headingTag="h5"
                   />
                 </div>
@@ -979,7 +966,7 @@ function PrintProjectDetailBlock({
                   isAdditional ? 'text-[10px]' : 'text-[11px]'
                 }`}
               >
-                1. 개요 및 역할
+                {isCompact ? '개요 및 역할' : '1. 개요 및 역할'}
               </h4>
               <div
                 className={`mt-0.5 space-y-1 text-slate-800 ${
@@ -1011,15 +998,28 @@ function PrintProjectDetailBlock({
               isAdditional={isAdditional}
               failedUrls={failedUrls}
               onImageError={onImageError}
+              heading={isCompact ? '주요 구현 내용' : '3. 핵심 구조 및 구현'}
             />
 
             {/* 4. 트러블슈팅 */}
             <PrintTroubleshootingSection
               items={project.details.troubleshooting}
               tier={tier}
-              iconCls="text-blue-700"
               headingTag="h4"
+              heading={isCompact ? '해결한 이슈' : '4. 트러블슈팅 (문제 → 원인 분석 → 해결 → 결과)'}
             />
+
+            {/* 현재 구조의 한계 및 다음 과제 */}
+            {project.details.limitationAndNext && (
+              <div className="print-avoid-break rounded-md border border-slate-300 border-l-4 border-l-slate-500 bg-slate-50 px-2.5 py-1.5">
+                <p className="font-mono text-[10px] font-bold tracking-wide text-slate-800">
+                  현재 구조의 한계 및 다음 과제
+                </p>
+                <p className="mt-0.5 break-words text-[10.2px] leading-[1.38] text-slate-800">
+                  {project.details.limitationAndNext}
+                </p>
+              </div>
+            )}
           </div>
         </>
       )}
@@ -1165,8 +1165,7 @@ export function PrintPortfolioView() {
         </div>
 
         <div className="mt-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
-            <Award className="h-3.5 w-3.5" />
+          <p className="border-l-2 border-emerald-700 pl-2 text-[11px] font-bold text-emerald-800">
             수상 경력
           </p>
           <ul className="mt-1 grid grid-cols-2 gap-3 text-[11px] leading-snug text-slate-900">
@@ -1192,9 +1191,8 @@ export function PrintPortfolioView() {
       <section className="mt-2.5">
         <div className="grid grid-cols-[220px_1fr] items-stretch gap-2.5">
           <div className="print-avoid-break rounded-lg border border-slate-300 bg-slate-50 p-3">
-            <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-              <GraduationCap className="h-3.5 w-3.5 text-slate-700" />
-              <span>학력 및 이력</span>
+            <h2 className="border-l-[3px] border-slate-500 pl-2 text-xs font-bold text-slate-800">
+              학력 및 이력
             </h2>
             <ul className="mt-2 space-y-1.5 text-[10.8px] leading-[1.42] text-slate-800">
               {PROFILE.education.map((item) => (
@@ -1208,9 +1206,8 @@ export function PrintPortfolioView() {
 
           {directionNote && (
             <article className="print-avoid-break rounded-lg border border-slate-300 bg-white p-3">
-              <h2 className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900">
-                <Compass className="h-3.5 w-3.5 shrink-0 text-blue-700" />
-                <span>{directionNote.title}</span>
+              <h2 className="border-l-[3px] border-blue-700 pl-2 text-[13px] font-bold text-slate-900">
+                {directionNote.title}
               </h2>
               <p className="mt-1 text-[10.5px] font-medium leading-[1.42] text-slate-800">
                 {directionNote.lead}
@@ -1243,8 +1240,7 @@ export function PrintPortfolioView() {
       <section className="print-page-break">
         <div className="print-avoid-break overflow-hidden rounded-lg border border-slate-300 bg-white">
           <div className="flex items-center justify-between border-b border-slate-300 bg-slate-100 px-3.5 py-2">
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-slate-900">
-              <Layers className="h-4 w-4 text-blue-700" />
+            <span className="border-l-[3px] border-blue-700 pl-2 text-[13px] font-bold text-slate-900">
               보유 기술
             </span>
             <span className="text-[10.5px] text-slate-600">
@@ -1283,9 +1279,8 @@ export function PrintPortfolioView() {
 
         {transferNote && (
           <article className="print-avoid-break mt-3.5 rounded-lg border border-slate-300 bg-white p-3.5">
-            <h2 className="flex items-center gap-1.5 text-[13.5px] font-bold text-slate-900">
-              <TrendingUp className="h-4 w-4 shrink-0 text-emerald-700" />
-              <span>{transferNote.title}</span>
+            <h2 className="border-l-[3px] border-emerald-700 pl-2.5 text-[13.5px] font-bold text-slate-900">
+              {transferNote.title}
             </h2>
             <p className="mt-1.5 text-[11px] font-medium leading-[1.48] text-slate-800">
               {transferNote.lead}
@@ -1336,80 +1331,69 @@ export function PrintPortfolioView() {
         </div>
       </section>
 
-      {/* 4. 핵심 구조 정리 (페이지당 2개 카드 + 풀폭 대형 다이어그램) */}
+      {/* 4. 핵심 구조 정리 (컴팩트 2열 카드 4개, 단일 페이지 완결) */}
       <section className="print-page-break">
-        <div className="print-keep-with-next border-b-2 border-slate-300 pb-1.5">
-          <h2 className="text-lg font-bold text-slate-900">2. 핵심 구조 정리</h2>
-          <p className="text-xs text-slate-700">
+        <div className="print-keep-with-next border-b-2 border-slate-300 pb-1">
+          <h2 className="text-base font-bold text-slate-900">2. 핵심 구조 정리</h2>
+          <p className="text-[11px] text-slate-700">
             분산 인증, 원형 버퍼, 거래 트랜잭션, 비동기 병렬 처리 동작 흐름
           </p>
         </div>
 
-        <div className="mt-2.5 space-y-3">
+        <div className="mt-2 space-y-2.5">
           {DEEP_DIVES.map((item, idx) => (
             <article
               key={item.id}
-              className={`print-avoid-break rounded-xl border border-slate-300 bg-white p-4 ${
-                idx === 2 ? 'print-page-break' : ''
-              }`.trim()}
+              className="print-avoid-break rounded-xl border border-slate-300 bg-white p-3"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10.5px] font-bold text-blue-700">
+                  <span className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] font-bold text-blue-700">
                     {item.tag}
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
+                  <h3 className="text-[13px] font-bold text-slate-900">{item.title}</h3>
                 </div>
-                <span className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700">
+                <span className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
                   {item.projectRef}
                 </span>
               </div>
 
-              {/* 풀폭 대형 다이어그램 */}
-              <div className="eng-grid-bg mt-2.5 flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 p-3">
-                <DeepDiveDiagrams diagramId={item.diagramId} />
-              </div>
-
-              {/* 하단 설명 · 체크리스트 · 검증 로그 */}
-              <div className="mt-2.5 grid grid-cols-[1.2fr_1fr] items-start gap-4">
-                <div className="min-w-0">
-                  <p className="text-[11px] leading-relaxed text-slate-800">{item.summary}</p>
-                  {item.logSnippet && (
-                    <ul className="mt-2 space-y-1 border-t border-slate-200 pt-1.5 text-[10.5px] text-slate-800">
-                      {item.highlights.map((hl) => (
-                        <li key={hl} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                          <span>{hl}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+              <div className="mt-2 grid grid-cols-[1.08fr_1fr] items-center gap-3.5">
+                <div className="eng-grid-bg flex h-[136px] w-full items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-slate-50 p-2">
+                  <DeepDiveDiagrams diagramId={item.diagramId} />
                 </div>
 
-                <div className="min-w-0">
-                  {item.logSnippet ? (
-                    <div className="rounded-md border border-slate-300 bg-slate-100 p-2.5 font-mono text-[10px] leading-relaxed text-slate-900">
-                      <div className="mb-1 flex items-center gap-1.5 font-bold text-emerald-700">
-                        <TerminalSquare className="h-3.5 w-3.5 shrink-0" />
+                <div className="min-w-0 space-y-1.5">
+                  <p className="text-[10.5px] font-medium leading-[1.38] text-slate-900">
+                    {item.summary}
+                  </p>
+                  <ul className="space-y-0.5 border-t border-slate-200 pt-1 text-[10px] leading-[1.34] text-slate-800">
+                    {item.highlights.map((hl) => (
+                      <li key={hl} className="flex items-start gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="select-none font-mono font-bold text-slate-500"
+                        >
+                          •
+                        </span>
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {item.logSnippet && (
+                    <div className="rounded border border-slate-300 bg-slate-100 px-2 py-1 font-mono text-[9px] leading-snug text-slate-900">
+                      <div className="mb-0.5 border-l-2 border-emerald-700 pl-1.5 font-bold text-emerald-700">
                         실행 검증 로그
                       </div>
-                      <div className="space-y-0.5">
-                        {item.logSnippet.map((line) => (
-                          <div key={line} className="whitespace-pre-wrap break-words">
-                            {line}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <ul className="space-y-1 rounded-md border border-slate-200 bg-slate-50 p-2.5 text-[10.5px] text-slate-800">
-                      {item.highlights.map((hl) => (
-                        <li key={hl} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                          <span>{hl}</span>
-                        </li>
+                      {item.logSnippet.map((line) => (
+                        <div key={line} className="whitespace-pre-wrap break-words">
+                          {line}
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   )}
                 </div>
               </div>
@@ -1418,7 +1402,7 @@ export function PrintPortfolioView() {
         </div>
       </section>
 
-      {/* 5. 협업·오디오·툴 프로젝트 (컴팩트 밀도로 전체 상세 펼침) */}
+      {/* 5. 협업·오디오·툴 프로젝트 (추가 01 2파트 상세 + 추가 02~06 컴팩트 3단) */}
       <section className="print-page-break">
         <div className="print-keep-with-next border-b-2 border-slate-300 pb-1.5">
           <h2 className="text-base font-bold text-slate-900">
@@ -1436,6 +1420,7 @@ export function PrintPortfolioView() {
               project={project}
               indexLabel={`추가 0${idx + 1}`}
               tier="additional"
+              pageBreakBefore={idx === 1}
               failedUrls={failedUrls}
               onImageError={handleImageError}
             />

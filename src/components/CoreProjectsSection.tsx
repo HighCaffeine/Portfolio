@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Github, Play, Server } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Github, Play } from 'lucide-react';
 import { CORE_PROJECTS } from '../data/portfolioData';
 import type { ProjectItem } from '../types/portfolio';
 import { ProjectThumbnail } from './ProjectThumbnail';
@@ -11,7 +11,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
   return (
     <section id="core-projects" className="scroll-mt-20 pt-16 sm:pt-20 lg:scroll-mt-10">
       <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
-        <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+        <h2 className="border-l-[3px] border-blue-600 pl-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:border-sky-400 dark:text-slate-50">
           주요 서버·시스템 프로젝트
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
@@ -20,7 +20,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
       </div>
 
       <div className="mt-6 space-y-7">
-        {CORE_PROJECTS.map((project) => {
+        {CORE_PROJECTS.map((project, idx) => {
           const hasNotionUrl = Boolean(project.notionUrl.trim());
           const primaryThumbnail = project.thumbnail.trim();
 
@@ -33,9 +33,11 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
               {/* Top Metadata */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                   {project.isRepresentative && (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
-                      <Server className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
                       대표작
                     </span>
                   )}

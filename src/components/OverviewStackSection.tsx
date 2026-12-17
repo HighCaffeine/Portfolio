@@ -1,4 +1,3 @@
-import { Compass, Layers, TrendingUp } from 'lucide-react';
 import { ENGINEERING_NOTES, TECH_STACKS } from '../data/portfolioData';
 import type { ProjectItem } from '../types/portfolio';
 import { ProjectOverviewTable } from './ProjectOverviewTable';
@@ -16,9 +15,8 @@ export function OverviewStackSection({ onSelectProject }: OverviewStackSectionPr
       {/* 1. 개발 방향 */}
       {directionNote && (
         <article className="print-card rounded-xl border border-slate-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-[#111827]">
-          <h2 className="flex items-center gap-2 text-lg font-bold leading-snug text-slate-900 dark:text-slate-50">
-            <Compass className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
-            <span>{directionNote.title}</span>
+          <h2 className="border-l-[3px] border-blue-600 pl-3 text-lg font-bold leading-snug text-slate-900 dark:border-sky-400 dark:text-slate-50">
+            {directionNote.title}
           </h2>
 
           <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-slate-800 dark:text-slate-100">
@@ -53,12 +51,9 @@ export function OverviewStackSection({ onSelectProject }: OverviewStackSectionPr
         className="print-card mt-6 scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white lg:scroll-mt-10 dark:border-slate-800 dark:bg-[#111827]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
-          <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              보유 기술
-            </h3>
-          </div>
+          <h3 className="border-l-[3px] border-blue-600 pl-2.5 text-sm font-bold text-slate-900 dark:border-sky-400 dark:text-slate-100">
+            보유 기술
+          </h3>
           <span className="text-xs text-slate-500 dark:text-slate-400">
             분야 · 기술 · 적용 내용
           </span>
@@ -102,9 +97,8 @@ export function OverviewStackSection({ onSelectProject }: OverviewStackSectionPr
       {/* 4. 앞선 경험을 다음 작업으로 이어간 과정 */}
       {transferNote && (
         <article className="print-card mt-6 rounded-xl border border-slate-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-[#111827]">
-          <h3 className="flex items-center gap-2 text-base font-bold leading-snug text-slate-900 dark:text-slate-50">
-            <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span>{transferNote.title}</span>
+          <h3 className="border-l-[3px] border-emerald-600 pl-3 text-base font-bold leading-snug text-slate-900 dark:border-emerald-400 dark:text-slate-50">
+            {transferNote.title}
           </h3>
 
           <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-slate-800 dark:text-slate-100">

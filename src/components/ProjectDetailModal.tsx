@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  Award,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Github,
   Play,
-  Wrench,
   X,
   ZoomIn,
 } from 'lucide-react';
@@ -165,6 +163,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     );
   };
 
+  const isCompact = project.category !== 'core';
   const hasGithubUrl = Boolean(project.githubUrl.trim());
   const hasYoutubeUrl = Boolean(project.youtubeUrl.trim());
   const hasNotionUrl = Boolean(project.notionUrl.trim());
@@ -195,8 +194,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 {project.categoryLabel}
               </span>
               {project.awardLabel && (
-                <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-                  <Award className="h-3 w-3 shrink-0" />
+                <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
                   <span>{project.awardLabel}</span>
                 </span>
               )}
@@ -327,26 +325,28 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                       </section>
 
                       {/* 2. 기술 선택 근거 */}
-                      <section className="min-w-0">
-                        <h4 className="border-b border-slate-200 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                          2. 기술 선택 근거
-                        </h4>
-                        <div className="mt-3 space-y-2.5">
-                          {part.techRationale.map((tech) => (
-                            <div
-                              key={tech.name}
-                              className="min-w-0 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
-                            >
-                              <p className={`font-mono text-xs font-bold break-words ${badgeCls}`}>
-                                {tech.name}
-                              </p>
-                              <p className="mt-1.5 text-sm leading-relaxed break-words text-slate-700 dark:text-slate-300">
-                                {tech.reason}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </section>
+                      {part.techRationale.length > 0 && (
+                        <section className="min-w-0">
+                          <h4 className="border-b border-slate-200 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+                            2. 기술 선택 근거
+                          </h4>
+                          <div className="mt-3 space-y-2.5">
+                            {part.techRationale.map((tech) => (
+                              <div
+                                key={tech.name}
+                                className="min-w-0 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
+                              >
+                                <p className={`font-mono text-xs font-bold break-words ${badgeCls}`}>
+                                  {tech.name}
+                                </p>
+                                <p className="mt-1.5 text-sm leading-relaxed break-words text-slate-700 dark:text-slate-300">
+                                  {tech.reason}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </section>
+                      )}
 
                       {/* 3. 핵심 구조 및 구현 */}
                       <section className="min-w-0">
@@ -413,9 +413,14 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                                 key={ts.title}
                                 className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
                               >
-                                <h5 className="flex items-center gap-2 text-sm font-bold break-words text-slate-900 dark:text-slate-100">
-                                  <Wrench className={`h-4 w-4 shrink-0 ${badgeCls}`} />
-                                  <span>{ts.title}</span>
+                                <h5
+                                  className={`border-l-2 pl-2.5 text-sm font-bold break-words text-slate-900 dark:text-slate-100 ${
+                                    isEmerald
+                                      ? 'border-emerald-600 dark:border-emerald-400'
+                                      : 'border-blue-600 dark:border-sky-400'
+                                  }`}
+                                >
+                                  {ts.title}
                                 </h5>
                                 <dl className="mt-3 space-y-2.5 text-sm leading-relaxed">
                                   <div className="grid gap-1 sm:grid-cols-[76px_1fr]">
@@ -462,10 +467,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             </div>
           ) : (
             <>
-              {/* 1. 개요 및 역할 */}
+              {/* 개요 및 역할 */}
               <section>
                 <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                  1. 개요 및 역할
+                  {isCompact ? '개요 및 역할' : '1. 개요 및 역할'}
                 </h3>
                 <div className="mt-3 space-y-2.5 text-[15px] leading-[1.75] text-slate-700 dark:text-slate-300">
                   {project.details.overview.map((paragraph) => (
@@ -474,32 +479,34 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </div>
               </section>
 
-              {/* 2. 기술 선택 근거 */}
-              <section>
-                <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                  2. 기술 선택 근거
-                </h3>
-                <div className="mt-3 space-y-2.5">
-                  {project.details.techRationale.map((tech) => (
-                    <div
-                      key={tech.name}
-                      className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
-                    >
-                      <p className="font-mono text-xs font-bold text-blue-700 dark:text-sky-400">
-                        {tech.name}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        {tech.reason}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
+              {/* 기술 선택 근거 */}
+              {project.details.techRationale.length > 0 && (
+                <section>
+                  <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+                    2. 기술 선택 근거
+                  </h3>
+                  <div className="mt-3 space-y-2.5">
+                    {project.details.techRationale.map((tech) => (
+                      <div
+                        key={tech.name}
+                        className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
+                      >
+                        <p className="font-mono text-xs font-bold text-blue-700 dark:text-sky-400">
+                          {tech.name}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                          {tech.reason}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
-              {/* 3. 핵심 구조 및 구현 */}
+              {/* 주요 구현 내용 */}
               <section>
                 <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                  3. 핵심 구조 및 구현
+                  {isCompact ? '주요 구현 내용' : '3. 핵심 구조 및 구현'}
                 </h3>
                 <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {project.details.architecture.map((entry) => {
@@ -517,11 +524,11 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </ul>
               </section>
 
-              {/* 4. 트러블슈팅 */}
+              {/* 트러블슈팅 / 해결한 이슈 */}
               {project.details.troubleshooting.length > 0 && (
                 <section>
                   <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                    4. 트러블슈팅 (문제 → 원인 → 해결 → 결과)
+                    {isCompact ? '해결한 이슈' : '4. 트러블슈팅 (문제 → 원인 → 해결 → 결과)'}
                   </h3>
 
                   <div className="mt-3 space-y-4">
@@ -530,8 +537,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                         key={ts.title}
                         className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
                       >
-                        <h4 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
-                          <Wrench className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                        <h4 className="border-l-2 border-blue-600 pl-2.5 text-sm font-bold text-slate-900 dark:border-sky-400 dark:text-slate-100">
                           {ts.title}
                         </h4>
                         <dl className="mt-3 space-y-2.5 text-sm leading-relaxed">
@@ -567,14 +573,26 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   </div>
                 </section>
               )}
+
+              {/* 현재 구조의 한계 및 다음 과제 */}
+              {project.details.limitationAndNext && (
+                <section className="rounded-lg border border-slate-200 border-l-4 border-l-slate-400 bg-slate-50/80 px-4 py-3.5 dark:border-slate-800 dark:border-l-slate-500 dark:bg-slate-900/60">
+                  <h3 className="font-mono text-xs font-bold tracking-wide text-slate-700 dark:text-slate-300">
+                    현재 구조의 한계 및 다음 과제
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    {project.details.limitationAndNext}
+                  </p>
+                </section>
+              )}
             </>
           )}
 
-          {/* 5. 관련 링크 */}
+          {/* 관련 링크 */}
           {hasAnyLink && (
             <section>
               <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                5. 관련 링크
+                {isCompact ? '관련 링크' : '5. 관련 링크'}
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {hasGithubUrl && (

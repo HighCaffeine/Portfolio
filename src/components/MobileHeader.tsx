@@ -1,4 +1,4 @@
-import { Award, FileDown, Github, Mail, Moon, Sun } from 'lucide-react';
+import { FileDown, Github, Mail, Moon, Sun } from 'lucide-react';
 import { PROFILE, SECTION_NAV } from '../data/portfolioData';
 import type { Theme } from '../hooks/useTheme';
 
@@ -121,8 +121,7 @@ export function MobileHeader({
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                <Award className="h-3.5 w-3.5" />
+              <p className="border-l-2 border-emerald-600 pl-2 font-mono text-xs font-bold text-emerald-700 dark:border-emerald-400 dark:text-emerald-300">
                 수상 경력
               </p>
               <ul className="mt-1.5 space-y-1.5 text-sm leading-snug text-slate-900 dark:text-slate-100">

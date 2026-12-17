@@ -187,7 +187,7 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
 
           <rect x="332" y="28" width="114" height="88" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
           <text x="389" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">강의실 PC</text>
-          <text x="389" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">설치 누락 0건</text>
+          <text x="389" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">설치 누락 방지</text>
         </svg>
       );
 
