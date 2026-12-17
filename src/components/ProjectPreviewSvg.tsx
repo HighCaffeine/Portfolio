@@ -70,11 +70,11 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
 
           <rect x="320" y="20" width="130" height="58" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.4" />
           <text x="385" y="45" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">MULTI / EXEC</text>
-          <text x="385" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">ACID Commit</text>
+          <text x="385" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">일괄 반영</text>
 
           <rect x="320" y="100" width="130" height="56" rx="7" fill="var(--svg-rose-soft)" stroke="var(--svg-rose)" strokeWidth="1.3" />
-          <text x="385" y="124" textAnchor="middle" fill="var(--svg-rose)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Zero DB Hit</text>
-          <text x="385" y="143" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Reject Early</text>
+          <text x="385" y="124" textAnchor="middle" fill="var(--svg-rose)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">DB 접근 전 취소</text>
+          <text x="385" y="143" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">슬롯 부족 차단</text>
         </svg>
       );
 
@@ -160,19 +160,19 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
 
           <rect x="172" y="28" width="124" height="88" rx="7" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
           <text x="234" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">GAS Trigger</text>
-          <text x="234" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Server Time</text>
+          <text x="234" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">구글 서버 시간</text>
 
           <line x1="296" y1="72" x2="324" y2="72" stroke="var(--svg-emerald)" strokeWidth="1.5" />
 
           <rect x="326" y="28" width="120" height="88" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
-          <text x="386" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Integrity</text>
-          <text x="386" y="88" textAnchor="middle" fill="var(--svg-text)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Auto Cron</text>
+          <text x="386" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">시간 조작 방지</text>
+          <text x="386" y="88" textAnchor="middle" fill="var(--svg-text)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">24시간 자동 예약</text>
         </svg>
       );
 
     case 'pc-provisioning':
       return (
-        <svg viewBox="0 0 460 144" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="대량 PC 자동 프로비저닝 프리뷰">
+        <svg viewBox="0 0 460 144" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="강의실 PC 자동 설치 도구 프리뷰">
           <rect x="14" y="28" width="114" height="88" rx="7" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
           <text x="71" y="64" textAnchor="middle" fill="var(--svg-primary)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">config.txt</text>
           <text x="71" y="88" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Modular</text>
@@ -186,8 +186,8 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
           <line x1="300" y1="72" x2="330" y2="72" stroke="var(--svg-emerald)" strokeWidth="1.5" />
 
           <rect x="332" y="28" width="114" height="88" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
-          <text x="389" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">PC Fleet</text>
-          <text x="389" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Missing: 0</text>
+          <text x="389" y="64" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">강의실 PC</text>
+          <text x="389" y="88" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">설치 누락 0건</text>
         </svg>
       );
 
@@ -249,8 +249,8 @@ export function ProjectPreviewSvg({ variant }: ProjectPreviewSvgProps) {
           <line x1="300" y1="72" x2="328" y2="72" stroke="var(--svg-emerald)" strokeWidth="1.5" />
 
           <rect x="330" y="28" width="116" height="88" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
-          <text x="388" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">4-Day Setup</text>
-          <text x="388" y="88" textAnchor="middle" fill="var(--svg-text)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Team Guide</text>
+          <text x="388" y="64" textAnchor="middle" fill="var(--svg-emerald)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">4일 구축</text>
+          <text x="388" y="88" textAnchor="middle" fill="var(--svg-text)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">운영 가이드 인계</text>
         </svg>
       );
   }

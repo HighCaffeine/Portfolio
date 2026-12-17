@@ -56,7 +56,7 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
       return (
         <svg viewBox="4 10 512 190" width="100%" preserveAspectRatio="xMidYMid meet" className="block h-auto w-full max-w-full sm:max-h-full" style={{ fontFamily: "Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace" }} role="img" aria-label="TCP 원형 버퍼 및 RapidJSON 벤치마크 시각화">
           {/* Left: Ring Buffer */}
-          <text x="130" y="28" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">TCP Circular Buffer</text>
+          <text x="130" y="28" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">TCP 원형 버퍼</text>
           <rect x="14" y="46" width="232" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" strokeWidth="1.3" />
           <rect x="20" y="52" width="40" height="32" rx="4" fill="var(--svg-surface)" />
           <rect x="64" y="52" width="66" height="32" rx="4" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)" strokeWidth="1.1" />
@@ -69,24 +69,24 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
           <text x="194" y="112" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">▲ WriteIdx</text>
 
           <rect x="14" y="130" width="232" height="58" rx="6" fill="var(--svg-surface)" stroke="var(--svg-border)" strokeWidth="1.2" />
-          <text x="130" y="154" textAnchor="middle" fill="var(--svg-text)" fontSize="11.5" fontWeight="600" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Zero-Alloc Reuse</text>
-          <text x="130" y="174" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Split / Merge Batch</text>
+          <text x="130" y="154" textAnchor="middle" fill="var(--svg-text)" fontSize="11.5" fontWeight="600" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">고정 버퍼 재사용</text>
+          <text x="130" y="174" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">패킷 분절·병합 조립</text>
 
           {/* Divider */}
           <line x1="262" y1="18" x2="262" y2="192" stroke="var(--svg-border)" strokeWidth="1.2" strokeDasharray="4 4" />
 
           {/* Right: RapidJSON Benchmark */}
-          <text x="392" y="28" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">10K JSON Parse</text>
+          <text x="392" y="28" textAnchor="middle" fill="var(--svg-text)" fontSize="12.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">1만 건 JSON 파싱 비교</text>
 
           <text x="280" y="64" fill="var(--svg-muted)" fontSize="11.5" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">nlohmann/json</text>
           <rect x="280" y="74" width="224" height="26" rx="5" fill="var(--svg-surface)" stroke="var(--svg-border)" strokeWidth="1" />
           <rect x="280" y="74" width="204" height="26" rx="5" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" strokeWidth="1.2" />
-          <text x="382" y="92" textAnchor="middle" fill="var(--svg-amber)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Higher Overhead</text>
+          <text x="382" y="92" textAnchor="middle" fill="var(--svg-amber)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">파싱 부하 높음</text>
 
-          <text x="280" y="130" fill="var(--svg-emerald)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">RapidJSON (Selected)</text>
+          <text x="280" y="130" fill="var(--svg-emerald)" fontSize="11.5" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">RapidJSON (최종 선택)</text>
           <rect x="280" y="140" width="224" height="26" rx="5" fill="var(--svg-surface)" stroke="var(--svg-border)" strokeWidth="1" />
           <rect x="280" y="140" width="76" height="26" rx="5" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.3" />
-          <text x="412" y="158" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Tick-Safe Fast</text>
+          <text x="412" y="158" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">빠른 파싱 채택</text>
         </svg>
       );
 
@@ -118,11 +118,11 @@ export function DeepDiveDiagrams({ diagramId }: DeepDiveDiagramsProps) {
 
           <rect x="364" y="22" width="144" height="68" rx="7" fill="var(--svg-emerald-soft)" stroke="var(--svg-emerald)" strokeWidth="1.4" />
           <text x="436" y="51" textAnchor="middle" fill="var(--svg-text)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">MULTI / EXEC</text>
-          <text x="436" y="72" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">ACID Commit</text>
+          <text x="436" y="72" textAnchor="middle" fill="var(--svg-emerald)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">일괄 반영</text>
 
           <rect x="364" y="120" width="144" height="66" rx="7" fill="var(--svg-rose-soft)" stroke="var(--svg-rose)" strokeWidth="1.3" />
-          <text x="436" y="149" textAnchor="middle" fill="var(--svg-rose)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Cancel Trade</text>
-          <text x="436" y="170" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">Zero DB Touch</text>
+          <text x="436" y="149" textAnchor="middle" fill="var(--svg-rose)" fontSize="12" fontWeight="700" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">거래 취소</text>
+          <text x="436" y="170" textAnchor="middle" fill="var(--svg-muted)" fontSize="11" fontFamily="Consolas, 'Pretendard Variable', 'JetBrains Mono', monospace">DB 접근 전 차단</text>
         </svg>
       );
 

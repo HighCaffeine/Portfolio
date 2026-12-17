@@ -12,10 +12,10 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
     <section id="core-projects" className="scroll-mt-20 pt-16 sm:pt-20 lg:scroll-mt-10">
       <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
         <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-          Core Server &amp; Network Projects
+          주요 서버·시스템 프로젝트
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          분산 C++ IOCP 서버, Redis 데이터 무결성, 저지연 프로토콜과 멀티스레드 병렬 최적화를 구현한 대표 프로젝트입니다
+          C++ IOCP 비동기 서버, Redis 트랜잭션, 실시간 패킷 처리와 멀티스레드 병렬 처리를 구현한 프로젝트입니다
         </p>
       </div>
 
@@ -145,7 +145,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
                     className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     <Github className="h-3.5 w-3.5" />
-                    {project.extraGithubUrls?.length ? 'Client Repo' : 'GitHub'}
+                    {project.extraGithubUrls?.length ? 'GitHub (클라이언트)' : 'GitHub'}
                   </a>
                 )}
 
@@ -158,7 +158,7 @@ export function CoreProjectsSection({ onSelectProject }: CoreProjectsSectionProp
                     className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     <Github className="h-3.5 w-3.5" />
-                    {repo.label}
+                    GitHub ({repo.label})
                   </a>
                 ))}
 

@@ -250,7 +250,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                       : 'text-slate-700 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
-                  전체 보기 (Part 1 + 2)
+                  전체 보기
                 </button>
                 {project.detailParts.map((part) => {
                   const isSelected = activePartId === part.id;
@@ -299,10 +299,12 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     >
                       {/* Part Header Banner */}
                       <div className={`rounded-lg border p-4 ${bannerCls}`}>
-                        <p className={`font-mono text-xs font-bold tracking-wide ${badgeCls}`}>
-                          {part.badge}
-                        </p>
-                        <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+                        {part.badge && (
+                          <p className={`font-mono text-xs font-bold tracking-wide ${badgeCls}`}>
+                            {part.badge}
+                          </p>
+                        )}
+                        <h3 className={`${part.badge ? 'mt-1 ' : ''}text-lg font-bold text-slate-900 dark:text-slate-50`}>
                           {part.title}
                         </h3>
                         <p className="mt-1 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-300">
@@ -346,10 +348,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                         </div>
                       </section>
 
-                      {/* 3. 핵심 아키텍처 및 구현 */}
+                      {/* 3. 핵심 구조 및 구현 */}
                       <section className="min-w-0">
                         <h4 className="border-b border-slate-200 pb-2 text-sm font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                          3. 핵심 아키텍처 및 구현
+                          3. 핵심 구조 및 구현
                         </h4>
                         <div className="mt-3 space-y-4">
                           {part.architectureGroups.map((group, gIdx) => (
@@ -494,10 +496,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </div>
               </section>
 
-              {/* 3. 핵심 아키텍처 */}
+              {/* 3. 핵심 구조 및 구현 */}
               <section>
                 <h3 className="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                  3. 핵심 아키텍처 및 구현
+                  3. 핵심 구조 및 구현
                 </h3>
                 <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {project.details.architecture.map((entry) => {
@@ -583,7 +585,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs font-medium text-slate-800 hover:border-blue-300 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-500/50"
                   >
                     <Github className="h-3.5 w-3.5" />
-                    {project.extraGithubUrls?.length ? 'GitHub (Client)' : 'GitHub Repository'}
+                    {project.extraGithubUrls?.length ? 'GitHub (클라이언트)' : 'GitHub'}
                     <ExternalLink className="h-3 w-3 opacity-60" />
                   </a>
                 )}

@@ -46,7 +46,7 @@ export function App() {
           />
 
           <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 lg:px-10 lg:py-12">
-            <OverviewStackSection />
+            <OverviewStackSection onSelectProject={setSelectedProject} />
             <CoreProjectsSection onSelectProject={setSelectedProject} />
             <DeepDiveSection />
             <AdditionalProjectsSection onSelectProject={setSelectedProject} />
@@ -57,7 +57,7 @@ export function App() {
                   {PROFILE.name} ({PROFILE.handle}) · {PROFILE.role}
                 </p>
                 <p className="font-mono">
-                  Built with Vite · React · TypeScript · Tailwind CSS
+                  Vite · React · TypeScript · Tailwind CSS
                 </p>
               </div>
             </footer>

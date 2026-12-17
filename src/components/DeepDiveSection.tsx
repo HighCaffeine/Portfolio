@@ -7,10 +7,10 @@ export function DeepDiveSection() {
     <section id="deep-dive" className="scroll-mt-20 pt-16 sm:pt-20 lg:scroll-mt-10">
       <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
         <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-          Architecture Deep Dive
+          핵심 구조 정리
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          분산 인증, 메모리 재사용, 트랜잭션 원자성과 비동기 병렬 처리의 핵심 동작 구조를 정리했습니다
+          분산 서버 인증, 원형 버퍼, 거래 트랜잭션, 비동기 병렬 처리의 핵심 동작 흐름을 정리했습니다
         </p>
       </div>
 
@@ -30,9 +30,9 @@ export function DeepDiveSection() {
 
                 {item.logSnippet && (
                   <div className="min-w-0 max-w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900 p-3 font-mono text-xs leading-relaxed text-slate-100 sm:p-3.5 print:border-slate-300 print:bg-slate-100 print:text-slate-900 dark:border-slate-700 dark:bg-[#070B12]">
-                    <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 print:text-emerald-700">
+                    <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-emerald-400 print:text-emerald-700">
                       <TerminalSquare className="h-3.5 w-3.5 shrink-0" />
-                      Runtime Verification Log
+                      실행 검증 로그
                     </div>
                     <div className="space-y-1">
                       {item.logSnippet.map((line) => (

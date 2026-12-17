@@ -1,85 +1,66 @@
 import { Compass, Layers, TrendingUp } from 'lucide-react';
 import { ENGINEERING_NOTES, TECH_STACKS } from '../data/portfolioData';
+import type { ProjectItem } from '../types/portfolio';
+import { ProjectOverviewTable } from './ProjectOverviewTable';
 
-export function OverviewStackSection() {
+interface OverviewStackSectionProps {
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export function OverviewStackSection({ onSelectProject }: OverviewStackSectionProps) {
+  const directionNote = ENGINEERING_NOTES[0];
+  const transferNote = ENGINEERING_NOTES[1];
+
   return (
     <section id="overview" className="scroll-mt-20 lg:scroll-mt-10">
-      <div className="border-b border-slate-200 pb-3.5 dark:border-slate-800">
-        <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-          Overview &amp; Stack
-        </h2>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-          엔지니어링 설계 철학과 시행착오 극복 사례, 그리고 핵심 기술 스택을 선택한 근거를 정리했습니다
-        </p>
-      </div>
+      {/* 1. 개발 방향 */}
+      {directionNote && (
+        <article className="print-card rounded-xl border border-slate-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-[#111827]">
+          <h2 className="flex items-center gap-2 text-lg font-bold leading-snug text-slate-900 dark:text-slate-50">
+            <Compass className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" />
+            <span>{directionNote.title}</span>
+          </h2>
 
-      {/* Engineering Notes */}
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {ENGINEERING_NOTES.map((note, idx) => (
-          <article
-            key={note.id}
-            className="print-card rounded-xl border border-slate-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-[#111827]"
-          >
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wide text-blue-600 dark:text-sky-400">
-              {idx === 0 ? (
-                <Compass className="h-4 w-4 shrink-0" />
-              ) : (
-                <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              )}
-              <span
-                className={
-                  idx === 1 ? 'text-emerald-700 dark:text-emerald-400' : undefined
-                }
+          <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-slate-800 dark:text-slate-100">
+            {directionNote.lead}
+          </p>
+
+          <ul className="mt-3.5 space-y-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800/80">
+            {directionNote.bullets.map((bullet) => (
+              <li
+                key={bullet.keyword}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
               >
-                {note.label}
-              </span>
-            </div>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-sky-400" />
+                <span>
+                  <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                    {bullet.keyword}:
+                  </strong>{' '}
+                  {bullet.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      )}
 
-            <h3 className="mt-2.5 text-base font-bold leading-snug text-slate-900 dark:text-slate-50">
-              {note.title}
-            </h3>
+      {/* 2. 전체 프로젝트 일람표 */}
+      <ProjectOverviewTable mode="screen" onSelectProject={onSelectProject} />
 
-            <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-slate-800 dark:text-slate-100">
-              {note.lead}
-            </p>
-
-            <ul className="mt-3.5 space-y-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800/80">
-              {note.bullets.map((bullet) => (
-                <li
-                  key={bullet.keyword}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
-                >
-                  <span
-                    className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                      idx === 0
-                        ? 'bg-blue-600 dark:bg-sky-400'
-                        : 'bg-emerald-600 dark:bg-emerald-400'
-                    }`}
-                  />
-                  <span>
-                    <strong className="font-semibold text-slate-900 dark:text-slate-100">
-                      {bullet.keyword}:
-                    </strong>{' '}
-                    {bullet.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-
-      {/* Core Tech Stack Table */}
-      <div className="print-card mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827]">
+      {/* 3. 보유 기술 */}
+      <div
+        id="tech-stack"
+        className="print-card mt-6 scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white lg:scroll-mt-10 dark:border-slate-800 dark:bg-[#111827]"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-blue-600 dark:text-sky-400" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Core Technology Stack
+              보유 기술
             </h3>
           </div>
-          <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-            Domain · Stack · Production Evidence
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            분야 · 기술 · 적용 내용
           </span>
         </div>
 
@@ -117,6 +98,37 @@ export function OverviewStackSection() {
           ))}
         </div>
       </div>
+
+      {/* 4. 앞선 경험을 다음 작업으로 이어간 과정 */}
+      {transferNote && (
+        <article className="print-card mt-6 rounded-xl border border-slate-200 bg-white p-6 transition-colors dark:border-slate-800 dark:bg-[#111827]">
+          <h3 className="flex items-center gap-2 text-base font-bold leading-snug text-slate-900 dark:text-slate-50">
+            <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <span>{transferNote.title}</span>
+          </h3>
+
+          <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-slate-800 dark:text-slate-100">
+            {transferNote.lead}
+          </p>
+
+          <ul className="mt-3.5 space-y-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800/80">
+            {transferNote.bullets.map((bullet) => (
+              <li
+                key={bullet.keyword}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
+              >
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                <span>
+                  <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                    {bullet.keyword}:
+                  </strong>{' '}
+                  {bullet.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      )}
     </section>
   );
 }

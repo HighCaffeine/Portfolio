@@ -41,7 +41,7 @@ export interface ProfileData {
 
 export interface EngineeringNote {
   id: string;
-  label: string;
+  label?: string;
   title: string;
   lead: string;
   bullets: {
@@ -95,7 +95,7 @@ export interface ArchitectureGroup {
 
 export interface ProjectDetailPart {
   id: string;
-  badge: string;
+  badge?: string;
   tabLabel: string;
   title: string;
   accent: 'blue' | 'emerald';
@@ -104,6 +104,18 @@ export interface ProjectDetailPart {
   techRationale: { name: string; reason: string }[];
   architectureGroups: ArchitectureGroup[];
   troubleshooting: TroubleshootingItem[];
+}
+
+export interface ProjectOverviewRow {
+  projectId: string;
+  title: string;
+  category: string;
+  period: string;
+  role: string;
+  tech: string;
+  statusOutcome: string;
+  isRepresentative?: boolean;
+  hasAward?: boolean;
 }
 
 export interface ProjectItem {

@@ -30,10 +30,10 @@ export function AdditionalProjectsSection({
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-3.5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-            Additional Projects &amp; Automation
+            협업·오디오·툴 프로젝트
           </h2>
           <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-            산학 협업 수상작부터 DevOps·운영 자동화, 데이터 파이프라인, Technical Audio·TA 확장 프로젝트까지 모았습니다
+            졸업작품 사운드·2.5D TA, 산학 협업 수상작, 스튜디오·실습실 운영 자동화, 시트 연동 프로젝트를 모았습니다
           </p>
         </div>
 

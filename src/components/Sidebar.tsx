@@ -48,9 +48,9 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
         {/* Awards Highlight Badge */}
         <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
               <Award className="h-3.5 w-3.5" />
-              AWARDS
+              수상 경력
             </span>
           </div>
           <ul className="mt-2 divide-y divide-emerald-200/70 dark:divide-emerald-500/20">
@@ -75,9 +75,9 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
 
         {/* Education & Military */}
         <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <h2 className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <h2 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">
             <GraduationCap className="h-3.5 w-3.5" />
-            Education &amp; Profile
+            학력 및 이력
           </h2>
           <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {PROFILE.education.map((item) => (
@@ -91,8 +91,8 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
 
         {/* Contact & Links */}
         <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Links &amp; Contact
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">
+            링크 · 연락처
           </h2>
           <div className="mt-2.5 space-y-2 text-xs">
             <a
@@ -140,8 +140,8 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
           aria-label="섹션 목차"
           className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800"
         >
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Contents
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400">
+            목차
           </h2>
           <ul className="mt-2.5 space-y-1">
             {SECTION_NAV.map((item) => {
@@ -177,12 +177,12 @@ export function Sidebar({ activeSection, theme, onToggleTheme, onPrint }: Sideba
             {theme === 'dark' ? (
               <>
                 <Sun className="h-3.5 w-3.5 text-amber-400" />
-                Light
+                라이트
               </>
             ) : (
               <>
                 <Moon className="h-3.5 w-3.5 text-slate-600" />
-                Dark
+                다크
               </>
             )}
           </button>

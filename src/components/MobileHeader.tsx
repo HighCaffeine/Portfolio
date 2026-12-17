@@ -146,8 +146,8 @@ export function MobileHeader({
             </div>
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
-              <p className="font-mono text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                Education &amp; Profile
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                학력 및 이력
               </p>
               <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 {PROFILE.education.join(' · ')}
